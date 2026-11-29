@@ -14,7 +14,6 @@ a{color:#0F6B45}a:hover{color:#001501}
 </style>
 </head>
 <body>
-<div class="demo-banner" role="note">Demo version: information entered here is not saved and is not sent to I'ECO.</div>
 <div id="app">
 <div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #1E2B20; background: #FFFFFF; min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch">
 
@@ -121,15 +120,16 @@ a{color:#0F6B45}a:hover{color:#001501}
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <label for="login-email" style="font-size: 14px; font-weight: 600">Work email</label>
-<input id="login-email" type="email" autocomplete="email" value="{{email}}" onChange="{{onEmail}}" placeholder="name@yourbank.com" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 12px; border: 1px solid #B9C2BA; background: #FFFFFF; color: #1E2B20; font: inherit; font-size: 16px">
+<input id="login-email" type="email" onKeyDown="{{emailKey}}" autocomplete="email" value="{{email}}" onChange="{{onEmail}}" placeholder="name@yourbank.com" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 12px; border: 1px solid #B9C2BA; background: #FFFFFF; color: #1E2B20; font: inherit; font-size: 16px">
 </div>
-<button type="button" onClick="{{send}}" style="min-height: 52px; padding: 0 26px; border: 1px solid #001501; background: #001501; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Email me a sign-in link</button>
+<sc-if value="{{error}}"><p role="alert" style="margin: 0; padding: 12px 14px; background: #FBEDEA; border-left: 3px solid #A23B2A; font-size: 15px; line-height: 1.5; color: #6E2418">{{error}}</p></sc-if>
+<button type="button" onClick="{{send}}" disabled="{{busy}}" style="min-height: 52px; padding: 0 26px; border: 1px solid #001501; background: #001501; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{sendLabel}}</button>
 <div style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #46544A">
 <div style="flex: 1 1 0; height: 1px; background: #D9DED8"></div>
 <div>or</div>
 <div style="flex: 1 1 0; height: 1px; background: #D9DED8"></div>
 </div>
-<button type="button" onClick="{{send}}" style="min-height: 52px; padding: 0 26px; border: 1px solid #001501; background: #FFFFFF; color: #001501; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Continue with Microsoft 365</button>
+<button type="button" onClick="{{microsoft}}" style="min-height: 52px; padding: 0 26px; border: 1px solid #001501; background: #FFFFFF; color: #001501; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Continue with Microsoft 365</button>
 <div style="padding: 16px 18px; background: #F4F6F3; font-size: 15px; line-height: 1.6; color: #46544A">
 <span style="font-weight: 600; color: #001501">First time here?</span> Use the invitation link from your I'ECO relationship manager. Not a client yet? <a href="../index.html" style="font-weight: 600">Check if we can help</a>
 </div>
@@ -145,12 +145,14 @@ a{color:#0F6B45}a:hover{color:#001501}
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <label for="login-code" style="font-size: 14px; font-weight: 600">6-digit code</label>
-<input id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="width: 100%; box-sizing: border-box; min-height: 60px; padding: 0 12px; border: 1px solid #B9C2BA; background: #FFFFFF; color: #001501; font: inherit; font-size: 28px; font-weight: 500; letter-spacing: 12px; text-align: center">
+<input id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000" value="{{code}}" onChange="{{onCode}}" onKeyDown="{{codeKey}}" style="width: 100%; box-sizing: border-box; min-height: 60px; padding: 0 12px; border: 1px solid #B9C2BA; background: #FFFFFF; color: #001501; font: inherit; font-size: 28px; font-weight: 500; letter-spacing: 12px; text-align: center">
 </div>
-<button type="button" onClick="{{verify}}" style="min-height: 52px; padding: 0 26px; border: 1px solid #001501; background: #001501; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Sign in</button>
+
+<sc-if value="{{error}}"><p role="alert" style="margin: 0; padding: 12px 14px; background: #FBEDEA; border-left: 3px solid #A23B2A; font-size: 15px; line-height: 1.5; color: #6E2418">{{error}}</p></sc-if>
+<button type="button" onClick="{{verify}}" disabled="{{busy}}" style="min-height: 52px; padding: 0 26px; border: 1px solid #001501; background: #001501; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{verifyLabel}}</button>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px">
 <button type="button" onClick="{{back}}" style="min-height: 44px; padding: 0; border: none; background: none; color: #0F6B45; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; cursor: pointer">Use a different email</button>
-<button type="button" style="min-height: 44px; padding: 0; border: none; background: none; color: #46544A; font: inherit; font-size: 15px; cursor: pointer">Resend in 0:45</button>
+<button type="button" onClick="{{resend}}" disabled="{{resendDisabled}}" style="min-height: 44px; padding: 0; border: none; background: none; color: #46544A; font: inherit; font-size: 15px; cursor: pointer">{{resendLabel}}</button>
 </div>
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #46544A">Not in your inbox? Check spam, or ask your IT team to allow emails from iecoinfo.com.</p>
 </div>
@@ -160,16 +162,10 @@ a{color:#0F6B45}a:hover{color:#001501}
 <div style="display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="width: 56px; height: 3px; background: #001501"></div>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.15; font-weight: 500; color: #001501">Welcome back, [First name]</h2>
-<p aria-live="polite" style="margin: 0; font-size: 16px; line-height: 1.6; color: #46544A">Signed in to <span style="font-weight: 600; color: #1E2B20">[Full legal name of the institution]</span>. You have 3 open items.</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.15; font-weight: 500; color: #001501">Welcome{{welcomeName}}</h2>
+<p aria-live="polite" style="margin: 0; font-size: 16px; line-height: 1.6; color: #46544A">You are signed in. Opening your client portal…</p>
 </div>
-<div style="border: 1px solid #D9DED8; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #0F6B45; font-weight: 600">Since your last visit</div>
-<div style="font-size: 15px; line-height: 1.55; color: #1E2B20; padding-top: 12px; border-top: 1px solid #D9DED8">Your I'ECO relationship manager pre-filled Section 01 from the public register.</div>
-<div style="font-size: 15px; line-height: 1.55; color: #1E2B20; padding-top: 12px; border-top: 1px solid #D9DED8">[Colleague name] accepted the invitation to complete Section 03.</div>
-</div>
-<a href="dashboard.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: #001501; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600">Go to my dashboard</a>
-<button type="button" onClick="{{back}}" style="align-self: center; min-height: 44px; padding: 0; border: none; background: none; color: #0F6B45; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; cursor: pointer">Restart demo</button>
+<a href="home.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: #001501; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600">Open the client portal</a>
 </div>
 </sc-if>
 
@@ -182,10 +178,54 @@ a{color:#0F6B45}a:hover{color:#001501}
 </main>
 </div>
 </template>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="../assets/portal-auth.js"></script>
 <script src="../assets/runtime.js"></script>
 <script>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { step: 'email', email: '' }; }
+constructor(props) { super(props); this.state = { step: 'email', email: '', code: '', busy: false, error: '', resendIn: 0, name: '' }; }
+componentDidMount() {
+  if (!window.IECO) { this.setState({ error: 'The sign-in service could not be loaded. Please refresh the page.' }); return; }
+  // Already signed in (or arriving from the email link) → straight to the portal.
+  IECO.sb.auth.getSession().then(({ data }) => { if (data.session) this.finish(data.session); });
+  IECO.sb.auth.onAuthStateChange((evt, session) => { if (evt === 'SIGNED_IN' && session && this.state.step !== 'done') this.finish(session); });
+}
+finish(session) {
+  const meta = (session.user && session.user.user_metadata) || {};
+  this.setState({ step: 'done', busy: false, error: '', name: meta.first_name || '' });
+  setTimeout(() => { location.replace(IECO.homeUrl()); }, 700);
+}
+tick() {
+  clearInterval(this._t);
+  this._t = setInterval(() => {
+    const n = this.state.resendIn - 1;
+    this.setState({ resendIn: Math.max(n, 0) });
+    if (n <= 0) clearInterval(this._t);
+  }, 1000);
+}
+async send() {
+  const email = (this.state.email || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { this.setState({ error: 'Enter a valid work email address.' }); return; }
+  this.setState({ busy: true, error: '' });
+  const { error } = await IECO.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: IECO.homeUrl(), shouldCreateUser: true } });
+  if (error) { this.setState({ busy: false, error: IECO.friendlyError(error) }); return; }
+  this.setState({ step: 'sent', busy: false, email, code: '', resendIn: 60 });
+  this.tick();
+  setTimeout(() => { const el = document.getElementById('login-code'); if (el) el.focus(); }, 50);
+}
+async verify() {
+  const token = (this.state.code || '').replace(/\D/g, '');
+  if (token.length < 6) { this.setState({ error: 'Enter the code from the email.' }); return; }
+  this.setState({ busy: true, error: '' });
+  const { data, error } = await IECO.sb.auth.verifyOtp({ email: this.state.email, token, type: 'email' });
+  if (error) { this.setState({ busy: false, error: IECO.friendlyError(error) }); return; }
+  this.finish(data.session);
+}
+async microsoft() {
+  this.setState({ error: '' });
+  const { error } = await IECO.sb.auth.signInWithOAuth({ provider: 'azure', options: { scopes: 'email', redirectTo: IECO.homeUrl() } });
+  if (error) this.setState({ error: IECO.friendlyError(error) });
+}
 renderVals() {
 const s = this.state;
 return {
@@ -193,11 +233,24 @@ isEmail: s.step === 'email',
 isSent: s.step === 'sent',
 isDone: s.step === 'done',
 email: s.email,
+code: s.code,
+busy: s.busy,
+error: s.error,
+welcomeName: s.name ? ', ' + s.name : '',
 shownEmail: s.email || 'name@yourbank.com',
-onEmail: (e) => this.setState({ email: e.target.value }),
-send: () => this.setState({ step: 'sent' }),
-verify: () => this.setState({ step: 'done' }),
-back: () => this.setState({ step: 'email' })
+sendLabel: s.busy ? 'Sending…' : 'Email me a sign-in link',
+verifyLabel: s.busy ? 'Signing in…' : 'Sign in',
+resendDisabled: s.busy || s.resendIn > 0,
+resendLabel: s.resendIn > 0 ? 'Resend in 0:' + String(s.resendIn).padStart(2, '0') : 'Resend code',
+onEmail: (e) => this.setState({ email: e.target.value, error: '' }),
+onCode: (e) => this.setState({ code: e.target.value.replace(/\D/g, '').slice(0, 8), error: '' }),
+emailKey: (e) => { if (e.key === 'Enter') this.send(); },
+codeKey: (e) => { if (e.key === 'Enter') this.verify(); },
+send: () => this.send(),
+resend: () => this.send(),
+verify: () => this.verify(),
+microsoft: () => this.microsoft(),
+back: () => { clearInterval(this._t); this.setState({ step: 'email', error: '', code: '', resendIn: 0 }); }
 };
 }
 }

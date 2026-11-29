@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I'ECO Holdings — Client portal</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{--ink:#001501;--text:#1E2B20;--muted:#46544A;--soft:#6B786E;--line:#D9DED8;--bg:#F4F6F3;--accent:#20CE88;--green:#0F6B45;--panel:#FFFFFF}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--text)}
+a{color:var(--green)}a:hover{color:var(--ink)}
+.shell{min-height:100vh;display:flex;flex-wrap:wrap;align-items:stretch}
+.side{flex:1 1 248px;max-width:300px;background:var(--ink);color:#fff;padding:32px 20px;display:flex;flex-direction:column;gap:32px}
+.brand{display:flex;flex-direction:column;gap:4px;padding:0 12px}
+.brand a{font-size:30px;font-weight:300;letter-spacing:1px;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;color:#DCE5DD;font-size:16px}
+.nav button:hover{background:#0B2410;color:#fff}
+.nav button[aria-current="page"]{background:#12301A;color:var(--accent);font-weight:500}
+.nav button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.nav svg{flex:0 0 18px}
+.rm{margin-top:auto;border:1px solid #3C5540;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5}
+.rm .k{color:#C5D1C7}.rm .n{font-size:16px;font-weight:500;color:#fff}.rm .e{color:#C5D1C7;overflow-wrap:anywhere}
+.signout{all:unset;cursor:pointer;color:#C5D1C7;font-size:14px;padding:0 12px;min-height:40px;display:flex;align-items:center}
+.signout:hover{color:#fff;text-decoration:underline}
+main{flex:999 1 560px;min-width:0;padding:40px 40px 56px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.head h1{margin:6px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:44px;line-height:1.1;font-weight:500;color:var(--ink)}
+.head .sub{font-size:15px;color:var(--muted)}
+.conf{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:500;color:var(--ink)}
+h3{margin:0;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:600}
+.grid{display:grid;gap:20px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:980px){.two{grid-template-columns:1fr}main{padding:28px 20px 48px}.side{max-width:none}}
+.card{background:var(--panel);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.kpi .label{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.kpi .value{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;line-height:1.05;font-weight:500;color:var(--ink)}
+.kpi .note{font-size:14px;color:var(--muted)}
+.pos{color:var(--green)}.neg{color:#A23B2A}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.list{display:flex;flex-direction:column}
+.list>*{padding:14px 0;border-top:1px solid var(--line)}
+.list>*:first-child{border-top:none;padding-top:0}
+.muted{color:var(--muted)}.small{font-size:14px}.tiny{font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;font-size:13px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--muted);white-space:nowrap}
+.pill.live{border-color:#BFE8D3;background:#EEF9F3;color:var(--green)}
+.pill.done{border-color:#D3DAD4;background:#F4F6F3;color:var(--ink)}
+.bar{height:4px;background:#E4E9E3;position:relative}
+.bar>span{position:absolute;inset:0 auto 0 0;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid #ECEFEB;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(8,minmax(92px,1fr));overflow-x:auto;padding:6px 0 4px}
+.st{position:relative;display:flex;flex-direction:column;gap:6px;padding-right:10px;min-width:92px}
+.st:before{content:"";position:absolute;top:8px;left:18px;right:-2px;height:2px;background:#DCE2DB}
+.st:last-child:before{display:none}
+.st.done:before{background:var(--green)}
+.dot{position:relative;z-index:1;width:18px;height:18px;border-radius:50%;border:2px solid #C3CCC4;background:#fff}
+.st.done .dot{background:var(--green);border-color:var(--green)}
+.st.done .dot:after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.st.now .dot{border-color:var(--green);box-shadow:0 0 0 4px #DDF4E8}
+.st.now .dot:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--green)}
+.st .t{font-size:14px;font-weight:500;color:var(--text)}
+.st.todo .t{color:var(--soft)}
+.st .d{font-size:12px;color:var(--muted)}
+.deal{gap:18px}
+.deal .meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--muted)}
+.deal .meta b{color:var(--text);font-weight:500}
+.legend{display:flex;flex-direction:column;gap:10px}
+.legend .row{font-size:14px}
+.sw{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:baseline}
+.stack{display:flex;height:12px;width:100%;overflow:hidden;background:#E4E9E3}
+.empty{padding:28px;border:1px dashed #C9D1C9;background:#FAFBF9;color:var(--muted);font-size:15px;line-height:1.6}
+.loading{display:flex;align-items:center;justify-content:center;min-height:60vh;color:var(--muted);font-size:15px}
+.tabs{display:none}
+.chart svg{width:100%;height:auto;display:block}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.foot{font-size:13px;color:var(--muted);line-height:1.6;padding-top:12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Client portal navigation">
+    <div class="brand">
+      <a href="../index.html">I'ECO</a>
+      <div class="eyebrow">Client portal</div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-view="overview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Overview</button>
+      <button data-view="wealth"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg>Wealth management</button>
+      <button data-view="deals"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg>Deals</button>
+      <button data-view="documents"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Documents</button>
+    </nav>
+    <div class="rm" id="rm">
+      <div class="k">Your relationship manager</div>
+      <div class="n">I'ECO client service</div>
+      <div class="e">service@iecoinfo.com</div>
+      <div class="e">+44 20 8050 8008</div>
+    </div>
+    <button class="signout" id="signout">Sign out</button>
+  </aside>
+
+  <main id="main">
+    <div class="loading" id="loading">Loading your portal…</div>
+    <div class="wrap" id="view" hidden></div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="../assets/portal-auth.js"></script>
+<script>
+(function () {
+  'use strict';
+  var STAGES = ['initiation','verification','nda','due_diligence','term_sheet','documentation','closing','completed'];
+  var STAGE_LABEL = { initiation:'Initiation', verification:'Verification', nda:'NDA', due_diligence:'Due diligence',
+    term_sheet:'Term sheet', documentation:'Documentation', closing:'Closing', completed:'Completed' };
+  var CLASS_LABEL = { cash:'Cash & money market', fixed_income:'Fixed income', equity:'Equities', fund:'Bond funds',
+    commodity:'Commodities', private_debt:'Private debt', private_equity:'Private equity', real_estate:'Real estate', derivative:'Derivatives', other:'Other' };
+  var CLASS_COLOR = { fixed_income:'#0F6B45', fund:'#4F9A76', equity:'#001501', commodity:'#B08D3C', cash:'#9DB3A3',
+    private_debt:'#2E5E4E', private_equity:'#5C6F62', real_estate:'#7B8F7F', derivative:'#A7B4A9', other:'#C9D1C9' };
+
+  var state = { data: null, view: 'overview', range: 'all' };
+  var $view = document.getElementById('view');
+
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+  function num(v) { return v == null ? null : Number(v); }
+  function money(v, cur, compact) {
+    if (v == null) return '—';
+    var n = Number(v);
+    if (compact) {
+      var a = Math.abs(n), s = a >= 1e9 ? (n/1e9).toFixed(2)+'bn' : a >= 1e6 ? (n/1e6).toFixed(2)+'m' : a >= 1e3 ? (n/1e3).toFixed(1)+'k' : n.toFixed(0);
+      return (cur ? cur + ' ' : '') + s;
+    }
+    return (cur ? cur + ' ' : '') + n.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  }
+  function pct(v, dp) { if (v == null || isNaN(v)) return '—'; var n = Number(v) * 100; return (n > 0 ? '+' : '') + n.toFixed(dp == null ? 2 : dp) + '%'; }
+  function date(d, opts) { if (!d) return ''; var x = new Date(d + (String(d).length === 10 ? 'T00:00:00' : '')); return x.toLocaleDateString('en-GB', opts || { day:'numeric', month:'short', year:'numeric' }); }
+  function monthsBetween(a, b) { var x = new Date(a), y = new Date(b); return Math.max(1, Math.round((y - x) / (1000*60*60*24*30.4))); }
+  function greeting() { var h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+  function stageIndex(s) { return STAGES.indexOf(s); }
+
+  // ── data shaping ─────────────────────────────────────────────
+  function wealth(d) {
+    var pfs = d.portfolios || [], nav = 0, cash = 0, cur = 'USD', alloc = {}, positions = [], ytd = null;
+    pfs.forEach(function (p) {
+      cur = p.portfolio.base_currency || cur;
+      var lv = p.latest_valuation;
+      (p.cash || []).forEach(function (c) { cash += num(c.balance) || 0; });
+      (p.positions || []).forEach(function (x) { positions.push(Object.assign({ portfolio: p.portfolio.name }, x)); });
+      Object.keys(p.allocation || {}).forEach(function (k) { alloc[k] = (alloc[k] || 0) + (num(p.allocation[k]) || 0); });
+      if (lv) { nav += num(lv.nav) || 0; if (lv.return_ytd != null) ytd = num(lv.return_ytd); }
+    });
+    var invested = positions.reduce(function (s, x) { return s + (num(x.market_value) || 0); }, 0);
+    if (!nav) nav = invested + cash;
+    var hist = (d.valuation_history || []).map(function (h) { return { t: h.as_of, v: num(h.nav) }; });
+    return { has: pfs.length > 0, portfolios: pfs, nav: nav, cash: cash, cur: cur, alloc: alloc, positions: positions, ytd: ytd, hist: hist, invested: invested };
+  }
+  function dealsSplit(d) {
+    var all = d.deals || [];
+    return { active: all.filter(function (x) { return x.status !== 'completed' && x.status !== 'withdrawn'; }),
+             done: all.filter(function (x) { return x.status === 'completed'; }) };
+  }
+
+  // ── components ───────────────────────────────────────────────
+  function header(title, sub) {
+    var d = state.data, me = d.me || {}, org = d.organization;
+    return '<header class="head"><div><div class="eyebrow" style="color:var(--green)">' + esc(org ? (org.display_name || org.legal_name) : 'Client portal') + '</div>' +
+      '<h1>' + esc(title) + '</h1>' + (sub ? '<div class="sub" style="margin-top:6px">' + sub + '</div>' : '') + '</div>' +
+      '<div class="conf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Strictly confidential · ' + esc(me.email || '') + '</div></header>';
+  }
+  function timeline(deal) {
+    var cur = stageIndex(deal.stage), ms = {};
+    (deal.milestones || []).forEach(function (m) { ms[m.stage] = m; });
+    return '<div class="tl" role="list" aria-label="Deal timeline">' + STAGES.map(function (s, i) {
+      var m = ms[s] || {}, done = deal.status === 'completed' || i < cur, now = !done && i === cur;
+      var cls = done ? 'done' : now ? 'now' : 'todo';
+      var sub = m.completed_on ? date(m.completed_on, { day:'numeric', month:'short' }) : now ? 'In progress' : m.due_on ? 'Target ' + date(m.due_on, { day:'numeric', month:'short' }) : '';
+      return '<div class="st ' + cls + '" role="listitem" title="' + esc(m.description || '') + '"><span class="dot"></span><span class="t">' + STAGE_LABEL[s] + '</span><span class="d">' + esc(sub) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function progress(deal) {
+    var i = deal.status === 'completed' ? 8 : stageIndex(deal.stage);
+    return Math.round((i / 7) * 100);
+  }
+  function lineChart(points, cur) {
+    if (!points || points.length < 2) return '<div class="empty">Valuation history will appear here once your first monthly statements are issued.</div>';
+    var W = 720, H = 240, P = { l: 8, r: 8, t: 16, b: 28 };
+    var vs = points.map(function (p) { return p.v; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), pad = (hi - lo) * 0.15 || hi * 0.01;
+    lo -= pad; hi += pad;
+    var x = function (i) { return P.l + (i / (points.length - 1)) * (W - P.l - P.r); };
+    var y = function (v) { return P.t + (1 - (v - lo) / (hi - lo)) * (H - P.t - P.b); };
+    var path = points.map(function (p, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.v).toFixed(1); }).join(' ');
+    var area = path + ' L' + x(points.length - 1).toFixed(1) + ' ' + (H - P.b) + ' L' + x(0).toFixed(1) + ' ' + (H - P.b) + ' Z';
+    var labels = points.map(function (p, i) {
+      if (points.length > 7 && i % 2 && i !== points.length - 1) return '';
+      return '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle') + '" font-size="12" fill="#6B786E">' + esc(date(p.t, { month:'short', year:'2-digit' })) + '</text>';
+    }).join('');
+    var grid = [0.25, 0.5, 0.75].map(function (f) { var yy = P.t + f * (H - P.t - P.b); return '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + yy + '" y2="' + yy + '" stroke="#ECEFEB"/>'; }).join('');
+    var last = points[points.length - 1];
+    var dots = points.map(function (p, i) { return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="10" fill="transparent"><title>' + esc(date(p.t)) + ': ' + esc(money(p.v, cur)) + '</title></circle>'; }).join('');
+    return '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Portfolio value over time, latest ' + esc(money(last.v, cur)) + '">' +
+      '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0F6B45" stop-opacity=".14"/><stop offset="1" stop-color="#0F6B45" stop-opacity="0"/></linearGradient></defs>' +
+      grid + '<path d="' + area + '" fill="url(#g)"/><path d="' + path + '" fill="none" stroke="#0F6B45" stroke-width="2"/>' +
+      '<circle cx="' + x(points.length - 1).toFixed(1) + '" cy="' + y(last.v).toFixed(1) + '" r="4" fill="#0F6B45"/>' + dots + labels + '</svg></div>';
+  }
+  function allocation(w) {
+    var total = Object.keys(w.alloc).reduce(function (s, k) { return s + w.alloc[k]; }, 0) + w.cash;
+    if (!total) return '<div class="empty">No holdings yet.</div>';
+    var rows = Object.keys(w.alloc).map(function (k) { return { k: k, v: w.alloc[k] }; });
+    if (w.cash) rows.push({ k: '_cash', v: w.cash });
+    rows.sort(function (a, b) { return b.v - a.v; });
+    var stack = rows.map(function (r) { return '<span style="width:' + (r.v / total * 100).toFixed(2) + '%;background:' + (r.k === '_cash' ? '#C9D1C9' : (CLASS_COLOR[r.k] || '#9DB3A3')) + '"></span>'; }).join('');
+    var legend = rows.map(function (r) {
+      return '<div class="row"><span><i class="sw" style="background:' + (r.k === '_cash' ? '#C9D1C9' : (CLASS_COLOR[r.k] || '#9DB3A3')) + '"></i>' + esc(r.k === '_cash' ? 'Cash at custodian' : (CLASS_LABEL[r.k] || r.k)) + '</span>' +
+        '<span class="muted" style="font-variant-numeric:tabular-nums">' + (r.v / total * 100).toFixed(1) + '%</span></div>';
+    }).join('');
+    return '<div class="stack" aria-hidden="true">' + stack + '</div><div class="legend">' + legend + '</div>';
+  }
+  function emptyOrg() {
+    return '<div class="card"><h2>Your portal is being prepared</h2><p class="muted" style="margin:0;line-height:1.7">You are signed in securely. Your I\'ECO relationship manager is setting up your account; once linked, your mandates, deals and portfolio will appear here. For assistance, contact <a href="mailto:service@iecoinfo.com">service@iecoinfo.com</a> or +44 20 8050 8008.</p></div>';
+  }
+
+  // ── views ────────────────────────────────────────────────────
+  function viewOverview() {
+    var d = state.data, me = d.me || {}, w = wealth(d), ds = dealsSplit(d);
+    var name = me.first_name || (me.email || '').split('@')[0];
+    var html = header(greeting() + ', ' + name, d.organization ? esc(d.organization.legal_name) + ' · ' + date(new Date().toISOString().slice(0, 10), { weekday:'long', day:'numeric', month:'long', year:'numeric' }) : '');
+    if (!d.organization) return html + emptyOrg();
+    var doneVal = ds.done.reduce(function (s, x) { return s + (x.currency === 'USD' ? num(x.amount) || 0 : 0); }, 0);
+    var pipeVal = ds.active.reduce(function (s, x) { return s + (x.currency === 'USD' ? num(x.amount) || 0 : 0); }, 0);
+    html += '<section class="grid kpis" aria-label="Key figures">' +
+      kpi('Assets under management', w.has ? money(w.nav, w.cur, true) : '—', w.has ? (w.ytd != null ? '<span class="' + (w.ytd >= 0 ? 'pos' : 'neg') + '">' + pct(w.ytd) + '</span> year to date' : 'Latest valuation') : 'No portfolio yet') +
+      kpi('Active deals', String(ds.active.length), ds.active.length ? money(pipeVal, 'USD', true) + ' in USD pipeline' : 'None in progress') +
+      kpi('Deals completed', String(ds.done.length), ds.done.length ? money(doneVal, 'USD', true) + ' closed in USD' : '—') +
+      kpi('Next milestone', nextMilestone(ds.active).label, nextMilestone(ds.active).note) +
+    '</section>';
+    html += '<section class="grid two">';
+    html += '<div class="card"><div class="row"><h3>Deals in progress</h3><button class="linkbtn" data-go="deals" style="all:unset;cursor:pointer;color:var(--green);font-weight:600;font-size:14px">View all →</button></div>';
+    html += ds.active.length ? '<div class="list">' + ds.active.map(function (x) {
+      return '<div style="display:flex;flex-direction:column;gap:10px"><div class="row"><div><div style="font-weight:500">' + esc(x.name) + '</div><div class="small muted">' + esc(x.deal_type) + ' · ' + esc(money(x.amount, x.currency, true)) + '</div></div><span class="pill live">' + STAGE_LABEL[x.stage] + '</span></div>' +
+        '<div class="bar" aria-label="' + progress(x) + '% complete"><span style="width:' + progress(x) + '%"></span></div><div class="tiny muted">Step ' + (stageIndex(x.stage) + 1) + ' of 8</div></div>';
+    }).join('') + '</div>' : '<div class="empty">No active deals at present.</div>';
+    html += '</div>';
+    html += '<div class="card"><h3>Portfolio</h3>' + (w.has ? '<div class="kpi"><div class="value">' + esc(money(w.nav, w.cur)) + '</div><div class="note">Net asset value · ' + esc(w.portfolios[0].latest_valuation ? 'as of ' + date(w.portfolios[0].latest_valuation.as_of) : '') + '</div></div>' + allocation(w) : '<div class="empty">Wealth management services can be added to your mandate. Ask your relationship manager.</div>') + '</div>';
+    html += '</section>';
+    html += '<section class="grid two"><div class="card"><h3>Recent activity</h3>' + activity(d) + '</div>' +
+      '<div class="card"><h3>Recent documents</h3>' + docsList((d.documents || []).slice(0, 4)) + '</div></section>';
+    return html + foot();
+  }
+  function kpi(label, value, note) { return '<div class="card kpi"><div class="label">' + esc(label) + '</div><div class="value">' + esc(value) + '</div><div class="note">' + note + '</div></div>'; }
+  function nextMilestone(active) {
+    var best = null;
+    active.forEach(function (d) { (d.milestones || []).forEach(function (m) { if (!m.completed_on && m.due_on && (!best || m.due_on < best.m.due_on)) best = { d: d, m: m }; }); });
+    if (!best) return { label: '—', note: 'No dated milestones' };
+    return { label: date(best.m.due_on, { day:'numeric', month:'short' }), note: esc(best.m.title) + ' · ' + esc(best.d.name) };
+  }
+  function activity(d) {
+    var a = d.activity || [];
+    if (!a.length) return '<div class="empty">No recent activity.</div>';
+    return '<div class="list">' + a.slice(0, 6).map(function (x) {
+      return '<div class="row"><span class="small">' + esc(x.summary) + '</span><span class="tiny muted" style="white-space:nowrap">' + esc(date(x.created_at.slice(0, 10), { day:'numeric', month:'short' })) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function docsList(docs) {
+    if (!docs.length) return '<div class="empty">No documents yet.</div>';
+    return '<div class="list">' + docs.map(function (x) {
+      return '<div class="row"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F6B45" stroke-width="1.6" style="flex:0 0 16px;margin-top:3px"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span style="min-width:0"><span class="small" style="display:block;overflow-wrap:anywhere">' + esc(x.file_name) + '</span><span class="tiny muted">' + esc(x.type) + (x.issued_by_ieco ? ' · Issued by I\'ECO' : '') + '</span></span></span><span class="tiny muted" style="white-space:nowrap">' + esc(date(x.created_at.slice(0, 10), { day:'numeric', month:'short' })) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function viewWealth() {
+    var d = state.data, w = wealth(d);
+    var html = header('Wealth management', 'Portfolio valuation, allocation and holdings');
+    if (!d.organization) return html + emptyOrg();
+    if (!w.has) return html + '<div class="card"><h2>No portfolio yet</h2><p class="muted" style="margin:0;line-height:1.7">I\'ECO money management can be added to your mandate. Your relationship manager will be glad to discuss options.</p></div>';
+    var pf = w.portfolios[0].portfolio, lv = w.portfolios[0].latest_valuation || {};
+    var hist = w.hist;
+    var shown = state.range === '6m' ? hist.slice(-7) : hist;
+    var costBasis = w.positions.reduce(function (s, x) { return s + (num(x.average_cost) || 0) * (num(x.quantity) || 0); }, 0);
+    var unreal = w.invested - costBasis;
+    html += '<section class="grid kpis">' +
+      kpi('Net asset value', money(w.nav, w.cur, true), lv.as_of ? 'as of ' + date(lv.as_of) : '') +
+      kpi('Return year to date', pct(w.ytd), 'after fees') +
+      kpi('Unrealised gain', money(unreal, w.cur, true), '<span class="' + (unreal >= 0 ? 'pos' : 'neg') + '">' + pct(costBasis ? unreal / costBasis : null) + '</span> on cost') +
+      kpi('Cash available', money(w.cash, w.cur, true), ((w.cash / (w.nav || 1)) * 100).toFixed(1) + '% of portfolio') +
+    '</section>';
+    html += '<section class="grid two"><div class="card"><div class="row"><h3>Portfolio value</h3><div class="seg" role="group" aria-label="Range">' +
+      '<button data-range="6m" aria-pressed="' + (state.range === '6m') + '">6M</button><button data-range="all" aria-pressed="' + (state.range === 'all') + '">Since inception</button></div></div>' +
+      lineChart(shown, w.cur) + '</div>' +
+      '<div class="card"><h3>Asset allocation</h3>' + allocation(w) + '</div></section>';
+    var rows = w.positions.slice().sort(function (a, b) { return (num(b.market_value) || 0) - (num(a.market_value) || 0); });
+    html += '<section class="card"><div class="row"><h3>Holdings</h3><span class="tiny muted">Prices as of ' + esc(rows[0] && rows[0].price_date ? date(rows[0].price_date) : '—') + '</span></div><div class="tablewrap"><table><thead><tr><th>Instrument</th><th>Asset class</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Market value</th><th class="n">Weight</th><th class="n">Gain / loss</th></tr></thead><tbody>' +
+      rows.map(function (x) {
+        var mv = num(x.market_value) || 0, cost = (num(x.average_cost) || 0) * (num(x.quantity) || 0), g = mv - cost;
+        return '<tr><td>' + esc(x.instrument_name) + '</td><td class="muted">' + esc(CLASS_LABEL[x.asset_class] || x.asset_class) + '</td><td class="n">' + Number(x.quantity).toLocaleString('en-GB') + '</td><td class="n">' + Number(x.last_price).toLocaleString('en-GB', { minimumFractionDigits: 2 }) + '</td><td class="n">' + money(mv) + '</td><td class="n">' + (mv / (w.nav || 1) * 100).toFixed(1) + '%</td><td class="n ' + (g >= 0 ? 'pos' : 'neg') + '">' + (g >= 0 ? '+' : '') + money(g) + '</td></tr>';
+      }).join('') +
+      '<tr><td>Cash at custodian</td><td class="muted">Cash</td><td class="n"></td><td class="n"></td><td class="n">' + money(w.cash) + '</td><td class="n">' + (w.cash / (w.nav || 1) * 100).toFixed(1) + '%</td><td class="n"></td></tr>' +
+      '<tr><td style="font-weight:600;border-bottom:none">Total</td><td style="border-bottom:none"></td><td style="border-bottom:none"></td><td style="border-bottom:none"></td><td class="n" style="font-weight:600;border-bottom:none">' + money(w.invested + w.cash) + '</td><td class="n" style="border-bottom:none">100%</td><td style="border-bottom:none"></td></tr>' +
+      '</tbody></table></div><div class="tiny muted">All values in ' + esc(w.cur) + '.</div></section>';
+    html += '<section class="card"><h3>Mandate details</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">' +
+      detail('Portfolio', pf.name) + detail('Strategy', pf.strategy) + detail('Risk profile', pf.risk_profile ? pf.risk_profile[0].toUpperCase() + pf.risk_profile.slice(1) : '—') +
+      detail('Base currency', pf.base_currency) + detail('Inception', date(pf.inception_date)) + detail('Custodian', pf.custodian) + detail('Benchmark', pf.benchmark) +
+      '</div></section>';
+    return html + foot();
+  }
+  function detail(k, v) { return '<div><div class="tiny muted" style="text-transform:uppercase;letter-spacing:1.5px">' + esc(k) + '</div><div style="margin-top:4px">' + esc(v || '—') + '</div></div>'; }
+
+  function viewDeals() {
+    var d = state.data, ds = dealsSplit(d);
+    var html = header('Deals', 'Every transaction we are arranging for you, step by step');
+    if (!d.organization) return html + emptyOrg();
+    html += '<section style="display:flex;flex-direction:column;gap:20px"><h2>In progress</h2>';
+    html += ds.active.length ? ds.active.map(function (x) {
+      var cur = (x.milestones || []).find(function (m) { return m.stage === x.stage; }) || {};
+      return '<article class="card deal"><div class="row" style="align-items:flex-start;flex-wrap:wrap"><div><div class="tiny muted" style="letter-spacing:1px">' + esc(x.reference) + '</div><div style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:28px;font-weight:500;color:var(--ink);line-height:1.2">' + esc(x.name) + '</div></div>' +
+        '<div style="text-align:right"><div style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:28px;font-weight:500;color:var(--ink)">' + esc(money(x.amount, x.currency, true)) + '</div><span class="pill live">' + STAGE_LABEL[x.stage] + ' · step ' + (stageIndex(x.stage) + 1) + ' of 8</span></div></div>' +
+        '<div class="meta"><span>Type <b>' + esc(x.deal_type) + '</b></span><span>Counterparty <b>' + esc(x.counterparty || 'Confidential') + '</b></span><span>Opened <b>' + esc(date(x.opened_on)) + '</b></span>' + (cur.due_on ? '<span>Current step target <b>' + esc(date(cur.due_on)) + '</b></span>' : '') + '</div>' +
+        timeline(x) + (x.summary ? '<p class="small muted" style="margin:0;line-height:1.6">' + esc(x.summary) + '</p>' : '') + '</article>';
+    }).join('') : '<div class="empty">No deals in progress.</div>';
+    html += '</section>';
+    html += '<section class="card"><div class="row"><h2>Completed</h2><span class="small muted">' + ds.done.length + ' transaction' + (ds.done.length === 1 ? '' : 's') + '</span></div>';
+    html += ds.done.length ? '<div class="tablewrap"><table><thead><tr><th>Transaction</th><th>Type</th><th>Counterparty</th><th class="n">Amount</th><th class="n">Closed</th><th class="n">Duration</th></tr></thead><tbody>' +
+      ds.done.map(function (x) {
+        return '<tr><td><div style="font-weight:500">' + esc(x.name) + '</div><div class="tiny muted">' + esc(x.reference) + '</div></td><td>' + esc(x.deal_type) + '</td><td class="muted">' + esc(x.counterparty || 'Confidential') + '</td><td class="n">' + esc(money(x.amount, x.currency)) + '</td><td class="n">' + esc(date(x.closed_on)) + '</td><td class="n">' + (function (m) { return m + (m === 1 ? ' month' : ' months'); })(monthsBetween(x.opened_on, x.closed_on || x.opened_on)) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<div class="empty">Completed transactions will be listed here.</div>';
+    html += '</section>';
+    html += '<section class="card"><h3>How a transaction progresses</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px">' +
+      [['Initiation','Mandate scoped and engagement agreed.'],['Verification','KYC, compliance and source-of-funds checks.'],['NDA','Confidentiality agreements executed with counterparties.'],['Due diligence','Financial, legal and credit review.'],['Term sheet','Indicative terms negotiated and agreed.'],['Documentation','Facility and security documents finalised.'],['Closing','Conditions precedent satisfied; signing.'],['Completed','Funds disbursed; transaction closed.']]
+      .map(function (s, i) { return '<div class="small"><span style="font-weight:600;color:var(--ink)">' + (i + 1) + '. ' + s[0] + '</span><div class="muted" style="margin-top:2px;line-height:1.5">' + s[1] + '</div></div>'; }).join('') + '</div></section>';
+    return html + foot();
+  }
+
+  function viewDocuments() {
+    var d = state.data;
+    var html = header('Documents', 'Statements, letters and documents you have shared with us');
+    if (!d.organization) return html + emptyOrg();
+    var docs = d.documents || [];
+    html += '<section class="card">' + (docs.length ? '<div class="tablewrap"><table><thead><tr><th>Document</th><th>Type</th><th>From</th><th class="n">Date</th><th class="n">Status</th></tr></thead><tbody>' +
+      docs.map(function (x) {
+        return '<tr><td style="overflow-wrap:anywhere">' + esc(x.file_name) + '</td><td class="muted">' + esc(x.type) + '</td><td class="muted">' + (x.issued_by_ieco ? 'I\'ECO' : 'You') + '</td><td class="n">' + esc(date(x.created_at.slice(0, 10))) + '</td><td class="n"><span class="pill ' + (x.status === 'accepted' ? 'done' : '') + '">' + esc(x.status === 'accepted' ? 'Final' : x.status.replace('_', ' ')) + '</span></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<div class="empty">No documents yet.</div>') + '</section>';
+    return html + foot();
+  }
+  function foot() {
+    return '<div class="foot">Valuations are indicative and based on the latest prices available to I\'ECO; your custodian statement is the official record. All information in this portal is strictly confidential. I\'ECO Holdings · Registered in England No. 12148367.</div>';
+  }
+
+  // ── render / routing ─────────────────────────────────────────
+  var VIEWS = { overview: viewOverview, wealth: viewWealth, deals: viewDeals, documents: viewDocuments };
+  function render() {
+    var v = VIEWS[state.view] ? state.view : 'overview';
+    $view.innerHTML = VIEWS[v]();
+    document.querySelectorAll('#nav button').forEach(function (b) { if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    document.title = 'I\'ECO Holdings — ' + { overview:'Client portal', wealth:'Wealth management', deals:'Deals', documents:'Documents' }[v];
+  }
+  function go(v) { state.view = v; history.pushState(null, '', '#' + v); render(); window.scrollTo(0, 0); }
+  window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (state.data && VIEWS[h] && h !== state.view) { state.view = h; render(); } });
+  window.addEventListener('popstate', function () { var h = location.hash.replace('#', ''); if (state.data && VIEWS[h]) { state.view = h; render(); } });
+  document.getElementById('nav').addEventListener('click', function (e) { var b = e.target.closest('button[data-view]'); if (b) go(b.dataset.view); });
+  $view.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+    var r = e.target.closest('[data-range]'); if (r) { state.range = r.dataset.range; render(); }
+  });
+  document.getElementById('signout').addEventListener('click', function () {
+    IECO.sb.auth.signOut().finally(function () { location.replace(IECO.loginUrl()); });
+  });
+
+  function showError(msg) {
+    document.getElementById('loading').innerHTML = '<div class="card" style="max-width:520px"><h2>We could not load your portal</h2><p class="muted" style="margin:0">' + esc(msg) + '</p><a href="login.html">Return to sign in</a></div>';
+  }
+
+  async function boot() {
+    if (!window.IECO) return showError('The secure connection could not be established. Please refresh the page.');
+    var res = await IECO.sb.auth.getSession();
+    var session = res.data && res.data.session;
+    if (!session) { location.replace(IECO.loginUrl()); return; }
+    var r = await IECO.sb.rpc('get_client_portal');
+    if (r.error) return showError(IECO.friendlyError(r.error));
+    state.data = r.data || {};
+    var rm = state.data.relationship_manager;
+    if (rm) {
+      document.getElementById('rm').innerHTML = '<div class="k">Your relationship manager</div><div class="n">' + esc([rm.first_name, rm.last_name].filter(Boolean).join(' ') || 'I\'ECO') + '</div><div class="e">' + esc(rm.email || '') + '</div>' + (rm.phone ? '<div class="e">' + esc(rm.phone) + '</div>' : '');
+    }
+    IECO.sb.rpc('touch_last_seen');
+    var h = (location.hash || '').replace('#', '');
+    state.view = VIEWS[h] ? h : 'overview';
+    history.replaceState(null, '', '#' + state.view);
+    document.getElementById('loading').hidden = true;
+    $view.hidden = false;
+    render();
+  }
+  if (window.IECO) IECO.sb.auth.onAuthStateChange(function (evt) { if (evt === 'SIGNED_OUT') location.replace(IECO.loginUrl()); });
+  boot();
+})();
+</script>
+</body>
+</html>

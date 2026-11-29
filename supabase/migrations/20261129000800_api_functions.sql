@@ -339,7 +339,8 @@ begin
      where pp.portfolio_id = p.id)
   select jsonb_build_object(
     'portfolio', jsonb_build_object('id', p.id, 'name', p.name, 'base_currency', p.base_currency,
-                                    'strategy', p.strategy, 'risk_profile', p.risk_profile, 'inception_date', p.inception_date),
+                                    'strategy', p.strategy, 'risk_profile', p.risk_profile, 'inception_date', p.inception_date,
+                                    'custodian', p.custodian, 'benchmark', p.benchmark, 'account_number', p.account_number),
     'latest_valuation', (select to_jsonb(v2) from public.portfolio_valuations v2
                           where v2.portfolio_id = p.id order by as_of desc limit 1),
     'positions', (select coalesce(jsonb_agg(to_jsonb(pos) order by market_value desc nulls last), '[]') from pos),

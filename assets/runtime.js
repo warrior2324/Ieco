@@ -4,7 +4,7 @@
   'use strict';
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
-  var EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit' };
+  var EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown' };
   var RENAME = { classname: 'class', htmlfor: 'for', defaultvalue: 'value', defaultchecked: 'checked' };
 
   function lookup(path, scopes) {
