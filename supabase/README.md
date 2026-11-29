@@ -48,6 +48,14 @@ Everything is in versioned migrations; apply them in order to a fresh Supabase p
 applies every migration and runs `tests/rls_scenarios.sql` — 21 scenarios covering cross-client isolation,
 section permissions, invitation theft, submission locking, anon access, storage paths and the wealth ledger.
 
+## Email & sign-in (live configuration)
+
+- Sign-in is a one-time code (plus a "sign in directly" link) sent by Supabase Auth. Templates "Magic link or OTP" and "Confirm sign up" use `templates/magic-link.html`.
+- Sender: custom SMTP via Google Workspace (`smtp.gmail.com:465`, from `alex@iecoinfo.com`, name "I'ECO Client Portal") using a Google app password. Messages sent to the sender's own mailbox land in Gmail's Sent folder only.
+- To send from a dedicated address via Resend instead, the iecoinfo.com DNS (hosted at Wix) needs Resend's `resend._domainkey` TXT and `send` MX/TXT records.
+- Site URL / redirect allow-list: `https://ieco-delta.vercel.app` and `https://ieco-delta.vercel.app/**`.
+- Staff link a client email to an organisation in advance with `pre_authorized_members`; access is granted automatically at first sign-in.
+
 ## Still to wire up
 
 - Auth: enable Email OTP (magic link + 6-digit code, 15-minute expiry) and Azure (Microsoft 365) in the Supabase dashboard; set Site URL to the Vercel domain.
