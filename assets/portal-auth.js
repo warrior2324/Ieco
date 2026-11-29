@@ -13,10 +13,16 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' }
   });
 
+  function pageUrl(name) {
+    var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    return new URL(name + (local ? '.html' : ''), location.href.replace(/[^/]*$/, '')).href;
+  }
+
   window.IECO = {
     sb: client,
-    homeUrl: function () { return new URL('home.html', location.href.replace(/[^/]*$/, '')).href; },
-    loginUrl: function () { return new URL('login.html', location.href.replace(/[^/]*$/, '')).href; },
+    // Clean addresses (no .html) on the live site; .html when previewing locally.
+    homeUrl: function () { return pageUrl('home'); },
+    loginUrl: function () { return pageUrl('login'); },
     friendlyError: function (err) {
       var m = (err && (err.message || err.error_description || err)) + '';
       if (/rate limit|too many|security purposes/i.test(m)) return 'Too many requests. Please wait a minute and try again.';

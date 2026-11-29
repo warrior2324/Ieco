@@ -378,7 +378,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   });
 
   function showError(msg) {
-    document.getElementById('loading').innerHTML = '<div class="card" style="max-width:520px"><h2>We could not load your portal</h2><p class="muted" style="margin:0">' + esc(msg) + '</p><a href="login.html">Return to sign in</a></div>';
+    document.getElementById('loading').innerHTML = '<div class="card" style="max-width:520px"><h2>We could not load your portal</h2><p class="muted" style="margin:0">' + esc(msg) + '</p><a href="' + IECO.loginUrl() + '">Return to sign in</a></div>';
   }
 
   async function boot() {
