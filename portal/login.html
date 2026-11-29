@@ -49,13 +49,13 @@ a{color:#0F6B45}a:hover{color:#001501}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="width: 56px; height: 3px; background: #001501"></div>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.15; font-weight: 500; color: #001501">Sign in</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #46544A">Enter your work email. We will send you a secure sign-in link - no password needed.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #46544A">Enter your work email. We will send you a one-time sign-in code - no password needed.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <label for="login-email" style="font-size: 14px; font-weight: 600">Work email</label>
 <input id="login-email" type="email" autocomplete="email" value="" placeholder="name@yourbank.com" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 12px; border: 1px solid #B9C2BA; background: #FFFFFF; color: #1E2B20; font: inherit; font-size: 16px">
 </div>
-<button type="button" style="min-height: 52px; padding: 0 26px; border: 1px solid #001501; background: #001501; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Email me a sign-in link</button>
+<button type="button" style="min-height: 52px; padding: 0 26px; border: 1px solid #001501; background: #001501; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Email me a sign-in code</button>
 <div style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #46544A">
 <div style="flex: 1 1 0; height: 1px; background: #D9DED8"></div>
 <div>or</div>
@@ -116,7 +116,7 @@ a{color:#0F6B45}a:hover{color:#001501}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="width: 56px; height: 3px; background: #001501"></div>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.15; font-weight: 500; color: #001501">Sign in</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #46544A">Enter your work email. We will send you a secure sign-in link - no password needed.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #46544A">Enter your work email. We will send you a one-time sign-in code - no password needed.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <label for="login-email" style="font-size: 14px; font-weight: 600">Work email</label>
@@ -141,10 +141,10 @@ a{color:#0F6B45}a:hover{color:#001501}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="width: 56px; height: 3px; background: #001501"></div>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.15; font-weight: 500; color: #001501">Check your inbox</h2>
-<p aria-live="polite" style="margin: 0; font-size: 16px; line-height: 1.6; color: #46544A; overflow-wrap: anywhere">We sent a sign-in link to <span style="font-weight: 600; color: #1E2B20">{{shownEmail}}</span>. It works for 15 minutes. You can also enter the 6-digit code from the email.</p>
+<p aria-live="polite" style="margin: 0; font-size: 16px; line-height: 1.6; color: #46544A; overflow-wrap: anywhere">We sent a sign-in code to <span style="font-weight: 600; color: #1E2B20">{{shownEmail}}</span>. Enter it below to sign in on this device.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
-<label for="login-code" style="font-size: 14px; font-weight: 600">6-digit code</label>
+<label for="login-code" style="font-size: 14px; font-weight: 600">Sign-in code</label>
 <input id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000" value="{{code}}" onChange="{{onCode}}" onKeyDown="{{codeKey}}" style="width: 100%; box-sizing: border-box; min-height: 60px; padding: 0 12px; border: 1px solid #B9C2BA; background: #FFFFFF; color: #001501; font: inherit; font-size: 28px; font-weight: 500; letter-spacing: 12px; text-align: center">
 </div>
 
@@ -154,7 +154,7 @@ a{color:#0F6B45}a:hover{color:#001501}
 <button type="button" onClick="{{back}}" style="min-height: 44px; padding: 0; border: none; background: none; color: #0F6B45; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; cursor: pointer">Use a different email</button>
 <button type="button" onClick="{{resend}}" disabled="{{resendDisabled}}" style="min-height: 44px; padding: 0; border: none; background: none; color: #46544A; font: inherit; font-size: 15px; cursor: pointer">{{resendLabel}}</button>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #46544A">Not in your inbox? Check spam, or ask your IT team to allow emails from iecoinfo.com.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #46544A">Not in your inbox? Check spam, or ask your IT team to allow emails from portal@iecoinfo.com.</p>
 </div>
 </sc-if>
 
@@ -238,7 +238,7 @@ busy: s.busy,
 error: s.error,
 welcomeName: s.name ? ', ' + s.name : '',
 shownEmail: s.email || 'name@yourbank.com',
-sendLabel: s.busy ? 'Sending…' : 'Email me a sign-in link',
+sendLabel: s.busy ? 'Sending…' : 'Email me a sign-in code',
 verifyLabel: s.busy ? 'Signing in…' : 'Sign in',
 resendDisabled: s.busy || s.resendIn > 0,
 resendLabel: s.resendIn > 0 ? 'Resend in 0:' + String(s.resendIn).padStart(2, '0') : 'Resend code',
