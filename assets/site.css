@@ -290,9 +290,147 @@ a[style*="min-height: 58px"] { transition: background .25s ease, color .25s ease
 section[style*="background: #001501"] .ph::after { border-color: rgba(32,206,136,.5); }
 .ph-s::after { inset: 6px -6px -6px 6px; }
 
-/* phones and tablets: the header scrolls away instead of covering the page */
-@media (max-width: 900px) { #app > div > header { position: static; } }
 
 /* gated interest form */
 details.gate > summary::-webkit-details-marker { display: none; }
 details.gate[open] > summary { background: #FFFFFF !important; color: #001501 !important; box-shadow: inset 0 0 0 1px #001501; }
+
+/* =====================================================================
+   MOBILE (≤ 900px). Desktop is untouched: every rule below sits in a
+   max-width media query. Inline styles are overridden by matching their
+   exact values, so a page keeps its own design and only gains phone sizing.
+   ===================================================================== */
+.m-menu-btn { display: none; }
+
+@media (max-width: 900px) {
+  html { scroll-padding-top: 72px; }
+  body { overflow-x: hidden; }
+
+  /* ---- header: compact sticky bar + full-screen menu ---- */
+  #app > div > header { position: sticky; top: 0; z-index: 40; background: #001501 !important; }
+  #app > div > header > div { padding: 12px 20px !important; padding-left: max(20px, env(safe-area-inset-left)) !important; min-height: 64px; box-sizing: border-box; flex-wrap: nowrap !important; }
+  #app > div > header > div > a:first-child { font-size: 26px !important; min-height: 40px; display: inline-flex; align-items: center; }
+  #app > div > header > div > nav,
+  #app > div > header > div > div { display: none !important; }
+
+  .m-menu-btn {
+    display: inline-flex; align-items: center; gap: 10px; position: fixed; z-index: 60;
+    top: 10px; right: max(12px, env(safe-area-inset-right)); height: 44px; padding: 0 14px;
+    background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,.45); border-radius: 0;
+    font: 500 13px/1 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .m-menu-lines { position: relative; width: 18px; height: 10px; display: inline-block; }
+  .m-menu-lines i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform .25s ease, top .25s ease; }
+  .m-menu-lines i:first-child { top: 0; } .m-menu-lines i:last-child { top: 8.5px; }
+  .nav-open .m-menu-lines i:first-child { top: 4.25px; transform: rotate(45deg); }
+  .nav-open .m-menu-lines i:last-child { top: 4.25px; transform: rotate(-45deg); }
+
+  .nav-open, .nav-open body { overflow: hidden; }
+  .nav-open #app > div > header > div {
+    position: fixed !important; inset: 0; z-index: 50; background: #001501; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 0 !important;
+    padding: 12px 20px calc(32px + env(safe-area-inset-bottom)) !important;
+    background-image: radial-gradient(700px 500px at 100% 0%, rgba(32,206,136,.14), transparent 60%);
+  }
+  .nav-open #app > div > header > div > a:first-child { align-self: flex-start; margin-bottom: 28px; }
+  .nav-open #app > div > header > div > nav {
+    display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; gap: 0 !important;
+    text-transform: none !important; letter-spacing: 0 !important; border-top: 1px solid #1C3320;
+  }
+  .nav-open #app > div > header nav a {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px !important; line-height: 1.15; font-weight: 400;
+    padding: 18px 0 !important; border-bottom: 1px solid #1C3320; white-space: normal;
+  }
+  .nav-open #app > div > header nav a::after { display: none; }
+  .nav-open #app > div > header nav a[aria-current] { color: #20CE88 !important; }
+  .nav-open #app > div > header > div > div {
+    display: flex !important; flex-direction: column-reverse !important; align-items: stretch !important; gap: 20px !important; margin-top: 32px;
+  }
+  .nav-open #app > div > header > div > div > a { justify-content: center; min-height: 54px !important; font-size: 13px !important; background: #FFFFFF !important; color: #001501 !important; border-color: #FFFFFF !important; font-weight: 600 !important; }
+  .nav-open #app > div > header > div > div > div { justify-content: center; gap: 14px !important; }
+  .nav-open #app > div > header > div > div > div a { font-size: 16px !important; padding: 12px 14px !important; }
+
+  /* ---- section rhythm: generous but not empty ---- */
+  [style*="padding: 220px 32px 120px"], [style*="padding: 200px 32px 112px"] { padding: 72px 20px 64px !important; }
+  [style*="padding: 144px 32px 120px"] { padding: 72px 20px 64px !important; }
+  [style*="padding: 144px 32px"] { padding: 72px 20px !important; }
+  [style*="padding: 120px 32px"] { padding: 64px 20px !important; }
+  [style*="padding: 96px 32px 40px"] { padding: 56px 20px 32px !important; }
+  [style*="padding: 72px 64px"] { padding: 40px 22px !important; }
+  [style*="padding: 72px 32px"] { padding: 48px 20px !important; }
+  [style*="padding: 56px 32px"] { padding: 40px 20px !important; }
+  [style*="padding: 22px 32px"]:not(#app > div > header > div) { padding: 20px !important; }
+  [style*="padding: 0 32px; display: flex"] { padding-left: 20px !important; padding-right: 20px !important; }
+  [style*="padding: 32px 32px 40px 0"] { padding-right: 0 !important; }
+  footer [style*="padding"] { padding-left: 20px !important; padding-right: 20px !important; }
+  .hero-art { opacity: .45; right: -420px !important; top: -260px !important; }
+}
+
+@media (max-width: 640px) {
+  /* type scale for phones */
+  h1 { font-size: 42px !important; line-height: 1.08 !important; }
+  h2 { font-size: 32px !important; line-height: 1.14 !important; }
+  h2[style*="font-size: 18px"] { font-size: 16px !important; letter-spacing: 1.5px !important; line-height: 1.3 !important; }
+  h2[style*="font-size: 28px"] { font-size: 26px !important; }
+  h3 { line-height: 1.25 !important; }
+  .big-word { font-size: 40px !important; overflow-wrap: anywhere; hyphens: auto; }
+  :lang(ru) .big-word { font-size: 34px !important; }
+  p[style*="font-size: 33px"], div[style*="font-size: 33px"] { font-size: 24px !important; line-height: 1.35 !important; }
+  [style*="font-size: 35px"] { font-size: 28px !important; }
+  [style*="font-size: 50px"] { font-size: 38px !important; }
+  [style*="font-size: 56px"]:not(h1):not(h2) { font-size: 44px !important; }
+  [style*="font-size: 84px"] { font-size: 52px !important; }
+  [style*="font-size: 96px"], [style*="font-size: 100px"] { font-size: 56px !important; }
+  [style*="font-size: 12px"] { font-size: 13px !important; }
+
+  /* cards inside sections: less inner padding so text uses the width */
+  [style*="padding: 40px"]:not([style*="padding: 40px 0"]) { padding: 24px 20px !important; }
+  [style*="padding: 32px 32px 40px 0"] { padding: 24px 0 32px !important; }
+
+  /* primary buttons: full width, centred, comfortable */
+  section a[style*="min-height: 58px"], section button[style*="min-height: 58px"], form button[type="submit"] {
+    display: flex !important; width: 100%; box-sizing: border-box; justify-content: center; text-align: center;
+    padding-left: 20px !important; padding-right: 20px !important; flex: 1 1 100% !important;
+  }
+  /* standalone arrow links and small links get a finger-sized target */
+  section a[style*="text-decoration: underline"]:not(p a):not(li a), section a[style*="font-weight: 600"]:not(p a):not(li a):not([style*="min-height"]),
+  section a[style^="font-size: 16px; font-weight: 500"]:not(p a):not(li a) {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  footer a { display: inline-block; padding: 10px 0; min-height: 44px; box-sizing: border-box; }
+  footer [style*="gap"] { row-gap: 4px; }
+
+  /* option chips (forms) wrap evenly */
+  button[style*="min-height: 44px; padding: 0 16px"] { flex: 1 1 auto; }
+}
+
+@media (max-width: 380px) {
+  h1 { font-size: 36px !important; }
+  h2 { font-size: 29px !important; }
+  [style*="font-size: 56px"]:not(h1):not(h2) { font-size: 38px !important; }
+  #app > div > header > div { padding: 12px 16px !important; }
+  [style*="padding: 144px 32px"], [style*="padding: 120px 32px"] { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+/* ---- portal sign-in page on phones: slim brand bar, form first in view ---- */
+@media (max-width: 900px) {
+  aside[style*="flex: 1 1 420px"] { flex: 1 1 100% !important; padding: 20px 20px 28px !important; gap: 14px !important; }
+  aside[style*="flex: 1 1 420px"] h1 { font-size: 30px !important; line-height: 1.15 !important; }
+  aside[style*="flex: 1 1 420px"] > div p,
+  aside[style*="flex: 1 1 420px"] > ul,
+  aside[style*="flex: 1 1 420px"] > div:last-child:not(:first-child) { display: none !important; }
+  aside[style*="flex: 1 1 420px"] + main, aside[style*="flex: 1 1 420px"] ~ main { padding: 32px 20px 40px !important; }
+  aside[style*="flex: 1 1 420px"] ~ main > div { width: 100%; max-width: 480px !important; margin: 0 auto; }
+
+  /* legacy portal pages: side menu becomes a compact top bar with scrollable tabs */
+  aside[style*="flex: 1 1 240px"] { flex: 1 1 100% !important; min-width: 0; max-width: 100%; padding: 16px 0 0 !important; gap: 12px !important; position: sticky; top: 0; z-index: 20; }
+  aside[style*="flex: 1 1 240px"] > div:first-child { flex-direction: row !important; align-items: baseline; gap: 14px !important; padding: 0 20px; }
+  aside[style*="flex: 1 1 240px"] > div:first-child a { font-size: 24px !important; min-height: 44px; display: inline-flex; align-items: center; }
+  aside[style*="flex: 1 1 240px"] > div:first-child div { font-size: 13px !important; }
+  aside[style*="flex: 1 1 240px"] > nav { flex-direction: row !important; overflow-x: auto; gap: 0 !important; padding: 0 12px; scrollbar-width: none; border-top: 1px solid #1C3320; }
+  aside[style*="flex: 1 1 240px"] > nav::-webkit-scrollbar { display: none; }
+  aside[style*="flex: 1 1 240px"] > nav a { flex: 0 0 auto; white-space: nowrap; min-height: 48px !important; padding: 0 12px !important; font-size: 15px !important; }
+  aside[style*="flex: 1 1 240px"] > :not(:first-child):not(nav) { display: none !important; }
+  aside[style*="flex: 1 1 240px"] ~ main { padding: 28px 20px 48px !important; }
+}

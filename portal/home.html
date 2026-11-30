@@ -88,6 +88,63 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg button{all:unset;cursor:pointer;padding:6px 14px;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .foot{font-size:13px;color:var(--muted);line-height:1.6;padding-top:12px;border-top:1px solid var(--line)}
+
+/* ── phones: app layout — slim top bar, bottom tab bar, vertical timelines, tables as cards ── */
+.rm-inline{display:none}
+.lbl-short{display:none}
+@media (max-width:760px){
+  .shell{display:block}
+  .side{position:sticky;top:0;z-index:30;max-width:none;flex:none;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));flex-direction:row;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 0 #1C3320}
+  .brand{flex-direction:row;align-items:baseline;gap:12px;padding:0}
+  .brand a{font-size:24px;min-height:44px}
+  .brand .eyebrow{font-size:11px;letter-spacing:2.5px}
+  .side .rm{display:none}
+  .signout{margin:0;padding:0 4px;min-height:44px;font-size:14px}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;flex-direction:row;gap:0;background:var(--ink);border-top:1px solid #1C3320;padding:0 4px env(safe-area-inset-bottom)}
+  .nav button{flex:1 1 0;flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:6px 2px;font-size:11.5px;letter-spacing:.2px;text-align:center;color:#C5D1C7}
+  .nav button[aria-current="page"]{background:transparent;color:var(--accent)}
+  .nav button[aria-current="page"] svg{stroke:var(--accent)}
+  .nav svg{width:22px;height:22px;flex:0 0 22px}
+  main{padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
+  .wrap{gap:18px}
+  .head{padding-bottom:14px;gap:8px}
+  .head h1{font-size:32px}
+  .conf{font-size:12px;overflow-wrap:anywhere}
+  h2{font-size:26px}
+  .card{padding:18px;gap:14px}
+  .kpis{grid-template-columns:1fr 1fr;gap:12px}
+  .kpi .label{font-size:11px;letter-spacing:1px}
+  .kpi .value{font-size:26px}
+  .kpi .note{font-size:12.5px}
+  .two{gap:18px}
+  .rm-inline{display:flex}
+  /* deal header stacks */
+  .deal .row{flex-direction:column;align-items:flex-start!important;gap:10px}
+  .deal .row>div:last-child{text-align:left!important}
+  /* timeline: vertical list */
+  .tl{display:flex;flex-direction:column;overflow:visible;padding:4px 0 0}
+  .st{flex-direction:row;align-items:flex-start;gap:12px;min-width:0;padding:0 0 18px 0}
+  .st:before{top:18px;bottom:0;left:8px;right:auto;width:2px;height:auto}
+  .st:last-child{padding-bottom:0}
+  .st .t{flex:1 1 auto;font-size:15px;line-height:18px}
+  .st .d{flex:0 0 auto;font-size:13px;line-height:18px;text-align:right}
+  .dot{flex:0 0 18px}
+  /* tables become stacked cards */
+  table.rt thead{display:none}
+  table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+  table.rt tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  table.rt tr:last-child{border-bottom:none}
+  table.rt td{border:none;padding:3px 0;text-align:left!important;display:flex;justify-content:space-between;gap:16px}
+  table.rt td:first-child{display:block;font-size:16px;padding-bottom:6px}
+  table.rt td[data-label]:not(:first-child):before{content:attr(data-label);color:var(--muted);font-size:13px;font-weight:400}
+  table.rt td:empty{display:none}
+  .tablewrap{overflow:visible}
+  .seg button{padding:8px 14px}
+  .chart svg text{font-size:24px}
+  .lbl-full{display:none}.lbl-short{display:inline}
+  .foot{font-size:12px}
+}
+@media (max-width:360px){.kpis{grid-template-columns:1fr}.nav button{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -99,7 +156,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
     <nav class="nav" id="nav">
       <button data-view="overview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Overview</button>
-      <button data-view="wealth"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg>Wealth management</button>
+      <button data-view="wealth"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg><span class="lbl-full">Wealth management</span><span class="lbl-short">Wealth</span></button>
       <button data-view="deals"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg>Deals</button>
       <button data-view="documents"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Documents</button>
     </nav>
@@ -255,6 +312,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     html += '</div>';
     html += '<div class="card"><h3>Portfolio</h3>' + (w.has ? '<div class="kpi"><div class="value">' + esc(money(w.nav, w.cur)) + '</div><div class="note">Net asset value · ' + esc(w.portfolios[0].latest_valuation ? 'as of ' + date(w.portfolios[0].latest_valuation.as_of) : '') + '</div></div>' + allocation(w) : '<div class="empty">Wealth management services can be added to your mandate. Ask your relationship manager.</div>') + '</div>';
     html += '</section>';
+    var rmd = d.relationship_manager;
+    html += '<section class="card rm-inline"><h3>Your relationship manager</h3><div><div style="font-weight:500;font-size:17px">' + esc(rmd ? ([rmd.first_name, rmd.last_name].filter(Boolean).join(' ') || 'I\'ECO') : 'I\'ECO client service') + '</div>' +
+      '<div class="small muted" style="margin-top:4px;line-height:1.7"><a href="mailto:' + esc(rmd && rmd.email ? rmd.email : 'service@iecoinfo.com') + '">' + esc(rmd && rmd.email ? rmd.email : 'service@iecoinfo.com') + '</a><br><a href="tel:' + esc((rmd && rmd.phone ? rmd.phone : '+442080508008').replace(/\s/g, '')) + '">' + esc(rmd && rmd.phone ? rmd.phone : '+44 20 8050 8008') + '</a></div></div></section>';
     html += '<section class="grid two"><div class="card"><h3>Recent activity</h3>' + activity(d) + '</div>' +
       '<div class="card"><h3>Recent documents</h3>' + docsList((d.documents || []).slice(0, 4)) + '</div></section>';
     return html + foot();
@@ -297,17 +357,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       kpi('Cash available', money(w.cash, w.cur, true), ((w.cash / (w.nav || 1)) * 100).toFixed(1) + '% of portfolio') +
     '</section>';
     html += '<section class="grid two"><div class="card"><div class="row"><h3>Portfolio value</h3><div class="seg" role="group" aria-label="Range">' +
-      '<button data-range="6m" aria-pressed="' + (state.range === '6m') + '">6M</button><button data-range="all" aria-pressed="' + (state.range === 'all') + '">Since inception</button></div></div>' +
+      '<button data-range="6m" aria-pressed="' + (state.range === '6m') + '">6M</button><button data-range="all" aria-pressed="' + (state.range === 'all') + '"><span class="lbl-full">Since inception</span><span class="lbl-short">All</span></button></div></div>' +
       lineChart(shown, w.cur) + '</div>' +
       '<div class="card"><h3>Asset allocation</h3>' + allocation(w) + '</div></section>';
     var rows = w.positions.slice().sort(function (a, b) { return (num(b.market_value) || 0) - (num(a.market_value) || 0); });
-    html += '<section class="card"><div class="row"><h3>Holdings</h3><span class="tiny muted">Prices as of ' + esc(rows[0] && rows[0].price_date ? date(rows[0].price_date) : '—') + '</span></div><div class="tablewrap"><table><thead><tr><th>Instrument</th><th>Asset class</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Market value</th><th class="n">Weight</th><th class="n">Gain / loss</th></tr></thead><tbody>' +
+    html += '<section class="card"><div class="row"><h3>Holdings</h3><span class="tiny muted">Prices as of ' + esc(rows[0] && rows[0].price_date ? date(rows[0].price_date) : '—') + '</span></div><div class="tablewrap"><table class="rt"><thead><tr><th>Instrument</th><th>Asset class</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Market value</th><th class="n">Weight</th><th class="n">Gain / loss</th></tr></thead><tbody>' +
       rows.map(function (x) {
         var mv = num(x.market_value) || 0, cost = (num(x.average_cost) || 0) * (num(x.quantity) || 0), g = mv - cost;
-        return '<tr><td>' + esc(x.instrument_name) + '</td><td class="muted">' + esc(CLASS_LABEL[x.asset_class] || x.asset_class) + '</td><td class="n">' + Number(x.quantity).toLocaleString('en-GB') + '</td><td class="n">' + Number(x.last_price).toLocaleString('en-GB', { minimumFractionDigits: 2 }) + '</td><td class="n">' + money(mv) + '</td><td class="n">' + (mv / (w.nav || 1) * 100).toFixed(1) + '%</td><td class="n ' + (g >= 0 ? 'pos' : 'neg') + '">' + (g >= 0 ? '+' : '') + money(g) + '</td></tr>';
+        return '<tr><td>' + esc(x.instrument_name) + '</td><td class="muted" data-label="Asset class">' + esc(CLASS_LABEL[x.asset_class] || x.asset_class) + '</td><td class="n" data-label="Quantity">' + Number(x.quantity).toLocaleString('en-GB') + '</td><td class="n" data-label="Price">' + Number(x.last_price).toLocaleString('en-GB', { minimumFractionDigits: 2 }) + '</td><td class="n" data-label="Market value">' + money(mv) + '</td><td class="n" data-label="Weight">' + (mv / (w.nav || 1) * 100).toFixed(1) + '%</td><td class="n ' + (g >= 0 ? 'pos' : 'neg') + '" data-label="Gain / loss">' + (g >= 0 ? '+' : '') + money(g) + '</td></tr>';
       }).join('') +
-      '<tr><td>Cash at custodian</td><td class="muted">Cash</td><td class="n"></td><td class="n"></td><td class="n">' + money(w.cash) + '</td><td class="n">' + (w.cash / (w.nav || 1) * 100).toFixed(1) + '%</td><td class="n"></td></tr>' +
-      '<tr><td style="font-weight:600;border-bottom:none">Total</td><td style="border-bottom:none"></td><td style="border-bottom:none"></td><td style="border-bottom:none"></td><td class="n" style="font-weight:600;border-bottom:none">' + money(w.invested + w.cash) + '</td><td class="n" style="border-bottom:none">100%</td><td style="border-bottom:none"></td></tr>' +
+      '<tr><td>Cash at custodian</td><td class="muted" data-label="Asset class">Cash</td><td class="n"></td><td class="n"></td><td class="n" data-label="Market value">' + money(w.cash) + '</td><td class="n" data-label="Weight">' + (w.cash / (w.nav || 1) * 100).toFixed(1) + '%</td><td class="n"></td></tr>' +
+      '<tr><td style="font-weight:600;border-bottom:none">Total</td><td style="border-bottom:none"></td><td style="border-bottom:none"></td><td style="border-bottom:none"></td><td class="n" style="font-weight:600;border-bottom:none" data-label="Portfolio value">' + money(w.invested + w.cash) + '</td><td class="n" style="border-bottom:none" data-label="Weight">100%</td><td style="border-bottom:none"></td></tr>' +
       '</tbody></table></div><div class="tiny muted">All values in ' + esc(w.cur) + '.</div></section>';
     html += '<section class="card"><h3>Mandate details</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">' +
       detail('Portfolio', pf.name) + detail('Strategy', pf.strategy) + detail('Risk profile', pf.risk_profile ? pf.risk_profile[0].toUpperCase() + pf.risk_profile.slice(1) : '—') +
@@ -331,9 +391,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     }).join('') : '<div class="empty">No deals in progress.</div>';
     html += '</section>';
     html += '<section class="card"><div class="row"><h2>Completed</h2><span class="small muted">' + ds.done.length + ' transaction' + (ds.done.length === 1 ? '' : 's') + '</span></div>';
-    html += ds.done.length ? '<div class="tablewrap"><table><thead><tr><th>Transaction</th><th>Type</th><th>Counterparty</th><th class="n">Amount</th><th class="n">Closed</th><th class="n">Duration</th></tr></thead><tbody>' +
+    html += ds.done.length ? '<div class="tablewrap"><table class="rt"><thead><tr><th>Transaction</th><th>Type</th><th>Counterparty</th><th class="n">Amount</th><th class="n">Closed</th><th class="n">Duration</th></tr></thead><tbody>' +
       ds.done.map(function (x) {
-        return '<tr><td><div style="font-weight:500">' + esc(x.name) + '</div><div class="tiny muted">' + esc(x.reference) + '</div></td><td>' + esc(x.deal_type) + '</td><td class="muted">' + esc(x.counterparty || 'Confidential') + '</td><td class="n">' + esc(money(x.amount, x.currency)) + '</td><td class="n">' + esc(date(x.closed_on)) + '</td><td class="n">' + (function (m) { return m + (m === 1 ? ' month' : ' months'); })(monthsBetween(x.opened_on, x.closed_on || x.opened_on)) + '</td></tr>';
+        return '<tr><td><div style="font-weight:500">' + esc(x.name) + '</div><div class="tiny muted">' + esc(x.reference) + '</div></td><td data-label="Type">' + esc(x.deal_type) + '</td><td class="muted" data-label="Counterparty">' + esc(x.counterparty || 'Confidential') + '</td><td class="n" data-label="Amount">' + esc(money(x.amount, x.currency)) + '</td><td class="n" data-label="Closed">' + esc(date(x.closed_on)) + '</td><td class="n" data-label="Duration">' + (function (m) { return m + (m === 1 ? ' month' : ' months'); })(monthsBetween(x.opened_on, x.closed_on || x.opened_on)) + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<div class="empty">Completed transactions will be listed here.</div>';
     html += '</section>';
     html += '<section class="card"><h3>How a transaction progresses</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px">' +
@@ -347,9 +407,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     var html = header('Documents', 'Statements, letters and documents you have shared with us');
     if (!d.organization) return html + emptyOrg();
     var docs = d.documents || [];
-    html += '<section class="card">' + (docs.length ? '<div class="tablewrap"><table><thead><tr><th>Document</th><th>Type</th><th>From</th><th class="n">Date</th><th class="n">Status</th></tr></thead><tbody>' +
+    html += '<section class="card">' + (docs.length ? '<div class="tablewrap"><table class="rt"><thead><tr><th>Document</th><th>Type</th><th>From</th><th class="n">Date</th><th class="n">Status</th></tr></thead><tbody>' +
       docs.map(function (x) {
-        return '<tr><td style="overflow-wrap:anywhere">' + esc(x.file_name) + '</td><td class="muted">' + esc(x.type) + '</td><td class="muted">' + (x.issued_by_ieco ? 'I\'ECO' : 'You') + '</td><td class="n">' + esc(date(x.created_at.slice(0, 10))) + '</td><td class="n"><span class="pill ' + (x.status === 'accepted' ? 'done' : '') + '">' + esc(x.status === 'accepted' ? 'Final' : x.status.replace('_', ' ')) + '</span></td></tr>';
+        return '<tr><td style="overflow-wrap:anywhere">' + esc(x.file_name) + '</td><td class="muted" data-label="Type">' + esc(x.type) + '</td><td class="muted" data-label="From">' + (x.issued_by_ieco ? 'I\'ECO' : 'You') + '</td><td class="n" data-label="Date">' + esc(date(x.created_at.slice(0, 10))) + '</td><td class="n" data-label="Status"><span class="pill ' + (x.status === 'accepted' ? 'done' : '') + '">' + esc(x.status === 'accepted' ? 'Final' : x.status.replace('_', ' ')) + '</span></td></tr>';
       }).join('') + '</tbody></table></div>' : '<div class="empty">No documents yet.</div>') + '</section>';
     return html + foot();
   }
