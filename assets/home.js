@@ -176,14 +176,10 @@
     });
   }
 
-  /* ---------- What we do: the mandate file follows the stage being read ---------- */
+  /* ---------- What we do: the stage being read is brought forward ---------- */
   var mcs = document.querySelectorAll('.mc');
   if (mcs.length) {
-    var mfs = document.querySelectorAll('.mf-sheet');
-    var mSet = function (i) {
-      each(mcs, function (c, k) { c.classList.toggle('is-on', k === i); });
-      each(mfs, function (sh, k) { sh.classList.toggle('is-in', k <= i); sh.classList.toggle('is-done', k < i); sh.classList.toggle('is-cur', k === i); });
-    };
+    var mSet = function (i) { each(mcs, function (c, k) { c.classList.toggle('is-on', k === i); }); };
     mSet(0);
     if ('IntersectionObserver' in window) {
       var mio = new IntersectionObserver(function (es) {
@@ -191,68 +187,6 @@
       }, { rootMargin: '-45% 0px -50% 0px' });
       each(mcs, function (c) { mio.observe(c); });
     }
-  }
-
-  /* ---------- What we do: sector photographs uncover as they arrive ---------- */
-  var srows = document.querySelectorAll('.srow');
-  if (srows.length && !reduce && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('sr-anim');
-    var sio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); sio.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.2 });
-    each(srows, function (r) { sio.observe(r); });
-  }
-
-  /* ---------- Financial advisory: the services as full-screen slides ---------- */
-  var faTabs = document.querySelectorAll('.fa-tab');
-  if (faTabs.length) {
-    var faSec = document.querySelector('.fa');
-    var faSlides = document.querySelectorAll('.fa-slide');
-    var faBgs = document.querySelectorAll('.fa-bg');
-    var faCount = document.querySelector('.fa-count b');
-    var faOn = 0, faReady = false;
-    var faGo = function (i) {
-      i = (i + faSlides.length) % faSlides.length;
-      if (faReady && i !== faOn) {
-        var sl = faSlides[i];
-        sl.classList.remove('is-enter', 'from-left'); void sl.offsetWidth;
-        if (!reduce) { sl.classList.add('is-enter'); if (i < faOn) sl.classList.add('from-left'); }
-      }
-      faSet(i); faOn = i;
-    };
-    var faSet = function (i) {
-      each(faTabs, function (t, k) { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-      each(faSlides, function (sl, k) { sl.hidden = k !== i; });
-      each(faBgs, function (b, k) { b.classList.toggle('is-on', k === i); });
-      if (faCount) faCount.textContent = ('0' + (i + 1)).slice(-2);
-      if (window.innerWidth <= 900) { var t = faTabs[i]; t.parentNode.scrollTo({ left: t.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' }); }
-    };
-    each(faTabs, function (t, k) {
-      t.addEventListener('click', function () { faGo(k); });
-      t.addEventListener('keydown', function (e) {
-        var n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (n) { e.preventDefault(); faGo(faOn + n); faTabs[faOn].focus(); }
-      });
-    });
-    each(document.querySelectorAll('.fa-arrow'), function (a) { a.addEventListener('click', function () { faGo(faOn + Number(a.dataset.dir)); }); });
-    var fx = null;
-    faSec.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') fx = e.clientX; });
-    faSec.addEventListener('pointerup', function (e) { if (fx === null) return; var dx = e.clientX - fx; fx = null; if (Math.abs(dx) > 60) faGo(faOn + (dx < 0 ? 1 : -1)); });
-    var keys = Array.prototype.map.call(faSlides, function (sl) { return sl.dataset.k; });
-    var fromHash = function () { var j = keys.indexOf(location.hash.slice(1)); if (j >= 0) { faGo(j); faSec.scrollIntoView({ behavior: 'auto' }); } };
-    // keep the stage the height of the longest service, so changing slide never moves the page
-    var faFit = function () {
-      var box = document.querySelector('.fa-slides'); box.style.minHeight = '';
-      if (window.innerWidth <= 900) return;
-      var h = 0;
-      each(faSlides, function (sl) { var was = sl.hidden; sl.hidden = false; sl.style.position = 'absolute'; sl.style.visibility = 'hidden'; sl.style.width = box.clientWidth + 'px';
-        h = Math.max(h, sl.offsetHeight); sl.style.position = ''; sl.style.visibility = ''; sl.style.width = ''; sl.hidden = was; });
-      box.style.minHeight = h + 'px';
-    };
-    faSet(0); faFit(); faReady = true; fromHash();
-    var faRt = 0; window.addEventListener('resize', function () { clearTimeout(faRt); faRt = setTimeout(faFit, 150); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(faFit);
-    window.addEventListener('hashchange', fromHash);
   }
 
   /* ---------- Latest transactions: a card comes forward when chosen ---------- */

@@ -103,15 +103,11 @@ STAGES = [
      'We help set up the drawdown schedule and lender reporting, and monitor the covenant and reporting calendar with your team.',
      'A well-run first facility builds the track record for the next one, as with Silk-way 2.0, a follow-on mandate for a returning client.'),
 ]
-sheets = ''.join(f'<li class="mf-sheet" data-i="{i}"><span class="mf-week">{w}</span><span class="mf-name">{doc}</span><span class="mf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="mf-tick" aria-hidden="true"></span></li>' for i, (w, t, doc, *_r) in enumerate(STAGES))
-chapters = ''.join(f"""<article class="mc" data-i="{i}"><div class="mc-week">{w}</div><h3 class="mc-t">{t}</h3><dl class="mc-dl"><div><dt>What happens</dt><dd>{what}</dd></div><div><dt>How we do it</dt><dd>{how}</dd></div><div><dt>Why it matters</dt><dd>{why}</dd></div></dl></article>""" for i, (w, t, doc, what, how, why) in enumerate(STAGES))
+chapters = ''.join(f"""<article class="mc" data-i="{i}"><div class="mc-head"><div class="mc-week">{w}</div><h3 class="mc-t">{t}</h3></div><dl class="mc-dl"><div><dt>What happens</dt><dd>{what}</dd></div><div><dt>How we do it</dt><dd>{how}</dd></div><div><dt>Why it matters</dt><dd>{why}</dd></div></dl></article>""" for i, (w, t, doc, what, how, why) in enumerate(STAGES))
 mandate = f"""<section id="mandate" class="mandate" style="background: #001501; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 64px">
-{head('How a mandate runs', 'The mandate file, stage by stage', 'Each stage adds a document to your mandate file. Timings are indicative and every mandate is planned with you.', light=False)}
-<div class="mf">
-<div class="mf-visual" aria-hidden="true"><div class="mf-desk"><div class="mf-cap"><span class="mf-cap-k">Mandate file</span><span class="mf-cap-s">Strictly confidential</span></div><ol class="mf-stack">{sheets}</ol></div></div>
+{head('How a mandate runs', 'Five stages, one team', 'What happens at each stage, how we do it and why it matters. Timings are indicative and every mandate is planned with you.', light=False)}
 <div class="mf-chapters">{chapters}</div>
-</div>
 </div>
 </section>"""
 
