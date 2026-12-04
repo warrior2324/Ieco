@@ -111,8 +111,11 @@
     set(0);
   }
   var svTabs = document.querySelectorAll('.sv-tab');
-  if (svTabs.length) tabs(svTabs, document.querySelectorAll('.sv-panel'), {
-    onSet: function (i) { if (window.innerWidth <= 900) { var t = svTabs[i]; t.parentNode.scrollTo({ left: t.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' }); } }
+  var svPanels = document.querySelectorAll('.sv-panel');
+  var svStage = document.querySelector('.sv-stage');
+  if (svTabs.length) tabs(svTabs, svPanels, {
+    onSet: function (i) {
+      if (svStage && svPanels[i]) svStage.setAttribute('data-theme', svPanels[i].getAttribute('data-theme') || 'light'); if (window.innerWidth <= 900) { var t = svTabs[i]; t.parentNode.scrollTo({ left: t.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' }); } }
   });
   var hwNodes = document.querySelectorAll('.hw-node');
   if (hwNodes.length) {
@@ -122,6 +125,14 @@
       onSet: function (i) { if (hwFill) hwFill.style.transform = 'scaleX(' + (hwNodes.length > 1 ? i / (hwNodes.length - 1) : 0) + ')'; }
     });
   }
+
+  /* ---------- Latest transactions: a card comes forward when chosen ---------- */
+  var dls = document.querySelectorAll('.dl');
+  each(dls, function (d) {
+    var lift = function () { var on = !d.classList.contains('is-up'); each(dls, function (x) { x.classList.remove('is-up'); }); d.classList.toggle('is-up', on); };
+    d.addEventListener('click', lift);
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lift(); } });
+  });
 
   /* ---------- Eligibility enquiry ---------- */
   var form = document.getElementById('enquiry');
