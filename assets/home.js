@@ -113,16 +113,66 @@
   var svTabs = document.querySelectorAll('.sv-tab');
   var svPanels = document.querySelectorAll('.sv-panel');
   var svStage = document.querySelector('.sv-stage');
+  var svReady = false;
   if (svTabs.length) tabs(svTabs, svPanels, {
     onSet: function (i) {
-      if (svStage && svPanels[i]) svStage.setAttribute('data-theme', svPanels[i].getAttribute('data-theme') || 'light'); if (window.innerWidth <= 900) { var t = svTabs[i]; t.parentNode.scrollTo({ left: t.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' }); } }
+      if (svStage && svPanels[i] && !reduce && svReady) {
+        var pnl = svPanels[i];
+        pnl.classList.remove('is-enter'); svStage.classList.remove('is-sweep'); void pnl.offsetWidth;
+        pnl.classList.add('is-enter'); svStage.classList.add('is-sweep');
+      } if (window.innerWidth <= 900) { var t = svTabs[i]; t.parentNode.scrollTo({ left: t.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' }); } }
   });
+  svReady = true;
   var hwNodes = document.querySelectorAll('.hw-node');
   if (hwNodes.length) {
     var hwFill = document.querySelector('.hw-fill');
     tabs(hwNodes, document.querySelectorAll('.hw-panel'), {
       done: true,
       onSet: function (i) { if (hwFill) hwFill.style.transform = 'scaleX(' + (hwNodes.length > 1 ? i / (hwNodes.length - 1) : 0) + ')'; }
+    });
+  }
+
+  /* ---------- What we do: institutions slider (swipe, arrows, dots, keys) ---------- */
+  var fTrack = document.querySelector('.fsl-track');
+  if (fTrack) {
+    var fSlides = fTrack.querySelectorAll('.fs');
+    var fDots = document.querySelectorAll('.fs-dot');
+    var fArrows = document.querySelectorAll('.fsl-arrow');
+    var fOn = -1;
+    var fMark = function (i) {
+      if (i === fOn) return; fOn = i;
+      each(fSlides, function (sl, k) { sl.classList.toggle('is-on', k === i); sl.setAttribute('aria-hidden', String(k !== i)); });
+      each(fDots, function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); d.classList.toggle('done', k < i); });
+      fArrows[0].disabled = i === 0; fArrows[1].disabled = i === fSlides.length - 1;
+    };
+    var fGo = function (i) {
+      i = Math.max(0, Math.min(fSlides.length - 1, i));
+      fTrack.scrollTo({ left: fSlides[i].offsetLeft - fTrack.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+      fMark(i);
+    };
+    each(fArrows, function (a) { a.addEventListener('click', function () { fGo(fOn + Number(a.dataset.dir)); }); });
+    each(fDots, function (d, k) { d.addEventListener('click', function () { fGo(k); }); });
+    fTrack.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); fGo(fOn + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); fGo(fOn - 1); }
+    });
+    var fRaf = 0;
+    fTrack.addEventListener('scroll', function () {
+      cancelAnimationFrame(fRaf);
+      fRaf = requestAnimationFrame(function () { var step = fSlides.length > 1 ? fSlides[1].offsetLeft - fSlides[0].offsetLeft : 1; fMark(Math.round(fTrack.scrollLeft / Math.max(1, step))); });
+    }, { passive: true });
+    fMark(0);
+  }
+
+  /* ---------- What we do: sectors index swaps the photograph and the story ---------- */
+  var sxTabs = document.querySelectorAll('.sx-tab');
+  if (sxTabs.length) {
+    var sxImgs = document.querySelectorAll('.sx-img');
+    tabs(sxTabs, document.querySelectorAll('.sx-panel'), {
+      onSet: function (i) {
+        each(sxImgs, function (im, k) { im.classList.toggle('is-on', k === i); });
+        if (window.innerWidth <= 900) { var t = sxTabs[i]; t.parentNode.scrollTo({ left: t.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' }); }
+      }
     });
   }
 

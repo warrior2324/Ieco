@@ -119,13 +119,13 @@ SERVICES = [  # copy from the I'ECO Financial Advisory page (iecoinfo.com/financ
 ]
 LINK = {'debt': 'debt advisory', 'strategic': 'strategic finance', 'equity': 'equity advisory', 'ma': 'M&amp;A', 'restructuring': 'restructuring'}
 tabs = ''.join(f'<button type="button" class="sv-tab" role="tab" id="sv-tab-{k}" aria-controls="sv-panel-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><span class="sv-tab-t">{t}</span><span class="sv-tab-bar" aria-hidden="true"></span></button>' for i, (k, t, *_r) in enumerate(SERVICES))
-panels = ''.join(f"""<div class="sv-panel" data-theme="{th}" role="tabpanel" id="sv-panel-{k}" aria-labelledby="sv-tab-{k}"{'' if i == 0 else ' hidden'}><div class="sv-tag">{tag}</div><h3 class="sv-t">{t}</h3><p class="sv-p">{d}</p><div class="sv-cols"><div class="sv-cover"><div class="sv-cover-k">What we cover</div><ul>{''.join(f'<li>{x}</li>' for x in cov)}</ul></div><div class="sv-how"><div class="sv-cover-k">Our approach</div><p>{how}</p><a class="sv-a" href="financial-advisory.html#{k}">Explore {LINK[k]} →</a></div></div></div>""" for i, (k, t, th, tag, d, cov, how) in enumerate(SERVICES))
+panels = ''.join(f"""<div class="sv-panel" role="tabpanel" id="sv-panel-{k}" aria-labelledby="sv-tab-{k}"{'' if i == 0 else ' hidden'}><div class="sv-tag">{tag}</div><h3 class="sv-t">{t}</h3><p class="sv-p">{d}</p><div class="sv-cols"><div class="sv-cover"><div class="sv-cover-k">What we cover</div><ul>{''.join(f'<li style="--i: {j}">{x}</li>' for j, x in enumerate(cov))}</ul></div><div class="sv-how"><div class="sv-cover-k">Our approach</div><p>{how}</p><a class="sv-a" href="financial-advisory.html#{k}">Explore {LINK[k]} →</a></div></div></div>""" for i, (k, t, th, tag, d, cov, how) in enumerate(SERVICES))
 advisory = f"""<section id="advisory" class="solutions" style="background: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px 72px; align-items: flex-end; justify-content: space-between"><div style="display: flex; flex-direction: column; gap: 14px">{eyebrow('Financial advisory', '#0F6B45')}<h2 style="margin: 0; {SERIF}; font-size: 56px; line-height: 1.08; font-weight: 500; color: #001501; letter-spacing: -0.01em">Solutions for every business need</h2></div><p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.65; color: #46544A">Independent financial advice across the capital structure, from bespoke debt solutions to equity raises and complex restructurings.</p></div>
 <div class="sv">
 <div class="sv-tabs" role="tablist" aria-label="Advisory services" aria-orientation="vertical">{tabs}</div>
-<div class="sv-stage" data-theme="green"><span class="sv-rings" aria-hidden="true"></span>{panels}</div>
+<div class="sv-stage"><span class="sv-rings" aria-hidden="true"></span><span class="sv-sweep" aria-hidden="true"></span>{panels}</div>
 </div>
 </div>
 </section>"""
