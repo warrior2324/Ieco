@@ -80,27 +80,42 @@ fi = f"""<section id="financial-institutions" style="background: #FFFFFF">
 </div>
 </section>"""
 
-# ---------------- How a mandate runs: the homepage timeline, shorter, written for institutions ----------------
-STEPS = [
-    ('Introduction', 'Week 1', 'A tailored eligibility call with a senior adviser.', 'Your size, jurisdiction and financing objectives', 'A clear view of fit and next steps'),
-    ('Institutional profile', 'Weeks 1–3', 'Your profile, prepared with you in the client portal.', 'Financing request and audited financial statements', 'A lender-ready profile'),
-    ('Investor matching', 'Weeks 3–8', 'Lenders matched and approached under confidentiality.', 'Answers to lender questions, coordinated by I\'ECO', 'Indicative interest'),
-    ('Terms to closing', 'Weeks 8–16', 'Terms compared and negotiated in your interest alone.', 'Due diligence with your legal counsel', 'A signed facility agreement'),
-    ('Disbursement &amp; monitoring', 'Weeks 16–32', 'Funds drawn down, with reporting set up from day one.', 'Conditions precedent and drawdown requests', 'Capital deployed, relationship maintained'),
+# ---------------- How a mandate runs: a mandate file that builds as the reader moves through each stage ----------------
+STAGES = [
+    ('Week 1', 'Introduction', 'Eligibility note',
+     'We begin with a tailored eligibility call between your senior team and an I\'ECO adviser. We discuss your institution, your funding objectives, the instruments you are considering and the timetable you are working to.',
+     'Before the call we review your public information, so the conversation is specific from the start. Afterwards we confirm the scope of the mandate, confidentiality and engagement terms in writing.',
+     'A clear, early view of fit saves time on both sides, and means lenders are only approached with a mandate that can close.'),
+    ('Weeks 1–3', 'Institutional profile', 'Institutional profile',
+     'We prepare a single institutional profile with you in the secure client portal: your history, ownership and financial position, together with the financing request and the intended use of proceeds.',
+     'We pre-fill the profile from public sources for your team to confirm, request audited financial statements and supporting documents, and invite colleagues to complete the sections they own.',
+     'Lenders decide faster when information is complete, consistent and presented the way credit committees expect to see it.'),
+    ('Weeks 3–8', 'Investor matching', 'Mandate summary · NDA',
+     'We identify the lenders and investors best suited to your country, size and instrument, drawing on long-standing relationships with capital providers and institutional investors.',
+     'Lenders first receive a confidential mandate summary. Full information is released only under a non-disclosure agreement, and I\'ECO coordinates every question and information request.',
+     'A focused shortlist protects your confidentiality and brings forward the counterparties most likely to commit.'),
+    ('Weeks 8–16', 'Terms to closing', 'Term sheet · Facility agreement',
+     'Indicative terms are compared side by side on pricing, tenor, covenants and security, then negotiated on your behalf.',
+     'Acting independently of any lender, we lead the negotiation, manage due diligence and work with your legal counsel on documentation and conditions precedent through to signing.',
+     'Independent advice keeps the negotiation focused on your interests and the timetable on track.'),
+    ('Weeks 16–32', 'Disbursement &amp; monitoring', 'Drawdown &amp; reporting',
+     'Once the conditions precedent are satisfied, funds are drawn down and put to work.',
+     'We help set up the drawdown schedule and lender reporting, and monitor the covenant and reporting calendar with your team.',
+     'A well-run first facility builds the track record for the next one, as with Silk-way 2.0, a follow-on mandate for a returning client.'),
 ]
-nodes = ''.join(f'<button type="button" class="hw-node" role="tab" id="hw-tab-{i}" aria-controls="hw-panel-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><span class="hw-dot" aria-hidden="true"></span><span class="hw-t">{t}</span><span class="hw-w">{w}</span></button>' for i, (t, w, *_r) in enumerate(STEPS))
-panels = ''.join(f"""<div class="hw-panel" role="tabpanel" id="hw-panel-{i}" aria-labelledby="hw-tab-{i}"{'' if i == 0 else ' hidden'}><div class="hw-left"><div class="hw-step">{w}</div><h3 class="hw-pt">{t}</h3><p class="hw-pd">{d}</p></div><div class="hw-pair"><div><span>You provide</span>{give}</div><div><span>You receive</span>{get}</div></div></div>""" for i, (t, w, d, give, get) in enumerate(STEPS))
-mandate = f"""<section id="mandate" class="how" style="background: #001501; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 56px">
-{head('How a mandate runs', 'Five stages, one team', 'What your institution provides and receives at each stage. Timings are indicative and every mandate is planned with you.', light=False)}
-<div class="hw hw--short">
-<div class="hw-rail" role="tablist" aria-label="Stages of a mandate"><span class="hw-line" aria-hidden="true"><span class="hw-fill"></span></span>{nodes}</div>
-<div class="hw-stage">{panels}</div>
+sheets = ''.join(f'<li class="mf-sheet" data-i="{i}"><span class="mf-week">{w}</span><span class="mf-name">{doc}</span><span class="mf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="mf-tick" aria-hidden="true"></span></li>' for i, (w, t, doc, *_r) in enumerate(STAGES))
+chapters = ''.join(f"""<article class="mc" data-i="{i}"><div class="mc-week">{w}</div><h3 class="mc-t">{t}</h3><dl class="mc-dl"><div><dt>What happens</dt><dd>{what}</dd></div><div><dt>How we do it</dt><dd>{how}</dd></div><div><dt>Why it matters</dt><dd>{why}</dd></div></dl></article>""" for i, (w, t, doc, what, how, why) in enumerate(STAGES))
+mandate = f"""<section id="mandate" class="mandate" style="background: #001501; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 64px">
+{head('How a mandate runs', 'The mandate file, stage by stage', 'Each stage adds a document to your mandate file. Timings are indicative and every mandate is planned with you.', light=False)}
+<div class="mf">
+<div class="mf-visual" aria-hidden="true"><div class="mf-desk"><div class="mf-cap"><span class="mf-cap-k">Mandate file</span><span class="mf-cap-s">Strictly confidential</span></div><ol class="mf-stack">{sheets}</ol></div></div>
+<div class="mf-chapters">{chapters}</div>
 </div>
 </div>
 </section>"""
 
-# ---------------- Sectors of focus: index + large photograph ----------------
+# ---------------- Sectors of focus: each photograph beside its own story ----------------
 SECTORS = [
     ('mining', 'Mining', '7', 'Advancing critical resources for a sustainable future',
      'Our mining investments focus on critical minerals and metals vital to industrial development, clean energy technologies and global supply chains. We take a disciplined approach to operational efficiency, environmental responsibility and community impact, creating long-term value while supporting the foundation of a sustainable, modern economy.',
@@ -118,23 +133,19 @@ SECTORS = [
      'We invest across the energy spectrum, from traditional oil and gas to renewable sources such as solar, wind and hydro. Our approach balances immediate energy demands with the imperative for long-term sustainability, focusing on operational efficiency, innovation and a responsible transition to a low-carbon future.',
      ['Oil and gas', 'Solar, wind and hydro', 'Low-carbon transition'], None),
 ]
-idx = ''.join(f'<button type="button" class="sx-tab" role="tab" id="sx-tab-{k}" aria-controls="sx-panel-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><span class="sx-name">{n}</span><span class="sx-count">{c}<small>projects</small></span><span class="sx-bar" aria-hidden="true"></span></button>' for i, (k, n, c, *_r) in enumerate(SECTORS))
-imgs = ''.join(f'<img class="sx-img{" is-on" if i == 0 else ""}" data-k="{k}" src="{ST}sectors/{k}.jpg" alt="" loading="{"eager" if i == 0 else "lazy"}">' for i, (k, *_r) in enumerate(SECTORS))
-sp = ''
+POS = {'mining': 'center 72%', 'infrastructure': 'center 55%', 'realestate': 'center 40%', 'commodities': 'center 50%', 'energy': 'center 50%'}
+rows = ''
 for i, (k, n, c, tag, text, chips, deal) in enumerate(SECTORS):
-    dh = (f'<div class="sx-deal"><span class="sx-deal-k">Transaction advised</span><span class="sx-deal-n"><img src="assets/flags/{deal[0]}.svg" alt="" width="20" height="15">{deal[1]}</span>'
-          f'<span class="sx-deal-a">{deal[2]}</span><span class="sx-deal-t">{deal[3]}</span></div>') if deal else ''
-    sp += (f'<div class="sx-panel" role="tabpanel" id="sx-panel-{k}" aria-labelledby="sx-tab-{k}"{"" if i == 0 else " hidden"}>'
-           f'<div class="sx-tag">{tag}</div><h3 class="sx-t">{n}</h3><p class="sx-p">{text}</p>'
-           f'<ul class="sx-chips">{"".join(f"<li>{x}</li>" for x in chips)}</ul>'
-           f'<div class="sx-foot"><div class="sx-stat"><span class="sx-stat-n">{c}</span><span class="sx-stat-t">executed projects</span></div>{dh}</div></div>')
+    dh = (f'<div class="sr-deal"><span class="sr-deal-k">Transaction advised</span><span class="sr-deal-n"><img src="assets/flags/{deal[0]}.svg" alt="" width="20" height="15">{deal[1]}</span>'
+          f'<span class="sr-deal-a">{deal[2]}</span><span class="sr-deal-t">{deal[3]}</span></div>') if deal else ''
+    rows += (f'<article class="srow" id="sector-{k}"><figure class="srow-fig"><img src="{ST}sectors/{k}.jpg" alt="" loading="lazy" style="object-position: {POS[k]}"></figure>'
+             f'<div class="srow-txt"><div class="srow-tag">{tag}</div><h3 class="srow-t">{n}</h3><p class="srow-p">{text}</p>'
+             f'<ul class="srow-chips">{"".join(f"<li>{x}</li>" for x in chips)}</ul>'
+             f'<div class="srow-foot"><div class="srow-stat"><span class="srow-n">{c}</span><span class="srow-s">executed projects</span></div>{dh}</div></div></article>')
 sectors = f"""<section id="sectors" style="background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 48px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 72px">
 {head('Sectors of focus', 'Beyond financial institutions', 'We identify high-potential opportunities across five further sectors that drive global innovation, resilience and long-term value, with 164 projects executed between them.')}
-<div class="sx">
-<div class="sx-index" role="tablist" aria-label="Sectors" aria-orientation="vertical">{idx}</div>
-<div class="sx-stage"><div class="sx-photo">{imgs}</div><div class="sx-card">{sp}</div></div>
-</div>
+<div class="srows">{rows}</div>
 </div>
 </section>"""
 
