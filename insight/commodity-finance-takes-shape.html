@@ -59,15 +59,38 @@ a{color:#0F6B45}a:hover{color:#001501}
 </div>
 </section>
 
-<section id="connect" style="background: #F4F6F3">
-<div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 56px; line-height: 1.08; font-weight: 500; color: #001501; letter-spacing: -0.01em">Engage with I'ECO</h2>
-<p style="margin: 0; font-size: 17px; color: #46544A; line-height: 1.6">An introductory call with a relationship manager. All information is treated as strictly confidential.</p>
+<section id="connect" class="closing cx-sec" style="background: #001501; color: #FFFFFF">
+<div class="cx">
+<div class="cx-intro">
+<div style="width: 72px; height: 1px; background: #20CE88"></div>
+<div class="cx-eb">Contact</div>
+<h2 class="cx-h">Engage with I'ECO</h2>
+<p class="cx-p">Send us a message or book an introductory call with a relationship manager. All information is treated as strictly confidential.</p>
+<ul class="cx-details">
+<li><span>General enquiries</span><a href="mailto:service@iecoinfo.com">service@iecoinfo.com</a></li>
+<li><span>Telephone</span><a href="tel:+442080508008">+44 20 8050 8008</a></li>
+<li><span>Office</span>100 Bishopsgate, London EC2N 4AG</li>
+</ul>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="../connect.html" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 36px; background: #001501; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 2.5px; font-size: 13px; font-weight: 500">Book a call</a>
-<a href="mailto:service@iecoinfo.com" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 36px; border: 1px solid #001501; color: #001501; text-decoration: none; font-size: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: 2.5px; font-size: 13px; font-weight: 500">service@iecoinfo.com</a>
+<div class="cx-card"><span id="book" class="cx-anchor"></span>
+<div class="cx-tabs" role="tablist" aria-label="Engage with I'ECO"><button type="button" class="cx-tab" role="tab" data-mode="message" aria-selected="true">Send a message</button><button type="button" class="cx-tab" role="tab" data-mode="booking" aria-selected="false" tabindex="-1">Book a call</button><span class="cx-tab-ink" aria-hidden="true"></span></div>
+<form class="cx-form" novalidate>
+<div class="ef-grid"><div class="ef"><label for="cx-first_name">First name <span class="req" aria-hidden="true">*</span></label><input id="cx-first_name" name="first_name" type="text" autocomplete="given-name" required aria-required="true" maxlength="300"><span class="ef-err" data-err="first_name"></span></div><div class="ef"><label for="cx-last_name">Last name <span class="req" aria-hidden="true">*</span></label><input id="cx-last_name" name="last_name" type="text" autocomplete="family-name" required aria-required="true" maxlength="300"><span class="ef-err" data-err="last_name"></span></div><div class="ef"><label for="cx-email">Work email <span class="req" aria-hidden="true">*</span></label><input id="cx-email" name="email" type="email" autocomplete="email" required aria-required="true" maxlength="300"><span class="ef-err" data-err="email"></span></div><div class="ef"><label for="cx-company">Organisation <span class="req" aria-hidden="true">*</span></label><input id="cx-company" name="company" type="text" autocomplete="organization" required aria-required="true" maxlength="300"><span class="ef-err" data-err="company"></span></div><div class="ef"><label for="cx-phone">Phone <span class="opt">Optional</span></label><input id="cx-phone" name="phone" type="tel" autocomplete="tel" maxlength="300"><span class="ef-err" data-err="phone"></span></div><div class="ef"><label for="cx-persona">I am <span class="req" aria-hidden="true">*</span></label><select id="cx-persona" name="persona" required aria-required="true"><option value="">Select</option><option value="financial_institution">A bank or financial institution</option><option value="lender_investor">A lender or investor</option><option value="existing_client">An existing client</option><option value="other">Other</option></select><span class="ef-err" data-err="persona"></span></div></div>
+<div class="cx-msg"><div class="ef"><label for="cx-message">Message <span class="req" aria-hidden="true">*</span></label><textarea id="cx-message" name="message" rows="4" maxlength="3000" placeholder="How can we help?"></textarea><span class="ef-err" data-err="message"></span></div></div>
+<div class="cx-book" hidden>
+<div class="cx-k">Choose a day</div><div class="cx-days" role="group" aria-label="Choose a day"></div>
+<div class="cx-k">Choose a time <span>UK time</span></div><div class="cx-times" role="group" aria-label="Choose a time"></div>
+<p class="cx-state" aria-live="polite" hidden></p>
+<p class="cx-pick" aria-live="polite" hidden></p><span class="ef-err" data-err="slot"></span>
+<div class="ef"><label for="cx-topic">What would you like to discuss? <span class="opt">Optional</span></label><input id="cx-topic" name="topic" type="text" maxlength="300"></div>
+</div>
+<div class="hp" aria-hidden="true"><label for="cx-website">Website</label><input id="cx-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input type="checkbox" name="consent" required><span>I agree that I'ECO may use these details to respond to me, in line with the <a href="https://www.iecoinfo.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+<span class="ef-err" data-err="consent"></span>
+<div class="form-error" role="alert" hidden></div>
+<button type="submit" class="submit cx-submit">Send message</button>
+</form>
+<div class="cx-done" hidden tabindex="-1"><div class="done-mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 class="cx-done-t done-t"></h3><p class="cx-done-p done-p"></p><p class="cx-done-ref done-ref"></p><button type="button" class="cx-again">Send another</button></div>
 </div>
 </div>
 </section>
@@ -105,5 +128,6 @@ a{color:#0F6B45}a:hover{color:#001501}
 </div>
 </div>
 <script src="../assets/motion.js" defer></script>
+<script src="../assets/contact.js" defer></script>
 </body>
 </html>

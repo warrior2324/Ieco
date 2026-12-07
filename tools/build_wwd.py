@@ -80,34 +80,19 @@ fi = f"""<section id="financial-institutions" style="background: #FFFFFF">
 </div>
 </section>"""
 
-# ---------------- How a mandate runs: a mandate file that builds as the reader moves through each stage ----------------
+# ---------------- How a mandate runs: five short stages, each placed on a 32-week scale ----------------
 STAGES = [
-    ('Week 1', 'Introduction', 'Eligibility note',
-     'We begin with a tailored eligibility call between your senior team and an I\'ECO adviser. We discuss your institution, your funding objectives, the instruments you are considering and the timetable you are working to.',
-     'Before the call we review your public information, so the conversation is specific from the start. Afterwards we confirm the scope of the mandate, confidentiality and engagement terms in writing.',
-     'A clear, early view of fit saves time on both sides, and means lenders are only approached with a mandate that can close.'),
-    ('Weeks 1–3', 'Institutional profile', 'Institutional profile',
-     'We prepare a single institutional profile with you in the secure client portal: your history, ownership and financial position, together with the financing request and the intended use of proceeds.',
-     'We pre-fill the profile from public sources for your team to confirm, request audited financial statements and supporting documents, and invite colleagues to complete the sections they own.',
-     'Lenders decide faster when information is complete, consistent and presented the way credit committees expect to see it.'),
-    ('Weeks 3–8', 'Investor matching', 'Mandate summary · NDA',
-     'We identify the lenders and investors best suited to your country, size and instrument, drawing on long-standing relationships with capital providers and institutional investors.',
-     'Lenders first receive a confidential mandate summary. Full information is released only under a non-disclosure agreement, and I\'ECO coordinates every question and information request.',
-     'A focused shortlist protects your confidentiality and brings forward the counterparties most likely to commit.'),
-    ('Weeks 8–16', 'Terms to closing', 'Term sheet · Facility agreement',
-     'Indicative terms are compared side by side on pricing, tenor, covenants and security, then negotiated on your behalf.',
-     'Acting independently of any lender, we lead the negotiation, manage due diligence and work with your legal counsel on documentation and conditions precedent through to signing.',
-     'Independent advice keeps the negotiation focused on your interests and the timetable on track.'),
-    ('Weeks 16–32', 'Disbursement &amp; monitoring', 'Drawdown &amp; reporting',
-     'Once the conditions precedent are satisfied, funds are drawn down and put to work.',
-     'We help set up the drawdown schedule and lender reporting, and monitor the covenant and reporting calendar with your team.',
-     'A well-run first facility builds the track record for the next one, as with Silk-way 2.0, a follow-on mandate for a returning client.'),
+    ('Week 1', 0, 1, 'Introduction', 'A tailored eligibility call with a senior adviser. Scope and confidentiality are agreed in writing.'),
+    ('Weeks 1–3', 1, 3, 'Institutional profile', 'One complete profile, prepared with you in the secure client portal.'),
+    ('Weeks 3–8', 3, 8, 'Investor matching', 'A focused shortlist of suitable lenders, with full information shared only under NDA.'),
+    ('Weeks 8–16', 8, 16, 'Terms to closing', 'Terms negotiated in your interest alone, through due diligence to signing.'),
+    ('Weeks 16–32', 16, 32, 'Disbursement &amp; monitoring', 'Funds drawn down, reporting set up and the relationship kept for the next facility.'),
 ]
-chapters = ''.join(f"""<article class="mc" data-i="{i}"><div class="mc-head"><div class="mc-week">{w}</div><h3 class="mc-t">{t}</h3></div><dl class="mc-dl"><div><dt>What happens</dt><dd>{what}</dd></div><div><dt>How we do it</dt><dd>{how}</dd></div><div><dt>Why it matters</dt><dd>{why}</dd></div></dl></article>""" for i, (w, t, doc, what, how, why) in enumerate(STAGES))
+cards = ''.join(f"""<li class="mr" style="--a: {a0 / 32:.4f}; --b: {(b0 - a0) / 32:.4f}; --d: {i * 140}ms"><span class="mr-w">{w}</span><h3 class="mr-t">{t}</h3><p class="mr-p">{d}</p><span class="mr-scale" aria-hidden="true"><span class="mr-bar"></span></span></li>""" for i, (w, a0, b0, t, d) in enumerate(STAGES))
 mandate = f"""<section id="mandate" class="mandate" style="background: #001501; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 64px">
-{head('How a mandate runs', 'Five stages, one team', 'What happens at each stage, how we do it and why it matters. Timings are indicative and every mandate is planned with you.', light=False)}
-<div class="mf-chapters">{chapters}</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 56px">
+{head('How a mandate runs', 'Five stages, one team', 'From the first call to disbursement in around 32 weeks. Timings are indicative and every mandate is planned with you.', light=False)}
+<ol class="mrs">{cards}</ol>
 </div>
 </section>"""
 

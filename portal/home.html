@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I'ECO Holdings — Client portal</title>
+<title>I'ECO Holdings | Client portal</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
@@ -89,7 +89,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .foot{font-size:13px;color:var(--muted);line-height:1.6;padding-top:12px;border-top:1px solid var(--line)}
 
-/* ── phones: app layout — slim top bar, bottom tab bar, vertical timelines, tables as cards ── */
+/* phones: app layout, slim top bar, bottom tab bar, vertical timelines, tables as cards ── */
 .rm-inline{display:none}
 .lbl-short{display:none}
 @media (max-width:760px){
@@ -194,7 +194,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
   function num(v) { return v == null ? null : Number(v); }
   function money(v, cur, compact) {
-    if (v == null) return '—';
+    if (v == null) return 'n/a';
     var n = Number(v);
     if (compact) {
       var a = Math.abs(n), s = a >= 1e9 ? (n/1e9).toFixed(2)+'bn' : a >= 1e6 ? (n/1e6).toFixed(2)+'m' : a >= 1e3 ? (n/1e3).toFixed(1)+'k' : n.toFixed(0);
@@ -202,7 +202,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     }
     return (cur ? cur + ' ' : '') + n.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
   }
-  function pct(v, dp) { if (v == null || isNaN(v)) return '—'; var n = Number(v) * 100; return (n > 0 ? '+' : '') + n.toFixed(dp == null ? 2 : dp) + '%'; }
+  function pct(v, dp) { if (v == null || isNaN(v)) return 'n/a'; var n = Number(v) * 100; return (n > 0 ? '+' : '') + n.toFixed(dp == null ? 2 : dp) + '%'; }
   function date(d, opts) { if (!d) return ''; var x = new Date(d + (String(d).length === 10 ? 'T00:00:00' : '')); return x.toLocaleDateString('en-GB', opts || { day:'numeric', month:'short', year:'numeric' }); }
   function monthsBetween(a, b) { var x = new Date(a), y = new Date(b); return Math.max(1, Math.round((y - x) / (1000*60*60*24*30.4))); }
   function greeting() { var h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
@@ -298,9 +298,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     var doneVal = ds.done.reduce(function (s, x) { return s + (x.currency === 'USD' ? num(x.amount) || 0 : 0); }, 0);
     var pipeVal = ds.active.reduce(function (s, x) { return s + (x.currency === 'USD' ? num(x.amount) || 0 : 0); }, 0);
     html += '<section class="grid kpis" aria-label="Key figures">' +
-      kpi('Assets under management', w.has ? money(w.nav, w.cur, true) : '—', w.has ? (w.ytd != null ? '<span class="' + (w.ytd >= 0 ? 'pos' : 'neg') + '">' + pct(w.ytd) + '</span> year to date' : 'Latest valuation') : 'No portfolio yet') +
+      kpi('Assets under management', w.has ? money(w.nav, w.cur, true) : 'n/a', w.has ? (w.ytd != null ? '<span class="' + (w.ytd >= 0 ? 'pos' : 'neg') + '">' + pct(w.ytd) + '</span> year to date' : 'Latest valuation') : 'No portfolio yet') +
       kpi('Active deals', String(ds.active.length), ds.active.length ? money(pipeVal, 'USD', true) + ' in USD pipeline' : 'None in progress') +
-      kpi('Deals completed', String(ds.done.length), ds.done.length ? money(doneVal, 'USD', true) + ' closed in USD' : '—') +
+      kpi('Deals completed', String(ds.done.length), ds.done.length ? money(doneVal, 'USD', true) + ' closed in USD' : 'n/a') +
       kpi('Next milestone', nextMilestone(ds.active).label, nextMilestone(ds.active).note) +
     '</section>';
     html += '<section class="grid two">';
@@ -323,7 +323,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   function nextMilestone(active) {
     var best = null;
     active.forEach(function (d) { (d.milestones || []).forEach(function (m) { if (!m.completed_on && m.due_on && (!best || m.due_on < best.m.due_on)) best = { d: d, m: m }; }); });
-    if (!best) return { label: '—', note: 'No dated milestones' };
+    if (!best) return { label: 'n/a', note: 'No dated milestones' };
     return { label: date(best.m.due_on, { day:'numeric', month:'short' }), note: esc(best.m.title) + ' · ' + esc(best.d.name) };
   }
   function activity(d) {
@@ -361,7 +361,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       lineChart(shown, w.cur) + '</div>' +
       '<div class="card"><h3>Asset allocation</h3>' + allocation(w) + '</div></section>';
     var rows = w.positions.slice().sort(function (a, b) { return (num(b.market_value) || 0) - (num(a.market_value) || 0); });
-    html += '<section class="card"><div class="row"><h3>Holdings</h3><span class="tiny muted">Prices as of ' + esc(rows[0] && rows[0].price_date ? date(rows[0].price_date) : '—') + '</span></div><div class="tablewrap"><table class="rt"><thead><tr><th>Instrument</th><th>Asset class</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Market value</th><th class="n">Weight</th><th class="n">Gain / loss</th></tr></thead><tbody>' +
+    html += '<section class="card"><div class="row"><h3>Holdings</h3><span class="tiny muted">Prices as of ' + esc(rows[0] && rows[0].price_date ? date(rows[0].price_date) : 'n/a') + '</span></div><div class="tablewrap"><table class="rt"><thead><tr><th>Instrument</th><th>Asset class</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Market value</th><th class="n">Weight</th><th class="n">Gain / loss</th></tr></thead><tbody>' +
       rows.map(function (x) {
         var mv = num(x.market_value) || 0, cost = (num(x.average_cost) || 0) * (num(x.quantity) || 0), g = mv - cost;
         return '<tr><td>' + esc(x.instrument_name) + '</td><td class="muted" data-label="Asset class">' + esc(CLASS_LABEL[x.asset_class] || x.asset_class) + '</td><td class="n" data-label="Quantity">' + Number(x.quantity).toLocaleString('en-GB') + '</td><td class="n" data-label="Price">' + Number(x.last_price).toLocaleString('en-GB', { minimumFractionDigits: 2 }) + '</td><td class="n" data-label="Market value">' + money(mv) + '</td><td class="n" data-label="Weight">' + (mv / (w.nav || 1) * 100).toFixed(1) + '%</td><td class="n ' + (g >= 0 ? 'pos' : 'neg') + '" data-label="Gain / loss">' + (g >= 0 ? '+' : '') + money(g) + '</td></tr>';
@@ -370,12 +370,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       '<tr><td style="font-weight:600;border-bottom:none">Total</td><td style="border-bottom:none"></td><td style="border-bottom:none"></td><td style="border-bottom:none"></td><td class="n" style="font-weight:600;border-bottom:none" data-label="Portfolio value">' + money(w.invested + w.cash) + '</td><td class="n" style="border-bottom:none" data-label="Weight">100%</td><td style="border-bottom:none"></td></tr>' +
       '</tbody></table></div><div class="tiny muted">All values in ' + esc(w.cur) + '.</div></section>';
     html += '<section class="card"><h3>Mandate details</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">' +
-      detail('Portfolio', pf.name) + detail('Strategy', pf.strategy) + detail('Risk profile', pf.risk_profile ? pf.risk_profile[0].toUpperCase() + pf.risk_profile.slice(1) : '—') +
+      detail('Portfolio', pf.name) + detail('Strategy', pf.strategy) + detail('Risk profile', pf.risk_profile ? pf.risk_profile[0].toUpperCase() + pf.risk_profile.slice(1) : 'n/a') +
       detail('Base currency', pf.base_currency) + detail('Inception', date(pf.inception_date)) + detail('Custodian', pf.custodian) + detail('Benchmark', pf.benchmark) +
       '</div></section>';
     return html + foot();
   }
-  function detail(k, v) { return '<div><div class="tiny muted" style="text-transform:uppercase;letter-spacing:1.5px">' + esc(k) + '</div><div style="margin-top:4px">' + esc(v || '—') + '</div></div>'; }
+  function detail(k, v) { return '<div><div class="tiny muted" style="text-transform:uppercase;letter-spacing:1.5px">' + esc(k) + '</div><div style="margin-top:4px">' + esc(v || 'n/a') + '</div></div>'; }
 
   function viewDeals() {
     var d = state.data, ds = dealsSplit(d);
@@ -423,7 +423,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     var v = VIEWS[state.view] ? state.view : 'overview';
     $view.innerHTML = VIEWS[v]();
     document.querySelectorAll('#nav button').forEach(function (b) { if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    document.title = 'I\'ECO Holdings — ' + { overview:'Client portal', wealth:'Wealth management', deals:'Deals', documents:'Documents' }[v];
+    document.title = 'I\'ECO Holdings | ' + { overview:'Client portal', wealth:'Wealth management', deals:'Deals', documents:'Documents' }[v];
   }
   function go(v) { state.view = v; history.pushState(null, '', '#' + v); render(); window.scrollTo(0, 0); }
   window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (state.data && VIEWS[h] && h !== state.view) { state.view = h; render(); } });

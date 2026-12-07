@@ -6,13 +6,13 @@
   var T = RU ? {
     select: 'Выберите страну', fit0: 'Выберите размер активов, чтобы узнать, подходим ли мы вам.',
     strong: 'Отличное соответствие: это наш основной диапазон.', possible: 'Возможное соответствие: рассматриваем индивидуально.', review: 'Не страшно: мы уточним по открытым данным.',
-    req: 'Обязательное поле', email: 'Введите корректный рабочий email', pick: 'Выберите хотя бы один вариант', consent: 'Подтвердите согласие, чтобы продолжить',
+    req: 'Обязательное поле', email: 'Введите корректный рабочий email', pick: 'Выберите вариант', consent: 'Подтвердите согласие, чтобы продолжить',
     sending: 'Отправка…', submit: 'Отправить в I’ECO', fail: 'Не удалось отправить запрос. Попробуйте ещё раз или напишите на service@iecoinfo.com.', fix: 'Пожалуйста, заполните отмеченные поля.'
   } : {
     select: 'Select country', fit0: 'Select your asset size to see whether we are a fit.',
     strong: 'Strong fit: this is our core range.', possible: 'Possible fit: we review case by case.', review: 'No problem: we will check from public data.',
-    req: 'Required', email: 'Enter a valid work email', pick: 'Select at least one option', consent: 'Please confirm to continue',
-    sending: 'Sending…', submit: 'Submit to I’ECO', fail: 'We could not send your request. Please try again or email service@iecoinfo.com.', fix: 'Please complete the highlighted fields.'
+    req: 'Required', email: 'Enter a valid work email', pick: 'Please select an option', consent: 'Please confirm to continue',
+    sending: 'Sending…', submit: 'Send to I’ECO', fail: 'We could not send your request. Please try again or email service@iecoinfo.com.', fix: 'Please complete the highlighted fields.'
   };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -176,17 +176,27 @@
     });
   }
 
-  /* ---------- What we do: the stage being read is brought forward ---------- */
-  var mcs = document.querySelectorAll('.mc');
-  if (mcs.length) {
-    var mSet = function (i) { each(mcs, function (c, k) { c.classList.toggle('is-on', k === i); }); };
-    mSet(0);
-    if ('IntersectionObserver' in window) {
+  /* ---------- What we do: mandate stages rise in turn, then the focus moves gently from stage to stage ---------- */
+  var mrs = document.querySelector('.mrs');
+  if (mrs) {
+    var mr = mrs.querySelectorAll('.mr'), mrOn = -1, mrTimer = 0, mrHold = false;
+    var mrSet = function (i) { mrOn = i; each(mr, function (x, k) { x.classList.toggle('is-on', k === i); }); };
+    var mrRun = function () {
+      if (reduce || mrTimer || window.innerWidth <= 900) return;
+      mrTimer = setInterval(function () { if (!mrHold) mrSet((mrOn + 1) % mr.length); }, 3200);
+    };
+    each(mr, function (x, k) { x.addEventListener('mouseenter', function () { mrHold = true; mrSet(k); }); });
+    mrs.addEventListener('mouseleave', function () { mrHold = false; });
+    if (!reduce && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('mr-anim');
       var mio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) mSet(Number(e.target.dataset.i)); });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      each(mcs, function (c) { mio.observe(c); });
-    }
+        es.forEach(function (e) {
+          if (e.isIntersecting) { mrs.classList.add('is-in'); setTimeout(function () { if (mrOn < 0) mrSet(0); mrRun(); }, 1600); }
+          else { clearInterval(mrTimer); mrTimer = 0; }
+        });
+      }, { threshold: 0.3 });
+      mio.observe(mrs);
+    } else { mrSet(0); }
   }
 
   /* ---------- Latest transactions: a card comes forward when chosen ---------- */
@@ -216,29 +226,15 @@
     sel.insertAdjacentHTML('beforeend', CC.map(function (c) { return '<option value="' + c + '">' + c + '</option>'; }).join(''));
   }
 
-  // chips: single (assets) and multiple (instruments)
-  var chosen = { assets: '', instruments: [] };
+  // total assets: show whether the institution is in our range
   var fitBox = form.querySelector('.fit');
-  Array.prototype.forEach.call(form.querySelectorAll('.chips'), function (group) {
-    var name = group.dataset.name, multi = group.dataset.multi === 'true';
-    group.addEventListener('click', function (e) {
-      var b = e.target.closest('.chip'); if (!b) return;
-      var v = b.dataset.value;
-      if (multi) {
-        var on = b.getAttribute('aria-pressed') !== 'true';
-        b.setAttribute('aria-pressed', String(on));
-        chosen[name] = on ? chosen[name].concat(v) : chosen[name].filter(function (x) { return x !== v; });
-      } else {
-        Array.prototype.forEach.call(group.querySelectorAll('.chip'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        chosen[name] = v;
-        if (name === 'assets') {
-          var fit = v === '$500M – $5B' ? 'strong' : (v === 'Under $500M' || v === 'Over $5B') ? 'possible' : 'review';
-          fitBox.dataset.fit = fit; fitBox.textContent = T[fit];
-        }
-      }
-      setErr(name === 'assets' ? 'e-assets' : 'e-instruments', '');
-    });
-  });
+  var assetsSel = document.getElementById('e-assets');
+  var showFit = function () {
+    var x = assetsSel.value;
+    var fit = !x ? '' : (x === '$500M to $5B' ? 'strong' : (x === 'Under $500M' || x === 'Over $5B') ? 'possible' : 'review');
+    fitBox.dataset.fit = fit; fitBox.textContent = fit ? T[fit] : '';
+  };
+  assetsSel.addEventListener('change', showFit);
 
   function setErr(id, msg) {
     var el = document.getElementById(id + '-err'); if (el) el.textContent = msg;
@@ -254,10 +250,10 @@
   function v(id) { return (document.getElementById(id).value || '').trim(); }
   function validate() {
     var bad = [];
-    [['e-first'], ['e-last'], ['e-company'], ['e-country'], ['e-type']].forEach(function (x) { if (!v(x[0])) { setErr(x[0], T.req); bad.push(x[0]); } });
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v('e-email'))) { setErr('e-email', T.email); bad.push('e-email'); }
-    if (!chosen.assets) { setErr('e-assets', T.pick); bad.push('e-assets'); }
-    if (!chosen.instruments.length) { setErr('e-instruments', T.pick); bad.push('e-instruments'); }
+    ['e-first', 'e-last', 'e-email', 'e-company', 'e-country', 'e-type', 'e-assets', 'e-instr'].forEach(function (id) {
+      if (id === 'e-email') { if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v(id))) { setErr(id, T.email); bad.push(id); } return; }
+      if (!v(id)) { setErr(id, document.getElementById(id).tagName === 'SELECT' ? T.pick : T.req); bad.push(id); }
+    });
     if (!document.getElementById('e-consent').checked) { setErr('e-consent', T.consent); bad.push('e-consent'); }
     return bad;
   }
@@ -275,9 +271,9 @@
       return;
     }
     var payload = {
-      first_name: v('e-first'), last_name: v('e-last'), job_title: v('e-title'), email: v('e-email'), phone: v('e-phone'),
-      company: v('e-company'), country: v('e-country'), institution_type: v('e-type'), assets: chosen.assets,
-      instruments: chosen.instruments, amount: v('e-amount'), message: v('e-msg'), consent: true,
+      first_name: v('e-first'), last_name: v('e-last'), email: v('e-email'), phone: v('e-phone'),
+      company: v('e-company'), country: v('e-country'), institution_type: v('e-type'), assets: v('e-assets'),
+      instruments: [v('e-instr')], amount: v('e-amount'), consent: true,
       website: v('e-website'), locale: RU ? 'ru' : 'en', source: location.pathname, elapsed: Date.now() - started
     };
     submitBtn.disabled = true; submitBtn.textContent = T.sending; form.setAttribute('aria-busy', 'true');
@@ -309,9 +305,7 @@
   }
   function reset() {
     form.reset();
-    chosen = { assets: '', instruments: [] };
-    Array.prototype.forEach.call(form.querySelectorAll('.chip'), function (b) { b.setAttribute('aria-pressed', 'false'); });
-    fitBox.dataset.fit = ''; fitBox.textContent = T.fit0;
+    fitBox.dataset.fit = ''; fitBox.textContent = '';
     Array.prototype.forEach.call(form.querySelectorAll('.ef-err'), function (x) { x.textContent = ''; });
     Array.prototype.forEach.call(form.querySelectorAll('.has-err'), function (x) { x.classList.remove('has-err'); });
     done.hidden = true; form.hidden = false; errBox.hidden = true; started = Date.now();
