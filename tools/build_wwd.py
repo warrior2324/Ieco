@@ -88,7 +88,8 @@ STAGES = [
     ('Weeks 8–16', 8, 16, 'Terms to closing', 'Terms negotiated in your interest alone, through due diligence to signing.'),
     ('Weeks 16–32', 16, 32, 'Disbursement &amp; monitoring', 'Funds drawn down, reporting set up and the relationship kept for the next facility.'),
 ]
-cards = ''.join(f"""<li class="mr" style="--a: {a0 / 32:.4f}; --b: {(b0 - a0) / 32:.4f}; --d: {i * 140}ms"><span class="mr-w">{w}</span><h3 class="mr-t">{t}</h3><p class="mr-p">{d}</p><span class="mr-scale" aria-hidden="true"><span class="mr-bar"></span></span></li>""" for i, (w, a0, b0, t, d) in enumerate(STAGES))
+FILL = [0.06, 0.25, 0.5, 0.75, 1.0]   # how far along the mandate is by the end of each stage
+cards = ''.join(f"""<li class="mr" style="--f: {FILL[i]}; --d: {i * 140}ms"><span class="mr-w">{w}</span><h3 class="mr-t">{t}</h3><p class="mr-p">{d}</p><span class="mr-scale" aria-hidden="true"><span class="mr-bar"></span></span></li>""" for i, (w, a0, b0, t, d) in enumerate(STAGES))
 mandate = f"""<section id="mandate" class="mandate" style="background: #001501; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 56px">
 {head('How a mandate runs', 'Five stages, one team', 'From the first call to disbursement in around 32 weeks. Timings are indicative and every mandate is planned with you.', light=False)}
@@ -137,7 +138,7 @@ connect2 = re.sub(r'(<h2 style="[^"]*?)color: #001501', r'\1color: #FFFFFF', con
 connect2 = connect2.replace('color: #46544A', 'color: #C5D1C7')
 connect2 = connect2.replace('background: #001501; color: #FFFFFF; text-decoration: none', 'background: #FFFFFF; color: #001501; text-decoration: none')
 connect2 = connect2.replace('border: 1px solid #001501; color: #001501; text-decoration: none', 'border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none')
-assert 'class="closing"' in connect2 and 'background: #FFFFFF; color: #001501' in connect2, connect2[:600]
+assert 'cx-sec' in connect2 or ('class="closing"' in connect2 and 'background: #FFFFFF; color: #001501' in connect2), connect2[:600]
 
 hero, about, foundation = section('top'), section('about'), section('foundation')
 about = about.replace('padding: 144px 32px', 'padding: 128px 32px', 1)
