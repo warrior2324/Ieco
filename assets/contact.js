@@ -109,7 +109,26 @@
       var clear = function () { if (el.name) setErr(el.name, ''); };
       el.addEventListener('input', clear); el.addEventListener('change', clear);
     });
-    var val = function (n) { var f = q(n); return f ? (f.value || '').trim() : ''; };
+    var val = function (n) {
+      var f = q(n); if (!f) return '';
+      if (f.type === 'radio') { f = form.querySelector('[name="' + n + '"]:checked'); return f ? f.value : ''; }
+      return (f.value || '').trim();
+    };
+    // Connect page: the audience tiles choose which details to ask for and what happens next.
+    var nextEl = form.querySelector('.ca-next span');
+    function syncAudience() {
+      var p = val('persona');
+      each(form.querySelectorAll('.ca-d'), function (fs) { fs.hidden = fs.dataset.for !== p; });
+      var on = form.querySelector('[name="persona"]:checked');
+      if (nextEl && on) nextEl.textContent = on.dataset.next || '';
+    }
+    each(form.querySelectorAll('input[name="persona"][type="radio"]'), function (r) { r.addEventListener('change', function () { setErr('persona', ''); syncAudience(); }); });
+    syncAudience();
+    function details() {
+      var out = {}, p = val('persona');
+      each(form.querySelectorAll('.ca-d[data-for="' + p + '"] [data-detail]'), function (el) { if (el.value) out[el.dataset.detail] = el.value; });
+      return out;
+    }
     function validate() {
       var bad = [];
       ['first_name', 'last_name', 'company'].forEach(function (n) { if (!val(n)) { setErr(n, T.req); bad.push(n); } });
@@ -133,7 +152,7 @@
       var payload = {
         kind: mode, first_name: val('first_name'), last_name: val('last_name'), email: val('email'), company: val('company'),
         phone: val('phone'), persona: val('persona'), message: mode === 'message' ? val('message') : val('topic'), slot: mode === 'booking' ? slot : '',
-        consent: true, website: val('website'), locale: RU ? 'ru' : 'en', source: location.pathname
+        consent: true, website: val('website'), locale: RU ? 'ru' : 'en', source: location.pathname, details: details()
       };
       btn.disabled = true; btn.textContent = T.sending; form.setAttribute('aria-busy', 'true');
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
@@ -161,7 +180,7 @@
       form.hidden = true; cx.querySelector('.cx-tabs').hidden = true; done.hidden = false; done.focus();
     }
     done.querySelector('.cx-again').addEventListener('click', function () {
-      form.reset(); slot = ''; pickEl.hidden = true; slotsPromise = null; dayOrder = []; daysEl.innerHTML = ''; timesEl.innerHTML = '';
+      form.reset(); syncAudience(); slot = ''; pickEl.hidden = true; slotsPromise = null; dayOrder = []; daysEl.innerHTML = ''; timesEl.innerHTML = '';
       done.hidden = true; form.hidden = false; cx.querySelector('.cx-tabs').hidden = false; setMode(mode); q('first_name').focus();
     });
 

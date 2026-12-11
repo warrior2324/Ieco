@@ -37,6 +37,9 @@ a = s.index('<section id="top"')
 b = s.index('<section id="connect"')
 s = s[:a] + body + '\n\n' + s[b:]
 s = re.sub(r'<title>[^<]*</title>', '<title>I\'ECO Holdings | VECTOR</title>', s, count=1)
+if 'assets/vector.js' not in s:
+    up = '../' if os.path.dirname(PATH).endswith('ru') else ''
+    s = s.replace('</body>', f'<script src="{up}assets/vector.js" defer></script>\n</body>', 1)
 open(PATH, 'w', encoding='utf-8').write(s)
 if vx_common.MISSING:
     json.dump(vx_common.MISSING, open('/tmp/vx_missing.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

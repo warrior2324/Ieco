@@ -1,5 +1,6 @@
 """VECTOR page sections other than the platform, the bank and the portal."""
 import html, json, re
+import vx_common
 from vx_common import T, A, eb, h2, TICK
 
 BTN = 'display: inline-flex; align-items: center; min-height: 58px; padding: 0 36px; text-decoration: none; text-transform: uppercase; letter-spacing: 2.5px; font-size: 13px; font-weight: 500'
@@ -205,12 +206,30 @@ def risk():
 </section>"""
 
 
+RU_FORM = '''<form data-seed novalidate>
+<fieldset class="sf-cat"><legend>Я являюсь</legend>
+<label><input type="radio" name="investor-type" value="Профессиональный инвестор (investment professional)" required> <span>Профессиональным участником инвестиционного рынка</span></label>
+<label><input type="radio" name="investor-type" value="Сертифицированный состоятельный инвестор (certified high-net-worth)" required> <span>Сертифицированным состоятельным инвестором</span></label>
+<label><input type="radio" name="investor-type" value="Квалифицированный инвестор (sophisticated investor)" required> <span>Сертифицированным или самостоятельно подтверждённым квалифицированным инвестором</span></label>
+</fieldset>
+<div class="ef-grid"><div class="ef"><label for="v-name">Имя и фамилия</label><input id="v-name" name="name" type="text" required autocomplete="name"></div><div class="ef"><label for="v-org">Организация</label><input id="v-org" name="org" type="text" required autocomplete="organization"></div><div class="ef"><label for="v-email">Email</label><input id="v-email" name="email" type="email" required autocomplete="email"></div></div>
+<div class="hp" aria-hidden="true"><label for="v-website">Website</label><input id="v-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input type="checkbox" name="confirm" required> <span>Я подтверждаю, что выбранная категория ко мне относится, и согласен(-на), что I’ECO может использовать эти данные для связи со мной в соответствии с <a href="https://www.iecoinfo.com/privacy-policy" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</span></label>
+<div class="form-error" role="alert" hidden></div>
+<button type="submit" class="submit">Отправить</button>
+</form>
+<p data-done hidden role="status">Спасибо. Ваш интерес зарегистрирован, мы свяжемся с вами.</p>'''
+RU_LEGAL = '''<p class="seed-legal">Этот раздел предназначен только для профессиональных участников инвестиционного рынка, а также сертифицированных состоятельных или квалифицированных инвесторов. В настоящее время I’ECO не управляет капиталом третьих лиц. Ничто на этой странице не является предложением или призывом инвестировать.</p>'''
+
+
 def seed(old_seed_section):
     """The pitch as a brief on screen, followed by the existing register-interest form and its legal text."""
     form = re.search(r'<form data-seed[\s\S]*?</form>\s*<p data-done[^>]*>[\s\S]*?</p>', old_seed_section)
     form = form.group(0) if form else ''
     legal = re.search(r'<p class="seed-legal[^"]*"[\s\S]*?</p>', old_seed_section)
     legal = legal.group(0) if legal else ''
+    if vx_common.LANG == 'ru':
+        form, legal = RU_FORM, RU_LEGAL
     parts = [
         ('The product', [T('VECTOR is the platform: market intelligence, risk control and a complete record of every decision, in one quantum-resistant environment.'), T('I’ECO Capital is the fund that trades on it: global macro futures at the core, a research-led digital assets desk alongside, independently valued, audited and reported.')]),
         ('Why now', [T('Investors increasingly back managers who can show their discipline, not just describe it. VECTOR makes every decision evidenced and verifiable.'), T('Data encrypted today can be stored and decrypted later. NIST published its post-quantum standards in 2024 so that sensitive systems can move now; VECTOR is built around them from the start.')]),

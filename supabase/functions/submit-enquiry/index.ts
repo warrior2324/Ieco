@@ -28,7 +28,8 @@ export const AMOUNT_BANDS = ["Under $10M", "$10M to $25M", "$25M to $50M", "$50M
   "$10M – $25M", "$25M – $50M", "$50M – $100M"];
 const PERSONAS: Record<string, string> = {
   financial_institution: "Bank or financial institution", lender_investor: "Lender or investor",
-  existing_client: "Existing client", other: "Other",
+  existing_client: "Existing client", corporate_client: "Company seeking advice or capital",
+  seed_investor: "Prospective seed partner", subscriber: "Insight subscriber", other: "Other",
 };
 
 // ---- call slots: Monday to Friday, 09:00 to 17:00 UK time, 30 minutes, the next ten business days ----
@@ -235,13 +236,18 @@ async function contact(b: Record<string, unknown>, headers: Record<string, strin
     message: clean(b.message, 3000), slot: clean(b.slot, 40),
     locale: b.locale === "ru" ? "ru" : "en", source: clean(b.source, 300) || "/", consent: b.consent === true,
   };
+  // Connect page: up to eight short answers chosen from the audience's own lists.
+  const details: [string, string][] = (b.details && typeof b.details === "object" && !Array.isArray(b.details))
+    ? Object.entries(b.details as Record<string, unknown>).slice(0, 8).map(([k, v]) => [clean(k, 80), clean(v, 120)] as [string, string]).filter(([k, v]) => k && v)
+    : [];
   const errors: string[] = [];
   if (!f.first_name) errors.push("first_name");
   if (!f.last_name) errors.push("last_name");
   if (!f.company) errors.push("company");
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email)) errors.push("email");
   if (!f.persona) errors.push("persona");
-  if (!booking && f.message.length < 2) errors.push("message");
+  if (!booking && f.persona !== "subscriber" && f.message.length < 2) errors.push("message");
+  if (f.persona === "subscriber" && !f.message) f.message = "Please add me to the I'ECO Insight mailing list.";
   if (booking) {
     const iso = (() => { try { return new Date(f.slot).toISOString(); } catch { return ""; } })();
     if (!iso || !allSlots().includes(iso)) errors.push("slot"); else f.slot = iso;
@@ -251,7 +257,8 @@ async function contact(b: Record<string, unknown>, headers: Record<string, strin
 
   const { data: leadId, error: leadErr } = await sb.rpc("submit_lead", {
     p_persona: f.persona, p_first_name: f.first_name, p_last_name: f.last_name, p_company_name: f.company,
-    p_email: f.email, p_message: (booking ? `Introductory call requested for ${fmtSlot(f.slot)}.` + (f.message ? `\n\n${f.message}` : "") : f.message),
+    p_email: f.email, p_message: (booking ? `Introductory call requested for ${fmtSlot(f.slot)}.` + (f.message ? `\n\n${f.message}` : "") : f.message)
+      + (details.length ? "\n\n" + details.map(([k, v]) => `${k}: ${v}`).join("\n") : ""),
     p_source_page: f.source, p_locale: f.locale, p_utm: {}, p_phone: f.phone || null, p_country: null,
   });
   if (leadErr) {
@@ -277,7 +284,7 @@ async function contact(b: Record<string, unknown>, headers: Record<string, strin
   const when = booking ? fmtSlot(f.slot) : "";
   const rows: [string, string][] = [["Name", name], ["Organisation", f.company], ["Email", f.email], ["Phone", f.phone || "Not given"],
     ["I am", PERSONAS[f.persona]], ...(booking ? [["Call booked", when] as [string, string]] : []),
-    [booking ? "Topic" : "Message", f.message || "Not given"], ["Page / language", `${f.source} · ${f.locale.toUpperCase()}`], ["Reference", String(leadId)]];
+    ...details, [booking ? "Topic" : "Message", f.message || "Not given"], ["Page / language", `${f.source} · ${f.locale.toUpperCase()}`], ["Reference", String(leadId)]];
   const table = (title: string) => `<div style="font-family:Arial,Helvetica,sans-serif;color:#1E2B20;max-width:640px">
 <div style="background:#001501;color:#fff;padding:20px 24px"><div style="font-size:22px;letter-spacing:1px">I'ECO</div><div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#20CE88;margin-top:4px">${esc(title)}</div></div>
 <table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #D9DED8;border-top:0">

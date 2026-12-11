@@ -4,6 +4,9 @@ eligibility form's instrument list. Usage: python3 tools/build_wwd.py what-we-do
 import re, sys
 PATH = sys.argv[1]
 s = open(PATH, encoding='utf-8').read()
+# Sector photographs (Unsplash, hot-linked; chosen 11 Dec 2026)
+SECTOR_IMG = {'mining': '1709489662983-3674d790b224', 'infrastructure': '1515674744565-0d7112cd179a', 'realestate': '1791188212443-46c4cc02debd',
+              'commodities': '1601311852860-1d8f42381551', 'energy': '1756913453779-ea366264b54a'}
 
 def section(sid):
     m = re.search(r'<section id="%s"[\s\S]*?</section>' % sid, s)
@@ -120,7 +123,7 @@ rows = ''
 for i, (k, n, c, tag, text, chips, deal) in enumerate(SECTORS):
     dh = (f'<div class="sr-deal"><span class="sr-deal-k">Transaction advised</span><span class="sr-deal-n"><img src="assets/flags/{deal[0]}.svg" alt="" width="20" height="15">{deal[1]}</span>'
           f'<span class="sr-deal-a">{deal[2]}</span><span class="sr-deal-t">{deal[3]}</span></div>') if deal else ''
-    rows += (f'<article class="srow" id="sector-{k}"><figure class="srow-fig"><img src="{ST}sectors/{k}.jpg" alt="" loading="lazy" style="object-position: {POS[k]}"></figure>'
+    rows += (f'<article class="srow" id="sector-{k}"><figure class="srow-fig"><img src="https://images.unsplash.com/photo-{SECTOR_IMG[k]}?auto=format&fit=crop&w=1600&q=80" alt="" loading="lazy" style="object-position: center 50%"></figure>'
              f'<div class="srow-txt"><div class="srow-tag">{tag}</div><h3 class="srow-t">{n}</h3><p class="srow-p">{text}</p>'
              f'<ul class="srow-chips">{"".join(f"<li>{x}</li>" for x in chips)}</ul>'
              f'<div class="srow-foot"><div class="srow-stat"><span class="srow-n">{c}</span><span class="srow-s">executed projects</span></div>{dh}</div></div></article>')

@@ -558,7 +558,7 @@
       $('st-tab').innerHTML = rows.map(function (r) {
         var better = r[3] ? (r[1] > r[2] + 1e-6 ? 1 : r[2] > r[1] + 1e-6 ? 2 : 0) : 0;
         return '<tr><td>' + r[0] + '</td><td class="' + (better === 1 ? 'win' : '') + '">' + r[4](r[1]) + '%</td><td class="' + (better === 2 ? 'win' : '') + '">' + r[4](r[2]) + '%</td></tr>';
-      }).join('') + '<tr><td>' + R[4] + '</td><td>' + rv.acts.length + '</td><td>' + (comp === 'stops' ? rc.acts.length + ' ' + L10n.stops : comp === 'voltgt' ? L10n.cont : '0') + '</td></tr>';
+      }).join('') + '<tr><td>' + R[4] + '</td><td>' + rv.acts.length + '</td><td>' + (comp === 'stops' ? rc.acts.length + ' ' + (RU ? (function (n) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'стоп' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'стопа' : 'стопов'; })(rc.acts.length) : L10n.stops) : comp === 'voltgt' ? L10n.cont : '0') + '</td></tr>';
       var w = rv.w, gsum = 0; AS.forEach(function (a) { gsum += Math.abs(w[a]); });
       $('st-book').innerHTML = AS.map(function (a) { return '<li><span>' + L10n.name[a] + '</span><b>' + Math.round(Math.abs(W0[a]) * G * 100) + '% → ' + Math.round(Math.abs(w[a]) * G * 100) + '%</b></li>'; }).join('');
       var flags = [['ok', fmt(L10n.f_before, { a: Math.round(G * 100) + '%', b: Math.round(gsum * G * 100) + '%' })]];
@@ -609,7 +609,7 @@
       btn.disabled = true; btn.textContent = M.sending;
       fetch('https://aaaztuoofxpjszksaqhz.supabase.co/functions/v1/submit-enquiry', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind: 'message', persona: 'lender_investor', first_name: first, last_name: lastn, company: org, email: email,
+        body: JSON.stringify({ kind: 'message', persona: 'seed_investor', first_name: first, last_name: lastn, company: org, email: email,
           message: 'VECTOR seed partner interest. Investor category: ' + cat.value + '.', consent: true, website: F['website'].value, locale: RU ? 'ru' : 'en', source: location.pathname })
       }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ''); }); })
         .then(function () { sf.hidden = true; var d = sf.parentNode.querySelector('[data-done]'); if (d) d.hidden = false; })
