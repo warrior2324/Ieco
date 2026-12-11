@@ -311,3 +311,36 @@
     done.hidden = true; form.hidden = false; errBox.hidden = true; started = Date.now();
   }
 })();
+
+/* ---------- Track record: client profiles, one at a time (arrows, flags, swipe, keys, gentle autoplay) ---------- */
+(function () {
+  var tp = document.querySelector('.tp'); if (!tp) return;
+  var slides = tp.querySelectorAll('.tp-s'), dots = tp.querySelectorAll('.tp-dot'), n = slides.length, cur = 0, timer = 0, MS = 7000, seen = false, hold = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tp.style.setProperty('--tp-ms', MS + 'ms');
+  var go = function (i, dir) {
+    i = (i + n) % n; if (i === cur) return;
+    var d = dir || (i > cur ? 1 : -1), old = slides[cur], nw = slides[i];
+    old.style.setProperty('--to', (-40 * d) + 'px'); old.classList.add('is-out'); old.classList.remove('is-on'); old.setAttribute('aria-hidden', 'true');
+    nw.style.transition = 'none'; nw.style.setProperty('--from', (40 * d) + 'px'); nw.classList.remove('is-out'); void nw.offsetWidth; nw.style.transition = '';
+    nw.classList.add('is-on'); nw.removeAttribute('aria-hidden');
+    setTimeout(function () { old.classList.remove('is-out'); }, 700);
+    dots[cur].removeAttribute('aria-current'); dots[i].setAttribute('aria-current', 'true');
+    var bar = dots[i]; bar.classList.remove('rs'); void bar.offsetWidth;
+    cur = i;
+  };
+  var stop = function () { clearInterval(timer); timer = 0; tp.classList.remove('is-auto'); };
+  var start = function () { if (reduce || hold) return; stop(); tp.classList.add('is-auto'); timer = setInterval(function () { go(cur + 1, 1); }, MS); };
+  tp.querySelector('.tp-prev').addEventListener('click', function () { go(cur - 1, -1); stop(); });
+  tp.querySelector('.tp-next').addEventListener('click', function () { go(cur + 1, 1); stop(); });
+  Array.prototype.forEach.call(dots, function (b, k) { b.addEventListener('click', function () { go(k); stop(); }); });
+  tp.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur + 1, 1); stop(); } if (e.key === 'ArrowLeft') { go(cur - 1, -1); stop(); } });
+  var x0 = null;
+  var st = tp.querySelector('.tp-stage');
+  st.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+  st.addEventListener('pointerup', function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); stop(); } });
+  tp.addEventListener('mouseenter', function () { hold = true; stop(); });
+  tp.addEventListener('mouseleave', function () { hold = false; if (seen) start(); });
+  tp.addEventListener('focusin', function () { hold = true; stop(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { seen = true; start(); } else stop(); }); }, { threshold: 0.4 }).observe(tp);
+})();
