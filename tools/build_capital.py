@@ -293,7 +293,7 @@ def seed():
                                         T('Priority access to capacity as the fund grows, and direct access to the team.'),
                                         T('The same independent, regular reporting as every investor, in the client portal.')]),
     ]
-    sec = ''.join(f'<div class="sp-s"><span class="sp-n">{i + 1:02d}</span><div><h4>{T(t)}</h4>{"".join(f"<p>{x}</p>" for x in xs)}</div></div>' for i, (t, xs) in enumerate(parts))
+    sec = ''.join(f'<div class="sp-s"><span class="sp-n">{i + 1:02d}</span><div><h3>{T(t)}</h3>{"".join(f"<p>{x}</p>" for x in xs)}</div></div>' for i, (t, xs) in enumerate(parts))
     return f"""<section id="seed" class="vx-sec vx-sec--seed">
 <div class="vx-in">
 <div class="vx-head vx-reveal">{eb('Seed partners')}{h2('Backing I’ECO Capital from day one')}

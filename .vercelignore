@@ -1,0 +1,7 @@
+# Build scripts, database sources and notes are not part of the public site
+tools
+supabase
+README.md
+start.command
+assets/vector.js
+assets/vector-demo.css

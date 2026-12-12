@@ -16,7 +16,7 @@
     index.html                 главная
     what-we-do.html            What we do
     financial-advisory.html    Financial advisory
-    money-management.html      Money management
+    money-management.html      I'ECO Capital (фонд на этапе формирования)
     insight.html               Insight
     connect.html               Connect
     insight/                   девять статей (отдельные страницы)
@@ -43,3 +43,30 @@
 3. Заглушки в квадратных скобках: страница Money management, сроки шагов, темы статей.
 4. Нет страниц отдельных статей, Privacy Policy и Terms & Conditions.
 5. Клиентский портал только на английском.
+
+## Обновление от 12 декабря 2026
+
+Список выше («Что ещё не готово») частично устарел: формы отправляют данные в Supabase, статьи есть,
+страница I'ECO Capital собрана. Актуальные задачи ведутся в переписке с Claude.
+
+### Как пересобрать страницы
+
+    python3 tools/build_capital.py money-management.html en      # страница I'ECO Capital
+    python3 tools/build_capital.py ru/money-management.html ru   # она же на русском (тексты в tools/i18n_ru.json)
+    python3 tools/finish.py                                      # запускать после любой сборки
+
+`tools/finish.py` безопасно запускать сколько угодно раз. Он проставляет на всех страницах описание,
+canonical, hreflang, иконку и теги для соцсетей, добавляет ссылку «Перейти к содержанию» и область
+`<main>`, включает отложенную загрузку картинок и пишет `robots.txt`, `sitemap.xml` и `404.html`.
+Адрес будущего сайта задаётся одной строкой `SITE` в начале файла.
+
+### Что лежит в запасе для будущего сайта VECTOR
+
+    assets/vector.js, assets/vector-demo.css     скрипт и стили демо (на сайт не выкладываются)
+    tools/vx_platform.py, vx_portal.py, vx_cutaway.py, vx_building.py, vx_sections.py, build_vector.py
+
+### Что не попадает на сайт
+
+Папки `tools/` и `supabase/`, этот файл и `start.command` исключены из публикации в `.vercelignore`.
+Адрес предпросмотра `*.vercel.app` закрыт от поисковиков заголовком в `vercel.json`; на основном домене
+этого ограничения нет.
