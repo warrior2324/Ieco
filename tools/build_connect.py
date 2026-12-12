@@ -47,6 +47,9 @@ if LANG == 'en':
              'We read every message and pass it to the right person.', []),
         ],
         pick='Choose one', opt='Optional',
+        bk_h='Book an introductory call', bk_s='30 minutes, by video or telephone, with a senior adviser', bk_uk='UK time', bk_av='Available times',
+        bk_r='Reason for the call', bk_rs=['Raising finance for my institution', 'Lending to or investing alongside I’ECO', 'Advice on a transaction', 'Seed partnership in VECTOR', 'My existing mandate', 'Something else'],
+        bk_p='Anything we should prepare?',
         doors_eb='Other ways in', doors=[
             ('Eligibility check', 'For banks and financial institutions: a two-minute check against the lenders we work with.', 'index.html#check', 'Start the check'),
             ('Client portal', 'For clients: every document, deal step and report in one place.', 'portal/login.html', 'Client login'),
@@ -57,27 +60,27 @@ else:
         hero_p='Расскажите, кто вы и что вам нужно. Ваше обращение сразу попадёт к команде, которая им занимается.',
         eb='Контакты', h='Начните разговор', p='Каждое обращение читает сотрудник нашей команды, и оно остаётся строго конфиденциальным.',
         info=[('Email', '<a href="mailto:service@iecoinfo.com">service@iecoinfo.com</a>'), ('Телефон', '<a href="tel:+442080508008">+44 20 8050 8008</a>'),
-              ('Офис', '100 Bishopsgate<br>London EC2N 4AG<br>Великобритания'), ('Часы работы', 'С понедельника по пятницу<br>09:00–17:00 по Лондону')],
+              ('Офис', '100 Bishopsgate<br>London EC2N 4AG<br>Великобритания'), ('Часы работы', 'С понедельника по пятницу<br>с 09:00 до 17:00 по Лондону')],
         reg='I’ECO Holdings Ltd · Зарегистрирована в Англии, № 12148367 · Регистрационный номер AMLS XPML00000153193',
         tabs=('Отправить сообщение', 'Забронировать звонок'), who='Кто вы?', next='Что будет дальше',
         aud=[
             ('financial_institution', 'Банк или финансовый институт', 'Привлечение долга, капитала или торгового финансирования',
              'Мы сопоставим ваш институт с кредиторами и инвесторами, с которыми работаем, а затем менеджер назначит вводный звонок.',
              [('Тип института', ['Коммерческий банк', 'Банк развития', 'Микрофинансовая организация (МФО)', 'Небанковская финансовая организация', 'Лизинговая или факторинговая компания', 'Исламский банк', 'Другое']),
-              ('Совокупные активы (USD)', ['До $500 млн', '$500 млн – $5 млрд', 'Более $5 млрд', 'Не уверен(-а)']),
+              ('Совокупные активы (USD)', ['До $500 млн', 'От $500 млн до $5 млрд', 'Более $5 млрд', 'Не уверен(-а)']),
               ('Требуемое финансирование', ['Старший кредит', 'Субординированный долг / капитал второго уровня', 'Линия торгового финансирования', 'Синдицированный кредит', 'Выпуск облигаций / нот', 'Финансирование с привязкой к ESG', 'Другое']),
-              ('Сумма', ['До $10 млн', '$10–25 млн', '$25–50 млн', '$50–100 млн', 'Более $100 млн', 'Пока не определена'])]),
+              ('Сумма', ['До $10 млн', 'От $10 до $25 млн', 'От $25 до $50 млн', 'От $50 до $100 млн', 'Более $100 млн', 'Пока не определена'])]),
             ('lender_investor', 'Кредитор или инвестор', 'Поиск предварительно отобранных возможностей',
              'Мы зафиксируем ваш мандат и будем предлагать подходящие возможности с полной информацией в рамках соглашения о конфиденциальности.',
              [('Тип инвестора', ['Коммерческий банк', 'Институт финансирования развития', 'Фонд частного кредита', 'Управляющая компания', 'Семейный офис', 'Другое']),
               ('Предпочтительные инструменты', ['Старший долг', 'Субординированный или мезонинный долг', 'Торговое финансирование', 'Акционерный капитал', 'Любые']),
-              ('Типичный размер участия', ['До $5 млн', '$5–25 млн', '$25–100 млн', 'Более $100 млн']),
+              ('Типичный размер участия', ['До $5 млн', 'От $5 до $25 млн', 'От $25 до $100 млн', 'Более $100 млн']),
               ('Интересующие регионы', ['Африка', 'СНГ и Центральная Азия', 'Ближний Восток', 'Латинская Америка', 'Азия', 'Весь мир'])]),
             ('corporate_client', 'Компания или спонсор', 'Поиск консультации, капитала или сделки',
              'Старший консультант изучит вашу ситуацию и вернётся с первоначальным взглядом на структуру, сроки и доступный капитал.',
              [('Услуга', ['Долговой консалтинг', 'Рынки акционерного капитала', 'Слияния и поглощения', 'Реструктуризация', 'Стратегический консалтинг']),
               ('Отрасль', ['Горнодобывающая промышленность', 'Инфраструктура', 'Недвижимость', 'Сырьевые товары', 'Энергетика', 'Финансовые услуги', 'Другое']),
-              ('Сумма', ['До $10 млн', '$10–50 млн', '$50–250 млн', 'Более $250 млн', 'Пока не определена']),
+              ('Сумма', ['До $10 млн', 'От $10 до $50 млн', 'От $50 до $250 млн', 'Более $250 млн', 'Пока не определена']),
               ('Сроки', ['В течение 3 месяцев', 'От 3 до 12 месяцев', 'Изучаем варианты'])]),
             ('seed_investor', 'Посевной партнёр', 'Интерес к VECTOR и I’ECO Capital',
              'Мы направим вам посевной меморандум и организуем звонок с командой основателей, чтобы показать платформу.',
@@ -91,6 +94,9 @@ else:
              'Мы читаем каждое сообщение и передаём его нужному сотруднику.', []),
         ],
         pick='Выберите вариант', opt='Необязательно',
+        bk_h='Забронировать вводный звонок', bk_s='30 минут, по видеосвязи или телефону, со старшим консультантом', bk_uk='по Лондону', bk_av='Свободное время',
+        bk_r='Тема звонка', bk_rs=['Привлечение финансирования для моего института', 'Кредитование или инвестиции вместе с I’ECO', 'Консультация по сделке', 'Посевное партнёрство в VECTOR', 'Мой текущий мандат', 'Другое'],
+        bk_p='Что нам подготовить к звонку?',
         doors_eb='Другие способы связи', doors=[
             ('Проверка соответствия', 'Для банков и финансовых институтов: двухминутная проверка по критериям кредиторов, с которыми мы работаем.', 'index.html#check', 'Начать проверку'),
             ('Клиентский портал', 'Для клиентов: все документы, этапы сделки и отчёты в одном месте.', 'portal/login.html', 'Вход для клиентов'),
@@ -141,7 +147,18 @@ def rebuild(chunk):
     who = (f'<div class="ca-who"><div class="cx-k">{t["who"]}</div><div class="ca-ts" role="radiogroup" aria-label="{E(t["who"])}">{tiles}</div>'
            f'<span class="ef-err" data-err="persona"></span>'
            f'<p class="ca-next" aria-live="polite"><b>{t["next"]}</b><span>{t["aud"][0][3]}</span></p>{sets}</div>')
-    card = card.replace('<form class="cx-form" novalidate>', '<form class="cx-form" novalidate>' + who, 1)
+    # booking: a real calendar, placed straight after the audience tiles
+    m = re.search(r'<div class="cx-book"[^>]*>.*?<div class="hp"', card, re.S)
+    if m:
+        card = card.replace(m.group(0), '<div class="hp"', 1)
+    book = (f'<div class="cx-book" hidden><div class="cb-head"><b>{t["bk_h"]}</b><span>{t["bk_s"]}</span></div>'
+            f'<div class="cb-grid"><div class="cb-cal"><div class="cb-ch"><b class="cx-month"></b><span>{t["bk_uk"]}</span></div><div class="cx-days" role="group" aria-label="{E(t["bk_h"])}"></div></div>'
+            f'<div class="cb-times"><div class="cb-th"><span>{t["bk_av"]}</span><b class="cx-dayl"></b></div><div class="cx-times" role="group" aria-label="{E(t["bk_av"])}"></div></div></div>'
+            f'<p class="cx-state" aria-live="polite" hidden></p><p class="cx-pick" aria-live="polite" hidden></p><span class="ef-err" data-err="slot"></span>'
+            f'<div class="ef-grid"><div class="ef"><label for="cx-reason">{t["bk_r"]}</label><select id="cx-reason" data-detail="{E(t["bk_r"])}"><option value="">{t["pick"]}</option>'
+            + ''.join(f'<option>{E(o)}</option>' for o in t['bk_rs']) +
+            f'</select></div><div class="ef"><label for="cx-topic">{t["bk_p"]} <span class="opt">{t["opt"]}</span></label><input id="cx-topic" name="topic" type="text" maxlength="300"></div></div></div>')
+    card = card.replace('<form class="cx-form" novalidate>', '<form class="cx-form" novalidate>' + who + book, 1)
     return f"""<section id="form" class="closing cx-sec ca-sec" style="background: #001501; color: #FFFFFF">
 <div class="cx ca">
 <div class="cx-intro ca-intro">

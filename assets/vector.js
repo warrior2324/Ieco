@@ -99,7 +99,7 @@
           ms = fast ? 0 : (ms || 620);
           cursor.style.setProperty('--ct', ms / 1000 + 's');
           cursor.style.setProperty('--cx', x.toFixed(1) + 'px'); cursor.style.setProperty('--cy', y.toFixed(1) + 'px');
-          return wait(ms ? ms + 60 : 0);
+          return wait(ms);
         },
         click: function () { alive(); cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click'); return wait(180); },
         type: function (el, text, speed) {
@@ -168,30 +168,31 @@
     var tip = qa('.vp-tip');
     var desk = function (d) { A.dataset.desk = d; each(qall('.vp-seg span'), function (s) { s.classList.toggle('on', s.dataset.d === d); }); };
     var setLayer = function (name, on) { var b = qa('.vp-layers [data-l="' + name + '"]'); if (b) b.classList.toggle('on', on); if (name === 'news') A.classList.toggle('l-news', on); };
-    var setNav = function (v) { each(qall('.vp-nav span'), function (s) { s.classList.toggle('on', s.dataset.v === v); }); each(qall('.vp-pane'), function (p) { p.classList.toggle('on', p.dataset.pane === v); }); };
+    var setNav = function (v) { A.dataset.view = v; each(qall('.vp-nav span'), function (s) { s.classList.toggle('on', s.dataset.v === v); }); each(qall('.vp-pane'), function (p) { p.classList.toggle('on', p.dataset.pane === v); }); };
     var setTab = function (t) { each(qall('.vp-atabs span[data-t]'), function (s) { s.classList.toggle('on', s.dataset.t === t); }); each(qall('.vp-at'), function (p) { p.classList.toggle('on', p.dataset.t === t); }); };
-    var marks = function () { return A.querySelectorAll('.vp-chart[data-chart="' + A.dataset.desk + '"] .vp-nm'); };
+    var marks = function () { return A.querySelectorAll('.vp-nms[data-chart="' + A.dataset.desk + '"] .vp-nm'); };
     var showTip = function (m) {
       each(qall('.vp-nm'), function (n) { n.classList.toggle('hot', n === m); });
       if (!m) { tip.classList.remove('on'); return; }
       var wrap = qa('.vp-cwrap'), r = m.getBoundingClientRect(), w = wrap.getBoundingClientRect(), sc = T.scale();
-      tip.textContent = m.dataset.tip; tip.style.left = Math.min((r.left + r.width / 2 - w.left) / sc, wrap.offsetWidth - 150) + 'px'; tip.style.top = ((r.top - w.top) / sc) + 'px'; tip.classList.add('on');
+      tip.innerHTML = ''; if (m.dataset.date) { var em = document.createElement('em'); em.textContent = m.dataset.date; tip.appendChild(em); } tip.appendChild(document.createTextNode(m.dataset.tip)); tip.style.left = Math.max(140, Math.min((r.left + r.width / 2 - w.left) / sc, wrap.offsetWidth - 140)) + 'px'; tip.style.top = ((r.top - w.top) / sc) + 'px'; tip.classList.add('on');
     };
-    var setSize = function (n) { qa('.vp-slide').style.setProperty('--lev', ((n - 1) / 2 * 100) + '%'); var v = qa('.vp-levv'); v.querySelector('.d-fut').textContent = String(n); v.querySelector('.d-dig').textContent = n + 'x'; };
+    var sizeMax = function () { return A.dataset.desk === 'dig' ? 3 : 4; };
+    var setSize = function (n) { qa('.vp-slide').style.setProperty('--lev', ((n - 1) / (sizeMax() - 1) * 100) + '%'); var v = qa('.vp-levv'); v.querySelector('.d-fut').textContent = String(n); v.querySelector('.d-dig').textContent = n + 'x'; var q = qa('.vp-qty .d-fut'); if (q) q.textContent = String(n); var nt = qa('.vp-sum div:nth-child(3) b .d-fut'); if (nt) nt.textContent = '$' + (n * 6869.75 * 50).toLocaleString('en-US', { maximumFractionDigits: 0 }); };
     var reset = function () {
       A.classList.remove('ask-open', 'ans-done', 'side-long', 'toast', 'thinking'); desk('fut'); setLayer('news', false); setLayer('team', false); showTip(null);
-      qa('.vp-q').textContent = ''; qa('.vp-a').textContent = ''; setNav('trade'); setTab('pos');
-      each(qall('.vp-br span'), function (s) { s.classList.remove('on'); }); setSize(3); qa('.vp-thesis').textContent = '';
-      each(qall('.vp-checks li'), function (l) { l.classList.remove('ok'); }); qa('.vp-ras').textContent = '—'; qa('.vp-go').classList.remove('press');
+      qa('.vp-q').textContent = ''; qa('.vp-a').textContent = ''; qa('.vp-in').textContent = ''; A.classList.remove('q-sent'); setNav('trade'); setTab('pos');
+      each(qall('.vp-br span'), function (s) { s.classList.remove('on'); }); setSize(1); qa('.vp-thesis').textContent = '';
+      each(qall('.vp-checks li'), function (l) { l.classList.remove('ok'); }); qa('.vp-ras').textContent = qa('.vp-ras').dataset.empty || ''; qa('.vp-go').classList.remove('press');
       each(qall('.vi-w'), function (w) { w.classList.remove('hot'); });
     };
     var D = function (f, d) { return A.dataset.desk === 'dig' ? d : f; };
     var chapters = [
-      { dur: 7200, setup: function () { reset(); }, run: function (C) {
+      { dur: 8600, setup: function () { reset(); }, run: function (C) {
         return C.move('.vp-layers [data-l="news"]').then(C.click).then(function () { setLayer('news', true); return C.wait(350); })
-          .then(function () { var m = marks(); return C.move(m[0], null, null, 700).then(function () { showTip(m[0]); return C.wait(1200); })
-            .then(function () { return C.move(m[1], null, null, 380); }).then(function () { showTip(m[1]); return C.wait(1100); })
-            .then(function () { return C.move(m[2], null, null, 380); }).then(function () { showTip(m[2]); return C.wait(1300); }); })
+          .then(function () { var m = marks(); return C.move(m[1], null, null, 700).then(function () { showTip(m[1]); return C.wait(1500); })
+            .then(function () { return C.move(m[4], null, null, 650); }).then(function () { showTip(m[4]); return C.wait(1500); })
+            .then(function () { return C.move(m[5], null, null, 520); }).then(function () { showTip(m[5]); return C.wait(1700); }); })
           .then(function () { showTip(null); });
       } },
       { dur: 7400, setup: function () { reset(); setLayer('news', true); }, run: function (C) {
@@ -202,9 +203,12 @@
           .then(function () { return C.move(w[1], 120, null, 380); }).then(function () { w[0].classList.remove('hot'); w[1].classList.add('hot'); return C.wait(900); })
           .then(function () { return C.move('.vi-c', 80, null, 520); }).then(function () { return C.wait(900); });
       } },
-      { dur: 9800, setup: function () { reset(); setLayer('news', true); setNav('intel'); }, run: function (C) {
-        return C.move('.vp-ask').then(C.click).then(function () { A.classList.add('ask-open'); return C.wait(450); })
-          .then(function () { return C.type('.vp-q', qa('.vp-q').dataset.text, 16); }).then(function () { A.classList.add('thinking'); return C.wait(900); })
+      { dur: 11800, setup: function () { reset(); setLayer('news', true); setNav('intel'); }, run: function (C) {
+        return C.move('.vp-ask').then(C.click).then(function () { A.classList.add('ask-open'); return C.wait(600); })
+          .then(function () { return C.move('.vp-in', 40, null, 520); }).then(C.click)
+          .then(function () { return C.type('.vp-in', qa('.vp-q').dataset.text, 16); })
+          .then(function () { return C.move('.vp-send', null, null, 420); }).then(C.click)
+          .then(function () { qa('.vp-q').textContent = qa('.vp-q').dataset.text; qa('.vp-in').textContent = ''; A.classList.add('q-sent', 'thinking'); return C.wait(1000); })
           .then(function () { A.classList.remove('thinking'); return C.stream('.vp-a', qa('.vp-a').dataset.text, 26); }).then(function () { A.classList.add('ans-done'); return C.wait(2200); })
           .then(function () { return C.move('.vp-x', null, null, 480); }).then(C.click).then(function () { A.classList.remove('ask-open'); return C.wait(300); });
       } },
@@ -212,7 +216,12 @@
         var br = qall('.vp-br span'), ck = qall('.vp-checks li');
         return C.move('.vp-long').then(C.click).then(function () { A.classList.add('side-long'); return C.move(br[1], null, null, 460); }).then(C.click)
           .then(function () { br[1].classList.add('on'); return C.move('.vp-knob', null, null, 480); })
-          .then(C.click).then(function () { setSize(2); qa('.vp-ras').textContent = D('$6,869.75 · 1 : 2', '$100.02 · 1 : 2'); return C.wait(450); })
+          .then(function () {
+            var sl = qa('.vp-slide'), p = T.pos(sl), f = 1 / (sizeMax() - 1);
+            A.classList.add('dragging'); setSize(2);
+            return C.move(sl, p.w * f, p.h / 2, 700);
+          })
+          .then(function () { A.classList.remove('dragging'); qa('.vp-ras').textContent = D('$6,869.75 · 1 : 2', '$100.02 · 1 : 2'); return C.wait(450); })
           .then(function () { return C.move('.vp-thesis', 30, null, 460); }).then(C.click)
           .then(function () { return C.type('.vp-thesis', D(qa('.vp-thesis').dataset.fut || 'Softer CPI, breadth improving. Stop below 6,801.', ''), 18); })
           .then(function () { return C.move('.vp-checks', null, null, 460); })
@@ -243,7 +252,7 @@
     var booted = false;
     io([vpRoot], function (el, on) {
       if (!on || booted) return; booted = true; vpRoot.classList.add('is-boot');
-      setTimeout(function () { T.start(); }, reduce ? 0 : 2300);
+      setTimeout(function () { if (!vpRoot.classList.contains('is-explore')) T.start(); }, reduce ? 0 : 2300);
     }, { threshold: 0.3 });
     var clocks = qall('.vp-clock b');
     var tickClock = function () { var d = new Date(); each(clocks, function (c) { try { c.textContent = d.toLocaleTimeString('en-GB', { timeZone: c.dataset.tz, hour12: false }); } catch (e) {} }); };
@@ -264,8 +273,9 @@
         var el = A.querySelector('[data-hs="' + p[1].id + '"]'), need = needs[p[1].id];
         var show = el && (!need || (pane && pane.dataset.pane === need)) && !(p[1].id === 'chart' && pane && pane.dataset.pane !== 'trade') && !(p[1].id === 'layers' && pane && pane.dataset.pane !== 'trade') && !(p[1].id === 'tf' && pane && pane.dataset.pane !== 'trade');
         p[0].hidden = !show; if (!show) return;
-        var r = T.pos(el), big = r.w > 200;
-        p[0].style.left = ((r.x + (big ? r.w - 18 : r.w - 4)) * sc) + 'px'; p[0].style.top = ((r.y + (big ? 18 : 4)) * sc) + 'px';
+        var r = T.pos(el), big = r.w > 220 || r.h > 120;
+        /* the point sits exactly on the top-right corner of the thing it explains (inset for large panels) */
+        p[0].style.left = ((big ? r.x + r.w - 16 : r.x + r.w) * sc) + 'px'; p[0].style.top = ((big ? r.y + 16 : r.y) * sc) + 'px';
       });
     };
     var closeHs = function () { pop.hidden = true; if (zone) zone.classList.remove('tour-zone'); zone = null; };
@@ -333,9 +343,10 @@
     };
     var pch = [
       { dur: 6200, setup: function () { reset('overview'); }, run: function (C) {
-        return C.move('.pc-val', 80, 30, 650).then(function () { return C.wait(900); }).then(function () { return C.move('.pc-c-deals .pc-deal', 160, null, 600); })
-          .then(function () { return C.wait(800); }).then(function () { return C.move('.pc-split', 60, null, 520); }).then(function () { return C.wait(700); })
-          .then(function () { return C.move('.pc-tl', 80, 30, 520); }).then(function () { return C.wait(900); });
+        return C.move('.pc-val', 80, 30, 700).then(function () { return C.wait(500); }).then(function () { return C.move('.pc-c-deals .pc-deal', 160, null, 650); })
+          .then(function () { return C.move('.pc-c-deals .pc-deal:last-child', 160, null, 900); })
+          .then(function () { return C.move('.pc-split', 60, null, 650); }).then(function () { return C.wait(350); })
+          .then(function () { return C.move('.pc-tl', 80, 30, 650); }).then(function () { return C.wait(600); });
       } },
       { dur: 9600, setup: function () { reset('overview'); }, run: function (C) {
         return C.wait(300).then(function () { P.classList.add('has-note', 'show-note'); return C.wait(1300); })
@@ -350,10 +361,21 @@
           .then(function () { return C.move('.pd-next li.you', 120, null, 560); }).then(function () { return C.wait(1000); })
           .then(function () { return C.move('.pd-ln', 100, null, 560); }).then(function () { return C.wait(1100); });
       } },
-      { dur: 7600, setup: function () { reset('deals', true); P.classList.add('has-new'); }, run: function (C) {
-        var steps = [0.18, 0.38, 0.55, 0.74, 0.92];
-        return nav(C, 'wealth').then(function () { return C.wait(700); })
-          .then(function () { var k = 0; var nx = function () { if (k >= steps.length) return Promise.resolve(); var f = steps[k++]; var p = PT.pos(chart); return C.move(chart, 14 + (p.w - 28) * f, 110, 420).then(function () { hover(f); return C.wait(520); }).then(nx); }; return nx(); })
+      { dur: 9800, setup: function () { reset('deals', true); P.classList.add('has-new'); }, run: function (C) {
+        var cur = P.querySelector('.vp-cursor');
+        var ride = function () {
+          var svg = chart.querySelector('svg'), vb = svg.viewBox.baseVal, poly = chart.querySelector('.pw-line').points, n = poly.numberOfItems, box = PT.pos(svg);
+          var at = function (f) { var p = poly.getItem(Math.max(0, Math.min(n - 1, Math.round(f * (n - 1))))); return { x: box.x + p.x / vb.width * box.w, y: box.y + p.y / vb.height * box.h }; };
+          var f = 0, STEP = 1 / 150;
+          var go = function () {
+            if (f > 1) { cur.style.setProperty('--ct', '.6s'); return Promise.resolve(); }
+            var q = at(f); cur.style.setProperty('--ct', '0s'); cur.style.setProperty('--cx', q.x.toFixed(1) + 'px'); cur.style.setProperty('--cy', q.y.toFixed(1) + 'px'); hover(f);
+            f += STEP; return C.wait(C.fast ? 0 : 22).then(go);
+          };
+          var q0 = at(0); return C.move(svg, q0.x - box.x, q0.y - box.y, 700).then(go);
+        };
+        return nav(C, 'wealth').then(function () { return C.wait(400); })
+          .then(ride).then(function () { return C.wait(900); })
           .then(function () { hover(null); return C.move('.pw-tab tbody tr:nth-child(5)', 300, null, 600); }).then(function () { return C.wait(1200); });
       } },
       { dur: 6600, setup: function () { reset('wealth', true); P.classList.add('has-new'); }, run: function (C) {
@@ -368,6 +390,27 @@
     var PT = new Tour(ptRoot, pch);
     var feat = null;
     if (reduce) PT.play(0, true);
+  })();
+
+  /* ---------------------------------------------------------------- I'ECO Capital: the cutaway */
+  var cw = document.querySelector('[data-cw]');
+  if (cw) (function () {
+    var svg = cw.querySelector('.cw-svg'), items = cw.querySelectorAll('.cw-legend li'), marks = cw.querySelectorAll('.cw-m');
+    var rooms = { 1: 'hall', 2: 'vault', 3: 'engine', 4: 'fut dig', 5: 'check', 6: 'report' };
+    var set = function (n) {
+      svg.classList.toggle('has-on', !!n);
+      var rs = n ? rooms[n].split(' ') : [];
+      each(svg.querySelectorAll('.cw-room, .cw-ic'), function (r) { r.classList.toggle('on', rs.indexOf(r.dataset.room) >= 0); });
+      each(marks, function (m) { m.classList.toggle('on', m.dataset.n === String(n)); });
+      each(items, function (li) { li.classList.toggle('on', li.dataset.n === String(n)); });
+    };
+    each(marks, function (m) {
+      m.addEventListener('mouseenter', function () { set(m.dataset.n); }); m.addEventListener('mouseleave', function () { set(0); });
+      m.addEventListener('focus', function () { set(m.dataset.n); }); m.addEventListener('blur', function () { set(0); });
+      m.addEventListener('click', function () { set(m.dataset.n); });
+    });
+    each(items, function (li) { li.addEventListener('mouseenter', function () { set(li.dataset.n); }); li.addEventListener('mouseleave', function () { set(0); }); });
+    io([cw], function (el, on, o) { if (on) { cw.classList.add('is-in'); if (o) o.unobserve(cw); } }, { threshold: 0.3 });
   })();
 
   /* ---------------------------------------------------------------- I'ECO Capital: the bank */
@@ -597,20 +640,26 @@
   /* ---- seed partners: register interest ---- */
   var sf = document.querySelector('form[data-seed]');
   if (sf) {
-    var M = RU ? { cat: 'Пожалуйста, выберите подходящую вам категорию.', name: 'Пожалуйста, укажите имя и организацию.', mail: 'Пожалуйста, укажите корректный адрес электронной почты.', conf: 'Пожалуйста, подтвердите категорию, чтобы продолжить.', sending: 'Отправка…', send: 'Отправить', fail: 'Не удалось отправить. Пожалуйста, напишите на service@iecoinfo.com.' }
-      : { cat: 'Please choose the category that applies to you.', name: 'Please enter your name and organisation.', mail: 'Please enter a valid email.', conf: 'Please confirm your category to continue.', sending: 'Sending…', send: 'Send', fail: 'We could not send this. Please email service@iecoinfo.com.' };
+    var M = RU ? { cat: 'Пожалуйста, выберите подходящую вам категорию.', req: 'Пожалуйста, заполните отмеченные поля.', mail: 'Пожалуйста, укажите корректный адрес электронной почты.', conf: 'Пожалуйста, подтвердите категорию, чтобы продолжить.', sending: 'Отправка…', send: 'Оставить заявку', fail: 'Не удалось отправить. Пожалуйста, напишите на service@iecoinfo.com.' }
+      : { cat: 'Please choose the category that applies to you.', req: 'Please complete the highlighted fields.', mail: 'Please enter a valid email.', conf: 'Please confirm your category to continue.', sending: 'Sending…', send: 'Register interest', fail: 'We could not send this. Please email service@iecoinfo.com.' };
     var err = sf.querySelector('.form-error'), btn = sf.querySelector('.submit');
+    var label = function (el) { var l = sf.querySelector('label[for="' + el.id + '"]'); return l ? l.childNodes[0].textContent.trim() : el.name; };
+    var shown = function (el) { return el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value.trim(); };
     sf.addEventListener('submit', function (e) {
       e.preventDefault(); err.hidden = true;
-      var cat = sf.querySelector('[name="investor-type"]:checked'), F = sf.elements, name = F['name'].value.trim(), org = F['org'].value.trim(), email = F['email'].value.trim();
-      var msg = !cat ? M.cat : (!name || !org) ? M.name : !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email) ? M.mail : !F['confirm'].checked ? M.conf : '';
-      if (msg) { err.textContent = msg; err.hidden = false; return; }
-      var parts = name.split(/\s+/), first = parts.shift(), lastn = parts.join(' ') || '-';
+      var F = sf.elements, bad = [];
+      ['name', 'org', 'email', 'type', 'country', 'interest', 'step'].forEach(function (n) { var el = F[n]; var ok = !!el.value.trim() && (n !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(el.value.trim())); el.setAttribute('aria-invalid', String(!ok)); if (!ok) bad.push(el); });
+      var cat = sf.querySelector('[name="investor-type"]:checked');
+      var msg = bad.length ? (bad.length === 1 && bad[0].name === 'email' ? M.mail : M.req) : !cat ? M.cat : !F['confirm'].checked ? M.conf : '';
+      if (msg) { err.textContent = msg; err.hidden = false; if (bad[0]) bad[0].focus(); return; }
+      var parts = F['name'].value.trim().split(/\s+/), first = parts.shift(), lastn = parts.join(' ') || '-';
+      var details = {}; ['type', 'country', 'interest', 'step'].forEach(function (n) { details[label(F[n])] = shown(F[n]); });
+      details[RU ? 'Категория' : 'Investor category'] = cat.value;
       btn.disabled = true; btn.textContent = M.sending;
       fetch('https://aaaztuoofxpjszksaqhz.supabase.co/functions/v1/submit-enquiry', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind: 'message', persona: 'seed_investor', first_name: first, last_name: lastn, company: org, email: email,
-          message: 'VECTOR seed partner interest. Investor category: ' + cat.value + '.', consent: true, website: F['website'].value, locale: RU ? 'ru' : 'en', source: location.pathname })
+        body: JSON.stringify({ kind: 'message', persona: 'seed_investor', first_name: first, last_name: lastn, company: F['org'].value.trim(), email: F['email'].value.trim(), phone: F['phone'].value.trim(),
+          message: 'VECTOR seed partner registration.' + (F['note'].value.trim() ? '\n\n' + F['note'].value.trim() : ''), details: details, consent: true, website: F['website'].value, locale: RU ? 'ru' : 'en', source: location.pathname })
       }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ''); }); })
         .then(function () { sf.hidden = true; var d = sf.parentNode.querySelector('[data-done]'); if (d) d.hidden = false; })
         .catch(function (x) { err.textContent = (x && x.message) || M.fail; err.hidden = false; })

@@ -28,13 +28,14 @@ def hero(orbit_svg):
     proof = [('Two desks, one intelligence layer', 'Futures and digital assets, read from the same evidence'),
              ('Every order passes four risk checks', 'A thesis, a stop and a target before anything is sent'),
              ('Independently valued and audited', 'Reported to investors through the client portal')]
-    return f"""<section id="top" class="hero vx-hero" style="background: #001501; color: #FFFFFF; position: relative; overflow: hidden">
-{emblem(orbit_svg)}
-<div class="vx-hero-in">
+    # the standard hero: the same orbit rings, position and size as every other page
+    return f"""<section id="top" class="hero" style="background: #001501; color: #FFFFFF; position: relative; overflow: hidden">
+<div class="hero-art" style="position: absolute; right: -160px; top: -220px">{orbit_svg}</div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 200px 32px 112px; display: flex; flex-direction: column; gap: 24px">
 <div style="font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #20CE88">{T('Money management')}</div>
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 84px; line-height: 1.02; font-weight: 400; letter-spacing: -0.01em">VECTOR</h1>
 <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 28px; line-height: 1.2; color: #20CE88; letter-spacing: -0.01em">{T('Intelligence. Discipline. Evidence.')}</div>
-<p style="margin: 0; max-width: 700px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('The platform behind I’ECO Capital. VECTOR turns global market intelligence into disciplined, fully evidenced investment decisions, in one quantum-resistant environment: built for our own fund first and, in time, for the investment managers and hedge funds who look after client capital.')}</p>
+<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('The platform behind I’ECO Capital. VECTOR turns global market intelligence into disciplined, fully evidenced investment decisions, in one quantum-resistant environment: built for our own fund first and, in time, for the investment managers and hedge funds who look after client capital.')}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="vx-btn vx-btn--light" href="#seed" style="{BTN}">{T('Become a seed partner')}</a><a class="vx-btn vx-btn--line" href="#platform" style="{BTN}">{T('Watch the platform')}</a></div>
 <ul class="vx-proof">{''.join(f'<li><b>{T(a)}</b><span>{T(b)}</span></li>' for a, b in proof)}</ul>
 </div>
@@ -117,9 +118,11 @@ def desks():
     chips = ['Economic conditions', 'Central bank policy', 'Positioning and flows', 'News and the calendar', 'AI-assisted research']
     return f"""<section id="desks" class="vx-sec" style="background: #001501; color: #FFFFFF">
 <div class="vx-in">
-<div class="vx-head vx-reveal">{eb('Two desks', True)}{h2('Two desks, one intelligence', True)}<p class="vx-p vx-p--dark">{T('VECTOR runs two desks side by side. Each has its own screen, its own markets and its own limits; both read the world through the same intelligence layer.')}</p></div>
+<div class="vx-head vx-reveal">{eb('Two desks', True)}{h2('Two desks, one intelligence', True)}<p class="vx-p vx-p--dark">{T('VECTOR runs two desks side by side on one screen. Each has its own markets and its own limits; both read the world through the same intelligence layer.')}</p></div>
 <div class="dk2">
-<div class="dk2-mons">{mon(fut, 'l')}{mon(dig, 'r')}</div>
+<div class="uw mon" aria-label="{A(T('Two desks on one curved ultrawide display'))}" role="img">
+<div class="uw-screen"><div class="uw-half uw-l"><div class="mon-screen">{fut}</div></div><div class="uw-half uw-r"><div class="mon-screen">{dig}</div></div><span class="uw-sheen" aria-hidden="true"></span></div>
+<div class="uw-neck" aria-hidden="true"></div><div class="uw-foot" aria-hidden="true"></div></div>
 <div class="dk2-desk"><span class="dk2-surface"></span><div class="dk2-shared"><b>{T('One intelligence layer feeds both screens')}</b><span>{' · '.join(T(c) for c in chips)}</span></div></div>
 <div class="dk2-txt">{txt(txt_f)}{txt(txt_d)}</div>
 <ul class="dk-how">{''.join(f'<li><b>{T(a)}</b><p>{T(b)}</p></li>' for a, b in how)}</ul>
@@ -193,10 +196,9 @@ def risk():
 <div class="st-legend"><span class="v">VECTOR</span><span class="c" id="st-cname">{T('Fixed stop-losses')}</span><span class="z">{T('Shaded: VECTOR below its peak')}</span></div>
 <div class="st-cw"><svg class="st-chart" id="st-chart" viewBox="0 0 600 280" role="img" aria-label="{A('Portfolio value through the scenario under both approaches')}"></svg><div class="st-tip" hidden></div></div>
 <table class="st-tab"><thead><tr><th></th><th>VECTOR</th><th id="st-cth">{T('Fixed stop-losses')}</th></tr></thead><tbody id="st-tab"></tbody></table>
-<ul class="st-flags" id="st-flags"></ul>
-<p class="st-explain" id="st-explain"></p>
 </div>
 </div>
+<div class="st-read"><ul class="st-flags" id="st-flags"></ul><p class="st-explain" id="st-explain"></p></div>
 <details class="st-method"><summary>{T('How the model works')}</summary><p>{T('The example book holds equity index, government bond, US dollar, energy and gold futures. Each scenario is ten trading days of moves stylised from the named event, traded through eight intraday steps a day. Volatility is estimated from the moves so far, so every approach only knows what has already happened. VECTOR sizes each position so no single market dominates the risk, caps correlated themes at 40% of gross exposure, scales the book to its volatility, halves risk when the daily loss limit is reached during a session, and closes the book if the fall from peak reaches three times that limit. Stop-losses close each position after an 8% adverse move; an overnight gap fills beyond the stop. Volatility targeting scales the whole book to a fixed volatility, with no limit on individual positions.')}</p></details>
 <p class="vx-note">{T('Illustrative model only. Scenario moves are stylised from past market events and the portfolio is an example. Results are not forecasts, back-tested performance or a guarantee that losses will be limited.')}</p>
 </div>
@@ -206,30 +208,39 @@ def risk():
 </section>"""
 
 
-RU_FORM = '''<form data-seed novalidate>
-<fieldset class="sf-cat"><legend>Я являюсь</legend>
-<label><input type="radio" name="investor-type" value="Профессиональный инвестор (investment professional)" required> <span>Профессиональным участником инвестиционного рынка</span></label>
-<label><input type="radio" name="investor-type" value="Сертифицированный состоятельный инвестор (certified high-net-worth)" required> <span>Сертифицированным состоятельным инвестором</span></label>
-<label><input type="radio" name="investor-type" value="Квалифицированный инвестор (sophisticated investor)" required> <span>Сертифицированным или самостоятельно подтверждённым квалифицированным инвестором</span></label>
-</fieldset>
-<div class="ef-grid"><div class="ef"><label for="v-name">Имя и фамилия</label><input id="v-name" name="name" type="text" required autocomplete="name"></div><div class="ef"><label for="v-org">Организация</label><input id="v-org" name="org" type="text" required autocomplete="organization"></div><div class="ef"><label for="v-email">Email</label><input id="v-email" name="email" type="email" required autocomplete="email"></div></div>
+def seed_form():
+    """Register interest: a short, structured form in three parts."""
+    opt = lambda xs: ''.join(f'<option value="{A(x)}">{T(x)}</option>' for x in xs)
+    types = ['Private investor', 'Family office', 'Venture capital fund', 'Hedge fund or asset manager', 'Corporate or strategic investor',
+             'Pension fund, insurer or endowment', 'Angel network or syndicate', 'Other']
+    interest = ['The VECTOR platform', 'I’ECO Capital', 'Both']
+    step = ['Receive the seed brief', 'A call with the founders', 'A platform demonstration']
+    cats = ['An investment professional', 'A certified high-net-worth investor', 'A certified or self-certified sophisticated investor']
+    sel = lambda i, lab, xs, req=True: (f'<div class="ef"><label for="{i}">{T(lab)}{"" if req else " <span class=\"opt\">" + T("Optional") + "</span>"}</label>'
+                                         f'<select id="{i}" name="{i[2:]}"{" required" if req else ""}><option value="">{T("Choose one")}</option>{opt(xs)}</select></div>')
+    inp = lambda i, lab, typ='text', ac='', req=True: (f'<div class="ef"><label for="{i}">{T(lab)}{"" if req else " <span class=\"opt\">" + T("Optional") + "</span>"}</label>'
+                                                        f'<input id="{i}" name="{i[2:]}" type="{typ}"{" required" if req else ""}{f" autocomplete=\"{ac}\"" if ac else ""}></div>')
+    return f"""<form data-seed novalidate class="sf">
+<div class="sf-sec"><span>01</span><b>{T('About you')}</b></div>
+<div class="ef-grid">{inp('v-name', 'Full name', ac='name')}{inp('v-org', 'Organisation', ac='organization')}{inp('v-email', 'Work email', 'email', 'email')}{inp('v-phone', 'Telephone', 'tel', 'tel', False)}
+{sel('v-type', 'Type of investor', types)}{inp('v-country', 'Country of residence', ac='country-name')}</div>
+<div class="sf-sec"><span>02</span><b>{T('Your interest')}</b></div>
+<div class="ef-grid">{sel('v-interest', 'Interested in', interest)}{sel('v-step', 'Preferred first step', step)}
+<div class="ef ef--full"><label for="v-note">{T('Anything you would like us to know')} <span class="opt">{T('Optional')}</span></label><textarea id="v-note" name="note" rows="3"></textarea></div></div>
+<div class="sf-sec"><span>03</span><b>{T('Confirmation')}</b></div>
+<fieldset class="sf-cat"><legend>{T('I am')}</legend>{''.join(f'<label><input type="radio" name="investor-type" value="{A(x)}" required> <span>{T(x)}</span></label>' for x in cats)}</fieldset>
 <div class="hp" aria-hidden="true"><label for="v-website">Website</label><input id="v-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<label class="consent"><input type="checkbox" name="confirm" required> <span>Я подтверждаю, что выбранная категория ко мне относится, и согласен(-на), что I’ECO может использовать эти данные для связи со мной в соответствии с <a href="https://www.iecoinfo.com/privacy-policy" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</span></label>
+<label class="consent"><input type="checkbox" name="confirm" required> <span>{T('I confirm that the category I have selected applies to me, and I agree that I’ECO may use these details to contact me, in line with the')} <a href="https://www.iecoinfo.com/privacy-policy" target="_blank" rel="noopener">{T('Privacy Policy')}</a>.</span></label>
 <div class="form-error" role="alert" hidden></div>
-<button type="submit" class="submit">Отправить</button>
+<button type="submit" class="submit">{T('Register interest')}</button>
 </form>
-<p data-done hidden role="status">Спасибо. Ваш интерес зарегистрирован, мы свяжемся с вами.</p>'''
-RU_LEGAL = '''<p class="seed-legal">Этот раздел предназначен только для профессиональных участников инвестиционного рынка, а также сертифицированных состоятельных или квалифицированных инвесторов. В настоящее время I’ECO не управляет капиталом третьих лиц. Ничто на этой странице не является предложением или призывом инвестировать.</p>'''
+<div data-done hidden role="status" class="sf-done"><b>{T('Thank you.')}</b><p>{T('Your interest is registered. A member of the founding team will be in touch personally.')}</p></div>"""
 
 
 def seed(old_seed_section):
-    """The pitch as a brief on screen, followed by the existing register-interest form and its legal text."""
-    form = re.search(r'<form data-seed[\s\S]*?</form>\s*<p data-done[^>]*>[\s\S]*?</p>', old_seed_section)
-    form = form.group(0) if form else ''
-    legal = re.search(r'<p class="seed-legal[^"]*"[\s\S]*?</p>', old_seed_section)
-    legal = legal.group(0) if legal else ''
-    if vx_common.LANG == 'ru':
-        form, legal = RU_FORM, RU_LEGAL
+    """The pitch as a brief on screen, beside a short register-interest form, then the legal text."""
+    form = seed_form()
+    legal = f'<p class="seed-legal">{T("This section is directed only at investment professionals and certified high-net-worth or sophisticated investors. I’ECO does not currently manage third-party capital. Nothing on this page is an offer or solicitation to invest.")}</p>'
     parts = [
         ('The product', [T('VECTOR is the platform: market intelligence, risk control and a complete record of every decision, in one quantum-resistant environment.'), T('I’ECO Capital is the fund that trades on it: global macro futures at the core, a research-led digital assets desk alongside, independently valued, audited and reported.')]),
         ('Why now', [T('Investors increasingly back managers who can show their discipline, not just describe it. VECTOR makes every decision evidenced and verifiable.'), T('Data encrypted today can be stored and decrypted later. NIST published its post-quantum standards in 2024 so that sensitive systems can move now; VECTOR is built around them from the start.')]),
@@ -246,9 +257,9 @@ def seed(old_seed_section):
 <blockquote class="sp-q">{T('Markets reward discipline more than prediction.')}</blockquote>
 <p class="sp-lead">{T('VECTOR is built to make that discipline systematic: one environment where research, risk and records live together, and where each new market, data source and strategy plugs in without rebuilding what already works. We start with the most liquid markets in the world and expand step by step, only once each step is proven.')}</p>
 <div class="sp-body">{sec}</div>
-<div class="sp-sign"><div><b>I’ECO Holdings</b><span>100 Bishopsgate, London</span></div><div class="sp-cta"><a class="vx-btn vx-btn--dark" href="#seed-form">{T('Register interest')}</a><a class="vx-btn vx-btn--outline" href="#book">{T('Book a call')}</a></div></div>
+<div class="sp-sign"><div><b>I’ECO Holdings</b><span>100 Bishopsgate, London</span></div><div class="sp-cta"><a class="vx-btn vx-btn--dark" href="#seed-form">{T('Register interest')}</a><a class="vx-btn vx-btn--outline" href="connect.html?for=seed#book">{T('Book a call')}</a></div></div>
 </div>
-<div class="sp-side" id="seed-form"><h3>{T('Register interest')}</h3><p>{T('For professional investors only. We will reply personally.')}</p>{form}</div>
+<div class="sp-side" id="seed-form"><div class="sp-sh"><h3>{T('Register interest')}</h3><p>{T('For professional investors only. Every registration is read by the founding team.')}</p></div>{form}</div>
 </div>
 {legal}
 </div>

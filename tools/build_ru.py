@@ -58,6 +58,7 @@ if sw:
 body = re.sub(r'(src|href)="(assets/|portal/)', lambda m: f'{m.group(1)}="{UP}{m.group(2)}', body)
 body = body.replace('url(assets/', f'url({UP}assets/')
 body = re.sub(r'(src|href)="(\.\./)+(assets/|portal/)', lambda m: f'{m.group(1)}="{UP}{m.group(3)}', body) if depth else body
+body = re.sub(r'>\$(\d+)\.([1-9])M<', lambda m: f'>${m.group(1)},{m.group(2)} млн<', body)
 body = re.sub(r'>\$(\d+)(?:\.0)?M<', lambda m: f'>${m.group(1)} млн<', body).replace('>$258M <', '>$258 млн <')
 out = head + body
 out = re.sub(r'<html lang="en">', '<html lang="ru">', out)

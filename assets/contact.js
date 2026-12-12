@@ -31,6 +31,7 @@
   var dayKey = fmt({ year: 'numeric', month: '2-digit', day: '2-digit' });
   var dayWk = fmt({ weekday: 'short' }), dayNum = fmt({ day: 'numeric' }), dayMon = fmt({ month: 'short' });
   var timeUK = fmt({ hour: '2-digit', minute: '2-digit', hour12: false });
+  var longDay = fmt({ weekday: 'long', day: 'numeric', month: 'long' }), monthY = fmt({ month: 'long', year: 'numeric' });
   var longUK = fmt({ weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false });
   var localTZ = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return TZ; } })();
   var timeLocal = new Intl.DateTimeFormat(LOC, { hour: '2-digit', minute: '2-digit', hour12: false });
@@ -75,10 +76,24 @@
         });
         if (!dayOrder.length) { stateEl.textContent = T.none; return; }
         stateEl.hidden = true;
+        if (cx.classList.contains('ca')) {
+          /* Connect: a proper calendar, Monday to Friday, with the month above it */
+          var wdIdx = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short' }), names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+          var head = names.map(function (n, i) { var ref = new Date(Date.UTC(2024, 0, 1 + i, 12)); return '<span class="cx-wd">' + dayWk.format(ref) + '</span>'; }).join('');
+          var cells = '', first = names.indexOf(wdIdx.format(new Date(byDay[dayOrder[0]][0])));
+          for (var b = 0; b < first; b++) cells += '<span class="cx-day cx-day--x"></span>';
+          dayOrder.forEach(function (k) {
+            var d = new Date(byDay[k][0]);
+            cells += '<button type="button" class="cx-day" data-day="' + k + '" aria-pressed="false" aria-label="' + longDay.format(d) + '"><span class="cx-day-n">' + dayNum.format(d) + '</span><span class="cx-day-m">' + dayMon.format(d) + '</span></button>';
+          });
+          daysEl.innerHTML = '<div class="cx-cal-h">' + head + '</div><div class="cx-cal-g">' + cells + '</div>';
+          var mEl = cx.querySelector('.cx-month'); if (mEl) mEl.textContent = monthY.format(new Date(byDay[dayOrder[0]][0]));
+        } else {
         daysEl.innerHTML = dayOrder.map(function (k) {
           var d = new Date(byDay[k][0]);
           return '<button type="button" class="cx-day" data-day="' + k + '" aria-pressed="false"><span class="cx-day-w">' + dayWk.format(d) + '</span><span class="cx-day-n">' + dayNum.format(d) + '</span><span class="cx-day-m">' + dayMon.format(d) + '</span></button>';
         }).join('');
+        }
         pickDay(dayOrder[0]);
       }).catch(function () { stateEl.textContent = T.noload; stateEl.hidden = false; });
     }
@@ -89,6 +104,7 @@
         return '<button type="button" class="cx-time" data-slot="' + iso + '" aria-pressed="' + (iso === slot) + '">' + timeUK.format(new Date(iso)) + '</button>';
       }).join('');
       timesEl.classList.remove('is-in'); void timesEl.offsetWidth; if (!reduce) timesEl.classList.add('is-in');
+      var dl = cx.querySelector('.cx-dayl'); if (dl) dl.textContent = longDay.format(new Date(byDay[k][0]));
     }
     function pickSlot(iso) {
       slot = iso;
@@ -123,10 +139,12 @@
       if (nextEl && on) nextEl.textContent = on.dataset.next || '';
     }
     each(form.querySelectorAll('input[name="persona"][type="radio"]'), function (r) { r.addEventListener('change', function () { setErr('persona', ''); syncAudience(); }); });
+    (function () { var m = /[?&]for=([a-z_]+)/.exec(location.search); if (!m) return; var map = { seed: 'seed_investor', bank: 'financial_institution', lender: 'lender_investor', company: 'corporate_client', client: 'existing_client' }; var r = form.querySelector('input[name="persona"][value="' + (map[m[1]] || m[1]) + '"]'); if (r) r.checked = true; })();
     syncAudience();
     function details() {
       var out = {}, p = val('persona');
       each(form.querySelectorAll('.ca-d[data-for="' + p + '"] [data-detail]'), function (el) { if (el.value) out[el.dataset.detail] = el.value; });
+      if (mode === 'booking') each(form.querySelectorAll('.cx-book [data-detail]'), function (el) { if (el.value) out[el.dataset.detail] = el.options ? el.options[el.selectedIndex].text : el.value; });
       return out;
     }
     function validate() {

@@ -47,7 +47,8 @@ def build():
 
     deals_ov = f"""<div class="pc-deal"><div><b>{T('USD 30m senior facility')}</b><span>{T('Commercial bank, West Africa · your participation USD 5m')}</span></div><div class="pc-stg"><i style="--w: 60%"></i></div><em>{T('Investor matching · 3 of 5')}</em></div>
 <div class="pc-deal"><div><b>{T('USD 20m Tier 2 facility')}</b><span>{T('Financial institution, Central Asia · your participation USD 3m')}</span></div><div class="pc-stg"><i style="--w: 80%"></i></div><em>{T('Indicative terms · 4 of 5')}</em></div>
-<div class="pc-deal pc-deal--new"><div><b>{T('USD 50m senior facility')}</b><span>{T('Leading commercial bank, West Africa')}</span></div><div class="pc-stg"><i style="--w: 12%"></i></div><em>{T('Tracking · added today')}</em></div>"""
+<div class="pc-deal pc-deal--new"><div><b>{T('USD 50m senior facility')}</b><span>{T('Leading commercial bank, West Africa')}</span></div><div class="pc-stg"><i style="--w: 12%"></i></div><em>{T('Tracking · added today')}</em></div>
+<div class="pc-deal pc-deal--done"><div><b>{T('USD 10m trade finance line')}</b><span>{T('Commercial bank, West Africa · your participation USD 2m')}</span></div><div class="pc-stg"><i style="--w: 100%"></i></div><em>{T('Completed · repaying on schedule')}</em></div>"""
     tl = [('16 Dec', 'Lender Q&A call, senior facility', 'deal'), ('18 Dec', 'Information memorandum review due', 'you'), ('31 Dec', 'Monthly NAV statement', 'fund'), ('15 Jan', 'Q4 investor letter', 'fund'), ('Mid-Jan', 'Indicative terms expected', 'deal')]
     tl_html = ''.join(f'<li class="pc-t--{c}"><em>{T(a)}</em><span>{T(b)}</span></li>' for a, b, c in tl)
     news = [('Markets', 'US inflation cools to 2.7%; bond futures rally'), ('I’ECO insight', 'Local-currency financing gains momentum in frontier markets'), ('Your fund', 'November statement published by the administrator')]
@@ -94,7 +95,7 @@ def build():
                ('Non-traditional', 'Event markets', 5, '+0.18%', 'Central bank outcomes, held to resolution')]
     rows = ''.join(f'<tr><td><span class="pw-tag pw-tag--{"t" if a == "Traditional" else "n"}">{T(a)}</span></td><td><b>{T(b)}</b></td><td>{c}%</td><td><i class="pw-bar" style="--w: {c * 3}%"></i></td><td class="up">{d}</td><td>{T(e)}</td></tr>' for a, b, c, d, e in sleeves)
     wealth = f"""<div class="pt-view" data-v="wealth">
-<div class="pw-top"><div><small>{T('Capital with I’ECO Capital · valued by the independent administrator')}</small><b class="pw-val" data-val="{VALUE:.2f}">${VALUE:,.2f}</b><em class="up">+{y1:.2f}% {T('over 12 months')} · +${mtd:,.2f} {T('this month')}</em></div><div class="pw-rng"><span>1M</span><span>3M</span><span>YTD</span><span class="on">1Y</span></div></div>
+<div class="pw-top"><span class="pw-vec" title="{A(T('Positions and values update from VECTOR, the platform I’ECO Capital trades on'))}"><i></i>{T('VECTOR integration active')}</span><div><small>{T('Capital with I’ECO Capital · valued by the independent administrator')}</small><b class="pw-val" data-val="{VALUE:.2f}">${VALUE:,.2f}</b><em class="up">+{y1:.2f}% {T('over 12 months')} · +${mtd:,.2f} {T('this month')}</em></div><div class="pw-rng"><span>1M</span><span>3M</span><span>YTD</span><span class="on">1Y</span></div></div>
 <div class="pw-grid">
 <div class="pw-chart" data-series="{ser_json}"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="none"><g class="pw-grid-l">{grid}</g><path class="pw-area" d="{area}"/><polyline class="pw-line" points="{pts}" pathLength="1"/><line class="pw-x" x1="0" x2="0" y1="0" y2="{H}"/><circle class="pw-c" r="5"/></svg><div class="pw-tip"></div><div class="pw-axis"><span>{T('Dec')}</span><span>{T('Mar')}</span><span>{T('Jun')}</span><span>{T('Sep')}</span><span>{T('Dec')}</span></div></div>
 <div class="pw-brief"><div class="pc-k">{T('Daily brief')}</div><b class="up">+0.42% {T('today')}</b><ul><li><span>{T('Equity index futures')}</span><em class="up">+0.31%</em></li><li><span>{T('Bond futures')}</span><em class="up">+0.12%</em></li><li><span>{T('Currencies')}</span><em class="up">+0.04%</em></li><li><span>{T('Digital assets')}</span><em class="down">−0.05%</em></li></ul><p>{T('Cooler US inflation lifted equities and bonds together. The fund stayed within every limit.')}</p></div>
@@ -162,7 +163,7 @@ def build():
     grid = ''.join(f'<div class="ry-row"><div class="ry-l"><i class="ry-{c}"></i><b>{T(a)}</b><span>{T(b)}</span></div><div class="ry-cells">{"".join(f"<span class=\"{"on" if k in ks else ""}\" style=\"--k: {k}\"></span>" for k in range(12))}</div></div>' for a, b, c, ks in tracks)
     ry = f"""<div class="ry vx-reveal"><div class="ry-head"><h3>{T('A year of reporting')}</h3><p>{T('Investors don’t need a live screen to trust their capital. They need independent, regular and clear reporting, and one place to find it.')}</p></div>
 <div class="ry-grid"><div class="ry-row ry-row--m"><div class="ry-l"></div><div class="ry-cells">{''.join(f'<span>{m}</span>' for m in months)}</div></div>{grid}
-<div class="ry-row ry-row--p"><div class="ry-l"><i class="ry-p"></i><b>{T('Always')}</b><span>{T('The client portal, holding every statement and document')}</span></div><div class="ry-cells"><span class="ry-bar"></span></div></div></div>
+</div>
 <p class="ry-note">{T('Statements and letters are issued after each period closes; audited accounts follow the financial year end.')}</p></div>"""
     return f"""<section id="reporting" class="vx-sec" style="background: #001501; color: #FFFFFF">
 <div class="vx-in">

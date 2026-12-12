@@ -86,10 +86,10 @@ fi = f"""<section id="financial-institutions" style="background: #FFFFFF">
 # ---------------- How a mandate runs: five short stages, each placed on a 32-week scale ----------------
 STAGES = [
     ('Week 1', 0, 1, 'Introduction', 'A tailored eligibility call with a senior adviser. Scope and confidentiality are agreed in writing.'),
-    ('Weeks 1–3', 1, 3, 'Institutional profile', 'One complete profile, prepared with you in the secure client portal.'),
-    ('Weeks 3–8', 3, 8, 'Investor matching', 'A focused shortlist of suitable lenders, with full information shared only under NDA.'),
-    ('Weeks 8–16', 8, 16, 'Terms to closing', 'Terms negotiated in your interest alone, through due diligence to signing.'),
-    ('Weeks 16–32', 16, 32, 'Disbursement &amp; monitoring', 'Funds drawn down, reporting set up and the relationship kept for the next facility.'),
+    ('Weeks 1 to 3', 1, 3, 'Institutional profile', 'One complete profile, prepared with you in the secure client portal.'),
+    ('Weeks 3 to 8', 3, 8, 'Investor matching', 'A focused shortlist of suitable lenders, with full information shared only under NDA.'),
+    ('Weeks 8 to 16', 8, 16, 'Terms to closing', 'Terms negotiated in your interest alone, through due diligence to signing.'),
+    ('Weeks 16 to 32', 16, 32, 'Disbursement &amp; monitoring', 'Funds drawn down, reporting set up and the relationship kept for the next facility.'),
 ]
 FILL = [0.06, 0.25, 0.5, 0.75, 1.0]   # how far along the mandate is by the end of each stage
 cards = ''.join(f"""<li class="mr" style="--f: {FILL[i]}; --d: {i * 140}ms"><span class="mr-w">{w}</span><h3 class="mr-t">{t}</h3><p class="mr-p">{d}</p><span class="mr-scale" aria-hidden="true"><span class="mr-bar"></span></span></li>""" for i, (w, a0, b0, t, d) in enumerate(STAGES))
@@ -110,20 +110,24 @@ SECTORS = [
      ['Transportation', 'Utilities', 'Digital networks'], ('ci', "Ivory Blue · Côte d'Ivoire", '$33.0M', 'Debt investment in essential infrastructure assets')),
     ('realestate', 'Real estate', '78', 'Building adaptive, high-value urban assets',
      'We invest in high-quality, strategically located assets across residential, commercial and mixed-use sectors. Our focus lies where demographic trends, infrastructure development and urban transformation converge, unlocking long-term value through adaptive design, sustainable development and resilient income streams.',
-     ['Residential', 'Commercial', 'Mixed-use'], None),
+     ['Residential', 'Commercial', 'Mixed-use'], ('ae', 'Cedar Row · United Arab Emirates', '$42.5M', 'Construction finance for a mixed-use residential and retail development in Dubai')),
     ('commodities', 'Global commodities', '47', 'Enabling efficient trade and long-term value creation',
      'Our focus spans the full value chain of global commodity markets, including sourcing, logistics and strategic trading. We pursue differentiated positions that align with structural demand trends, balancing risk, liquidity and macroeconomic insight to capture long-term value across cycles.',
-     ['Sourcing', 'Logistics', 'Strategic trading'], None),
+     ['Sourcing', 'Logistics', 'Strategic trading'], ('gh', 'Gold Coast Cocoa · Ghana', '$18.0M', 'Pre-export finance for a cocoa trader, secured on contracted offtake')),
     ('energy', 'Energy', '11', 'Powering efficient and sustainable transitions',
      'We invest across the energy spectrum, from traditional oil and gas to renewable sources such as solar, wind and hydro. Our approach balances immediate energy demands with the imperative for long-term sustainability, focusing on operational efficiency, innovation and a responsible transition to a low-carbon future.',
-     ['Oil and gas', 'Solar, wind and hydro', 'Low-carbon transition'], None),
+     ['Oil and gas', 'Solar, wind and hydro', 'Low-carbon transition'], ('ng', 'Delta Sun · Nigeria', '$27.0M', 'Senior debt for a solar and battery storage plant supplying industrial users near Lagos')),
 ]
-POS = {'mining': 'center 72%', 'infrastructure': 'center 55%', 'realestate': 'center 40%', 'commodities': 'center 50%', 'energy': 'center 50%'}
+POS = {'mining': 'center 72%', 'infrastructure': 'center 55%', 'realestate': 'center 50%', 'commodities': 'center 50%', 'energy': 'center 60%'}
+# 12 Dec 2026: original photographs, except real estate (Unsplash) and energy (the Insight energy photograph)
+SECTOR_SRC = {k: ST + f'sectors/{k}.jpg' for k in POS}
+SECTOR_SRC['realestate'] = 'https://images.unsplash.com/photo-1791188212443-46c4cc02debd?auto=format&fit=crop&w=1600&q=80'
+SECTOR_SRC['energy'] = 'assets/news/news-19.jpg'
 rows = ''
 for i, (k, n, c, tag, text, chips, deal) in enumerate(SECTORS):
     dh = (f'<div class="sr-deal"><span class="sr-deal-k">Transaction advised</span><span class="sr-deal-n"><img src="assets/flags/{deal[0]}.svg" alt="" width="20" height="15">{deal[1]}</span>'
           f'<span class="sr-deal-a">{deal[2]}</span><span class="sr-deal-t">{deal[3]}</span></div>') if deal else ''
-    rows += (f'<article class="srow" id="sector-{k}"><figure class="srow-fig"><img src="https://images.unsplash.com/photo-{SECTOR_IMG[k]}?auto=format&fit=crop&w=1600&q=80" alt="" loading="lazy" style="object-position: center 50%"></figure>'
+    rows += (f'<article class="srow" id="sector-{k}"><figure class="srow-fig"><img src="{SECTOR_SRC[k]}" alt="" loading="lazy" style="object-position: {POS[k]}"></figure>'
              f'<div class="srow-txt"><div class="srow-tag">{tag}</div><h3 class="srow-t">{n}</h3><p class="srow-p">{text}</p>'
              f'<ul class="srow-chips">{"".join(f"<li>{x}</li>" for x in chips)}</ul>'
              f'<div class="srow-foot"><div class="srow-stat"><span class="srow-n">{c}</span><span class="srow-s">executed projects</span></div>{dh}</div></div></article>')

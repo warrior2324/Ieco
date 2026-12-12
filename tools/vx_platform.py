@@ -20,33 +20,45 @@ def candles(seed, wp, n, last, pmin, pmax, X0=8, X1=772, YT=14, YB=286, vol=0.03
     closes[-1] = last
     Y = lambda p: YB - (p - pmin) / (pmax - pmin) * (YB - YT)
     cw = (X1 - X0) / n
-    up, dn, vols = [], [], []
+    up, dn, vols, highs = [], [], [], []
     prev = closes[0] * 0.985
     for i, c in enumerate(closes):
         o = prev
         hi = max(o, c) * (1 + abs(random.gauss(0, wick)))
         lo = min(o, c) * (1 - abs(random.gauss(0, wick)))
+        highs.append(hi)
         x = X0 + i * cw + cw / 2
         body = f'M{x:.1f} {Y(hi):.1f}V{Y(lo):.1f}M{x - cw * 0.32:.1f} {min(Y(o), Y(c)):.1f}h{cw * 0.64:.1f}v{max(abs(Y(o) - Y(c)), 0.8):.1f}h{-cw * 0.64:.1f}z'
         (up if c >= o else dn).append(body)
         v = (0.25 + abs(c - o) / o * 6 + random.random() * 0.3) * (1 + (i > n * 0.78) * 0.5)
         vols.append(f'M{x - cw * 0.3:.1f} 330V{330 - min(v * 9, 28):.1f}h{cw * 0.6:.1f}V330z')
         prev = c
-    return closes, up, dn, vols, Y, cw, X0, X1
+    return closes, up, dn, vols, Y, cw, X0, X1, highs
 
 
-def chart_svg(key, closes, up, dn, vols, Y, cw, X0, X1, ticks, fmt, years, marks, last_label):
+def chart_svg(key, closes, up, dn, vols, Y, cw, X0, X1, highs, ticks, fmt, years, marks, last_label):
+    """Candles in SVG; the news markers sit in an HTML layer above it, so they stay round and crisp at any
+    size. Each marker stands on a thin stem directly above the high of the candle the event belongs to."""
+    W, H = 840, 336
     grid = ''.join(f'<path d="M{X0} {Y(p):.1f}H{X1}"/>' for p in ticks)
     axis = ''.join(f'<text x="{X1 + 8}" y="{Y(p) + 4:.1f}">{fmt(p)}</text>' for p in ticks)
     yrs = ''.join(f'<text x="{X0 + (k * 52) * cw:.1f}" y="300">{2022 + k}</text>' for k in range(years))
     ly = Y(closes[-1])
-    mk = ''.join(f'<g class="vp-nm" data-tip="{A(t)}" transform="translate({X0 + i * cw + cw / 2:.1f} {Y(closes[i] * 1.1) - 12:.1f})"><circle r="6.5"/><text y="3.5">N</text></g>' for i, t in marks)
-    return (f'<svg class="vp-chart" data-chart="{key}" viewBox="0 0 840 336" preserveAspectRatio="none" aria-hidden="true">'
-            f'<g class="vp-grid">{grid}</g><g class="vp-ax">{axis}{yrs}</g>'
-            f'<g class="vp-cd"><path class="vp-up" d="{"".join(up)}"/><path class="vp-dn" d="{"".join(dn)}"/></g>'
-            f'<g class="vp-vol">{"".join(vols)}</g>'
-            f'<path class="vp-last" d="M{X0} {ly:.1f}H{X1}"/><rect x="{X1 + 2}" y="{ly - 9:.1f}" width="64" height="18" rx="2" class="vp-lastb"/>'
-            f'<text x="{X1 + 34}" y="{ly + 4:.1f}" class="vp-lastt">{last_label}</text><g class="vp-news">{mk}</g></svg>')
+    stems, dots = '', ''
+    for i, t, date in marks:
+        x = X0 + i * cw + cw / 2
+        y0 = Y(highs[i]) - 3
+        y1 = max(18, y0 - 30)
+        stems += f'<path d="M{x:.1f} {y0:.1f}V{y1:.1f}"/>'
+        dots += (f'<button type="button" class="vp-nm" tabindex="-1" data-tip="{A(t)}" data-date="{A(date)}" '
+                 f'style="left: {x / W * 100:.3f}%; top: {y1 / H * 100:.3f}%"><i>N</i></button>')
+    svg = (f'<svg class="vp-chart" data-chart="{key}" viewBox="0 0 {W} {H}" preserveAspectRatio="none" aria-hidden="true">'
+           f'<g class="vp-grid">{grid}</g><g class="vp-ax">{axis}{yrs}</g>'
+           f'<g class="vp-cd"><path class="vp-up" d="{"".join(up)}"/><path class="vp-dn" d="{"".join(dn)}"/></g>'
+           f'<g class="vp-vol">{"".join(vols)}</g>'
+           f'<path class="vp-last" d="M{X0} {ly:.1f}H{X1}"/><rect x="{X1 + 2}" y="{ly - 9:.1f}" width="64" height="18" rx="2" class="vp-lastb"/>'
+           f'<text x="{X1 + 34}" y="{ly + 4:.1f}" class="vp-lastt">{last_label}</text><g class="vp-stems">{stems}</g></svg>')
+    return svg + f'<div class="vp-nms" data-chart="{key}">{dots}</div>'
 
 
 # ------------------------------------------------------------------ positions, computed so every figure agrees
@@ -67,6 +79,9 @@ DIG = [
 ]
 
 
+EXCH = {'ES': 'CME · Mar 27', 'NQ': 'CME · Mar 27', 'ZN': 'CBOT · Mar 27', '6E': 'CME · Mar 27', 'CL': 'NYMEX · Feb 27', 'GC': 'COMEX · Feb 27'}
+
+
 def pos_rows(rows, desk):
     out, tot = [], 0.0
     for sym, name, side, size, e, m, st, tg, mult, d in rows:
@@ -78,7 +93,7 @@ def pos_rows(rows, desk):
         tot += pnl
         sz = (f'{size:,}' if isinstance(size, int) else (f'{size:,.1f}' if size > 1000 else f'{size:,.2f}'.rstrip('0').rstrip('.')))
         sz = sz + (' ' + T('contracts') if desk == 'fut' else '')
-        out.append(f'<tr><td><span class="vp-pill">{T("Futures desk" if desk == "fut" else "Digital desk")}</span></td><td><b>{sym}</b> <small>{T(name)}</small></td>'
+        out.append(f'<tr><td><span class="vp-pill">{T("Futures desk" if desk == "fut" else "Digital desk")}</span></td><td><b>{sym}</b> <small>{T(name)}{(' · ' + EXCH[sym]) if sym in EXCH else ''}</small></td>'
                    f'<td class="{"up" if side == "Long" else "down"}">{T(side)}</td><td>{sz}</td><td>{num(e, d)}</td><td>{num(m, d)}</td>'
                    f'<td class="{"up" if pnl >= 0 else "down"}">{money(pnl)}</td><td class="{"up" if ret >= 0 else "down"}">{"+" if ret >= 0 else "−"}{abs(ret):.2f}%</td>'
                    f'<td class="{"up" if r >= 0 else "down"}">{"+" if r >= 0 else "−"}{abs(r):.2f}R</td><td>{num(st, d)}</td><td>{num(tg, d)}</td></tr>')
@@ -90,9 +105,11 @@ def build():
     es = candles(11, [(0, 4790), (40, 3600), (52, 3840), (80, 4400), (104, 4780), (130, 5600), (156, 6050), (166, 5100), (182, 6200), (208, 6750), (230, 6550), (250, 6980), (258, 6720), (260, 6869.75)], 261, 6869.75, 3000, 7400, vol=0.018, wick=0.010)
     bt = candles(7, [(0, 47000), (24, 20000), (50, 16800), (76, 30000), (102, 42000), (114, 70000), (135, 56000), (152, 98000), (158, 104000), (172, 80000), (184, 117000), (196, 123000), (206, 108000), (220, 72000), (236, 66000), (246, 86000), (252, 80000), (258, 62000), (260, 49800)], 261, 49784, 0, 140000)
     es_svg = chart_svg('fut', *es, list(range(3500, 7001, 500)), lambda p: f'{p:,}', 5,
-                       [(254, 'FOMC: rates held, guidance softer than expected'), (256, 'US CPI 2.7% against 2.9% expected'), (258, 'Treasury auction tails by 1.4bp'), (260, 'Payrolls beat; equities extend gains')], '6,869.75')
+                       [(11, 'The Fed starts raising rates', 'Mar 2022'), (40, 'US inflation peaks; equities find their low', 'Oct 2022'), (62, 'US regional bank failures', 'Mar 2023'),
+                        (140, 'The Fed cuts by 50bp, its first cut since 2020', 'Sep 2024'), (166, 'Tariff shock; equities fall sharply', 'Apr 2025'), (256, 'US CPI 2.7% against 2.9% expected', 'Dec 2026')], '6,869.75')
     bt_svg = chart_svg('dig', *bt, list(range(20000, 140001, 20000)), lambda p: f'{p // 1000:.0f}k', 5,
-                       [(254, 'FOMC: rates held, guidance softer than expected'), (256, 'Funding turns negative across venues'), (258, 'Open interest falls by a third'), (260, 'Exchange inflows ease')], '49,784')
+                       [(19, 'A stablecoin collapses; crypto lenders fail', 'May 2022'), (45, 'A major exchange collapses; bitcoin near its low', 'Nov 2022'), (105, 'US spot bitcoin ETFs approved', 'Jan 2024'),
+                        (149, 'US election; bitcoin passes $90,000', 'Nov 2024'), (196, 'A new record high above $120,000', 'Oct 2025'), (256, 'Funding turns negative across venues', 'Dec 2026')], '49,784')
     fut_rows, fut_tot = pos_rows(FUT, 'fut')
     dig_rows, dig_tot = pos_rows(DIG, 'dig')
     tick_f = [('ES', '6,869.75', '+0.84%', 1), ('NQ', '25,402.75', '+1.13%', 1), ('ZN', '111.890', '+0.21%', 1), ('6E', '1.15870', '+0.32%', 1), ('CL', '63.17', '+1.46%', 1), ('GC', '4,241.3', '+0.38%', 1)]
@@ -110,7 +127,7 @@ def build():
     wire_html = ''.join(f'<div class="vi-w{" vi-w--top" if i == 0 else ""}"><span class="vi-score" style="--s: {s}%"><b>{s}</b></span><div><div class="vi-wt"><em>{T(tag)}</em>{T(t)}</div>'
                         f'<div class="vi-wa">{"".join(f"<span>{T(x)}</span>" for x in aff)}<i>{tm}</i></div></div></div>' for i, (s, tag, t, tm, aff) in enumerate(wire))
     cal = [('13:30', 'US CPI y/y', '2.9%', '2.7%', 'pos'), ('15:00', 'ECB Lagarde speaks', '', '', ''), ('19:00', 'FOMC minutes', '', '', ''), ('00:50', 'Japan GDP q/q', '0.3%', '', '')]
-    cal_html = ''.join(f'<div class="vi-c"><em>{a}</em><span>{T(b)}</span><i>{c}</i><b class="{e}">{d or "—"}</b></div>' for a, b, c, d, e in cal)
+    cal_html = ''.join(f'<div class="vi-c"><em>{a}</em><span>{T(b)}</span><i>{c}</i><b class="{e}">{d or T("Due")}</b></div>' for a, b, c, d, e in cal)
     posn = [('S&P 500', 64), ('US 10-year', -38), ('Euro', 81), ('Crude oil', 22), ('Gold', 47)]
     posn_html = ''.join(f'<div class="vi-p"><span>{T(a)}</span><i class="{"neg" if v < 0 else ""}" style="--w: {abs(v) / 2}%"></i><b>{v:+d}</b></div>' for a, v in posn)
     intel = f"""<div class="vp-pane vp-pane--intel" data-pane="intel">
@@ -165,7 +182,7 @@ def build():
 <div class="vp-body">
 <div class="vp-main">
 <div class="vp-pane vp-pane--chart on" data-pane="trade">
-<div class="vp-chead"><b>{D('ES <small>' + T('S&P 500 E-mini · Mar 27') + '</small>', 'BTC <small>' + T('Bitcoin perpetual') + '</small>')}</b><span class="vp-tf" data-hs="tf"><span>1m</span><span>5m</span><span>15m</span><span>1h</span><span>4h</span><span class="on">1D</span></span><span class="vp-layers" data-hs="layers"><em>{T('Layers')}</em><span data-l="news">{T('News')}</span><span data-l="fills" class="on">{T('Fills')}</span><span data-l="team">{T('Team')}</span><span data-l="agents">{T('Agents')}</span><span data-l="pos" class="on">{T('Positions')}</span></span></div>
+<div class="vp-chead"><b>{D('ES <small>' + T('S&P 500 E-mini · Mar 27') + '</small>', 'BTC <small>' + T('Bitcoin perpetual') + '</small>')}</b><span class="vp-tf" data-hs="tf"><span>1m</span><span>5m</span><span>15m</span><span>1h</span><span>4h</span><span>1D</span><span class="on">1W</span></span><span class="vp-layers" data-hs="layers"><em>{T('Layers')}</em><span data-l="news">{T('News')}</span><span data-l="fills" class="on">{T('Fills')}</span><span data-l="team">{T('Team')}</span><span data-l="agents">{T('Agents')}</span><span data-l="pos" class="on">{T('Positions')}</span></span></div>
 <div class="vp-ohlc">{D('ES <i class="up">O 6,812.25 &nbsp;H 6,884.50 &nbsp;L 6,798.00 &nbsp;C 6,869.75 &nbsp;+0.84%</i>', 'BTC <i class="up">O 47,305.0 &nbsp;H 51,039.0 &nbsp;L 46,810.0 &nbsp;C 49,784.0 &nbsp;+5.24%</i>')}</div>
 <div class="vp-cwrap" data-hs="chart">{es_svg}{bt_svg}<div class="vp-tip" role="presentation"></div></div>
 </div>
@@ -188,16 +205,18 @@ def build():
 <div class="vp-rr"><span>{T('Daily room')}</span><b>$16,482.30</b><i style="--w: 69%"></i></div>
 <div class="vp-rr"><span>{T('Drawdown room')}</span><b>$27,915.64</b><i style="--w: 82%"></i></div>
 <ul class="vp-checks" data-hs="checks"><li>{T('Per-trade limit')}</li><li>{T('Position cap')}</li><li>{T('Correlated themes')}</li><li>{T('Liquidity')}</li></ul></div>
-<div class="vp-sum"><div><span>{T('Entry')}</span><b>{D('6,869.75', '49,785.5')}</b></div><div><span>{T('Size')}</span><b class="vp-qty">{D('2', '0.2009')}</b></div><div><span>{T('Notional')}</span><b>{D('$687,075', '$10,002')}</b></div><div><span>{T('Risk at stop')}</span><b class="vp-ras">—</b></div></div>
+<div class="vp-sum"><div><span>{T('Entry')}</span><b>{D('6,869.75', '49,785.5')}</b></div><div><span>{T('Size')}</span><b class="vp-qty">{D('2', '0.2009')}</b></div><div><span>{T('Notional')}</span><b>{D('$687,075', '$10,002')}</b></div><div><span>{T('Risk at stop')}</span><b class="vp-ras" data-empty="{A(T('Not set'))}">{T('Not set')}</b></div></div>
 <span class="vp-go" data-hs="review">{T('Review order')}</span>
 </aside>
 </div>
 <div class="vp-foot"><span class="vp-fh"><i></i>{T('14 feeds healthy')}</span><span class="vp-mine"><span class="on">{T('Mine')}</span><span>{T('Shared')}</span></span><span>{T('Latency')} 38 ms</span><span class="vp-clock">UTC <b data-tz="UTC">19:53:22</b> &nbsp; {T('London')} <b data-tz="Europe/London">19:53:22</b> &nbsp; {T('New York')} <b data-tz="America/New_York">14:53:22</b></span></div>
 <div class="vp-drawer"><div class="vp-dh"><b><svg viewBox="0 0 14 14"><path d="M7 1.5 8.4 5.6 12.5 7 8.4 8.4 7 12.5 5.6 8.4 1.5 7 5.6 5.6Z" fill="currentColor"/></svg>{T('Ask VECTOR')}</b><span class="vp-x">×</span></div>
-<div class="vp-q" data-text="{A('What moved rates today, and what does it mean for the futures desk?')}"></div>
+<div class="vp-msgs"><div class="vp-q" data-text="{A('What moved rates today, and what does it mean for the futures desk?')}"></div>
 <div class="vp-think"><i></i><i></i><i></i>{T('Reading 14 sources')}</div>
 <div class="vp-a" data-text="{html.escape(answer, quote=True)}"></div>
 <div class="vp-src"><span>{T('BLS: CPI release')}</span><span>{T('FOMC minutes')}</span><span>{T('Treasury curve')}</span><span>{T('CFTC positioning')}</span></div>
+</div>
+<div class="vp-comp" data-hs="askbox"><div class="vp-in" data-ph="{A('Ask about markets, positions or risk')}"></div><span class="vp-send" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 <div class="vp-disc">{T('Research only. VECTOR informs the desk; it never sizes a position or places an order.')}</div></div>
 <div class="vp-toast">{TICK}{T('Order passed four risk checks and was logged to the journal')}</div>
 {CURSOR}
@@ -213,9 +232,9 @@ def build():
         ('secure', 'Post-quantum security', 'The session is protected with encryption designed around the NIST post-quantum standards published in 2024.', 'Built so client data stays protected as computing power advances.'),
         ('ticker', 'Market strip', 'Live prices for the markets each desk trades. Choose one and the chart, ticket and research all follow it.', 'Futures and digital assets each have their own strip.'),
         ('lock', 'Lock', 'The emergency stop. One action halts the desk instantly.', 'Part of the risk framework, tested regularly.'),
-        ('tf', 'Timeframes', 'From one minute to one day, to read the trend and the detail on the same chart.', 'The desk decides on daily structure and executes intraday.'),
+        ('tf', 'Timeframes', 'From one minute to one week, to read the trend and the detail on the same chart.', 'The desk decides on daily structure and executes intraday.'),
         ('layers', 'Chart layers', 'News, fills, team notes and agent ideas drawn on the price itself.', 'Every decision can be read in its context, afterwards too.'),
-        ('chart', 'Price chart', 'Candles show each day’s open, high, low and close; volume sits underneath.', 'Select a yellow marker to see the news at that moment.'),
+        ('chart', 'Price chart', 'Each candle shows one week’s open, high, low and close; volume sits underneath.', 'Select a yellow marker to see the news at that moment.'),
         ('positions', 'Positions', 'Every open position with its entry, live mark, open profit or loss, stop and target.', 'Nothing is open without a stop.'),
         ('r', 'R multiple', 'Profit or loss measured in units of the risk taken. +1.50R means 1.5 times the amount at risk.', 'It makes results comparable across very different markets.'),
         ('ticket', 'Order ticket', 'Where an order is prepared. It cannot be reviewed until the side, bracket, size and thesis are complete.', 'Discipline is built into the form itself.'),
@@ -232,13 +251,13 @@ def build():
     ]
     hs_json = html.escape(json.dumps([{'id': a, 't': T(b), 'd': T(c), 'w': T(d)} for a, b, c, d in HS], ensure_ascii=False), quote=True)
     CH = [
-        ('Futures desk', 'The futures desk opens on the S&P 500 contract. The news layer places each event on the price at the moment it happened.'),
-        ('Intelligence', 'The intelligence layer: an overnight brief, a wire ranked by relevance to open positions, and the calendar with its surprises.'),
-        ('Ask VECTOR', 'A plain-language question gets a sourced, timestamped answer in seconds. Research only: the decision stays with the desk.'),
-        ('Build the order', 'Side, bracket, size and thesis come first. The order passes four automatic risk checks before it can be reviewed.'),
-        ('Digital desk', 'One click moves the screen to the digital assets desk, with its own markets, positions and limits.'),
-        ('Portfolio', 'Both desks together: open profit and loss, exposure, the risk budget and correlations, measured against limits set in advance.'),
-        ('Team and record', 'Research, risk and both desks share one record. Every view and every order is logged with its reasoning.'),
+        ('Futures desk', 'The futures desk opens on the S&P 500 E-mini, five years of weekly candles with volume underneath. Each yellow marker is a news event placed on the candle where it happened: the first rate rise in 2022, the regional bank failures, the 2025 tariff shock and this week’s inflation data. Select one to read what moved the market.'),
+        ('Intelligence', 'The research layer every morning starts from. An overnight brief sums up what changed, the wire ranks each story by how much it matters to the positions already open, and the calendar shows where data came in above or below expectations.'),
+        ('Ask VECTOR', 'A question typed in plain language. VECTOR reads its sources, then answers with each one linked and timestamped, so the desk can check every statement. It is research only: it never sizes a position or places an order.'),
+        ('Build the order', 'An order starts with a direction, a target and a stop. Size is then set by volatility, the thesis is written in one line, and four automatic checks must pass before the order can go for review.'),
+        ('Digital desk', 'One switch moves the whole screen to the digital assets desk: bitcoin, ether and other perpetual futures, with their own capital, limits and record, kept fully separate from the futures desk.'),
+        ('Portfolio', 'Both desks in one view: open profit and loss, exposure by asset class, how much of the risk budget is in use and how the markets move together, all measured against limits set before any trade.'),
+        ('Team and record', 'Research, risk and both desks write to one shared record. Every note, order and fill is kept with its reasoning and reconciled with the broker each day, which is what makes the track record verifiable.'),
     ]
     caps = html.escape('|'.join(T(b) for _, b in CH), quote=True)
     chapters = ''.join(f'<li><button type="button" data-ch="{i}"><span class="tour-n">{i + 1}</span><span class="tour-l">{T(a)}</span><i></i></button></li>' for i, (a, _) in enumerate(CH))
