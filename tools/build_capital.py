@@ -118,9 +118,9 @@ def platform_peek():
 # ---------------------------------------------------------------- 7 · the rules
 def rules():
     RULES = [
-        ('Every position is sized to its volatility', 'So no single market can sink the book.'),
+        ('Every position is sized to its volatility', 'No single market can sink the book.'),
         ('The exit is set before the entry', 'A stop and a target exist before any order does. We never negotiate with a losing position.'),
-        ('Correlated ideas share one cap', 'So five trades cannot secretly be one trade.'),
+        ('Correlated ideas share one cap', 'Five trades cannot secretly be one trade.'),
         ('A daily loss limit cuts risk automatically', 'Bad days are kept small enough for the week to absorb.'),
         ('The person who trades cannot move cash', 'Custody, valuation and audit sit outside the firm. Discipline does not depend on trust.'),
     ]

@@ -939,11 +939,9 @@
  "Every position is sized to its volatility": "Каждая позиция рассчитана по её волатильности",
  "Why": "Зачем",
  "So that": "Чтобы",
- "So no single market can sink the book.": "Чтобы ни один рынок не мог потопить портфель.",
  "The exit is set before the entry": "Выход определяется до входа",
  "A stop and a target exist before any order does. We never negotiate with a losing position.": "Стоп и цель существуют раньше любого ордера. Мы никогда не торгуемся с убыточной позицией.",
  "Correlated ideas share one cap": "Коррелированные идеи делят один лимит",
- "So five trades cannot secretly be one trade.": "Чтобы пять сделок не оказались тайно одной сделкой.",
  "A daily loss limit cuts risk automatically": "Дневной лимит убытка снижает риск автоматически",
  "Bad days are kept small enough for the week to absorb.": "Плохие дни остаются достаточно малыми, чтобы неделя их поглотила.",
  "The person who trades cannot move cash": "Тот, кто торгует, не может перемещать деньги",
@@ -972,5 +970,7 @@
  "I’ECO Holdings": "I'ECO Holdings",
  "100 Bishopsgate, London": "Бишопсгейт 100, Лондон",
  "This section is directed only at investment professionals and certified high-net-worth or sophisticated investors. I’ECO Capital is in formation and does not currently manage third-party capital. Nothing on this page is an offer or solicitation to invest, and any investment will be made solely on the basis of the offering documents.": "Этот раздел адресован только инвестиционным профессионалам и сертифицированным состоятельным или искушённым инвесторам. I'ECO Capital находится на этапе формирования и в настоящее время не управляет капиталом третьих лиц. Ничто на этой странице не является предложением или приглашением инвестировать, и любые инвестиции будут осуществляться исключительно на основании документов фонда.",
- "I'ECO Holdings | I'ECO Capital": "I'ECO Holdings | I'ECO Capital"
+ "I'ECO Holdings | I'ECO Capital": "I'ECO Holdings | I'ECO Capital",
+ "No single market can sink the book.": "Ни один рынок не сможет потопить портфель.",
+ "Five trades cannot secretly be one trade.": "Пять сделок не окажутся тайно одной сделкой."
 }
