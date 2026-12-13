@@ -7,7 +7,10 @@ What it does, for each page in English and Russian:
     social-sharing tags (between the "meta" markers in <head>);
   - a "skip to content" link and a <main> landmark;
   - lazy loading and async decoding for images below the first one;
-  - a label on the hidden anti-spam field.
+  - a label on the hidden anti-spam field;
+  - no slashes in visible text ("Bond / note issuance" reads "Bond and note issuance"), with the
+    original wording kept as the option value so the server lists still match;
+  - "Client portal" as the header link, and the legal links pointed at this site's own pages.
 It also writes robots.txt, sitemap.xml and 404.html.
 
 SITE is the address the site will live at. Change it here if the production domain is different,
@@ -25,14 +28,60 @@ DESC = {
                         "Чем занимается I'ECO Holdings: организация финансирования для финансовых институтов, горнодобычи, инфраструктуры, сырьевого сектора, энергетики и недвижимости на развивающихся и пограничных рынках, от первого звонка до выдачи средств."),
     'financial-advisory.html': ("Financial advisory from I'ECO Holdings: debt and equity capital raising, strategic advisory, M&A and restructuring for institutions in emerging and frontier markets.",
                                 "Финансовый консалтинг I'ECO Holdings: привлечение долгового и акционерного капитала, стратегический консалтинг, M&A и реструктуризация для институтов на развивающихся и пограничных рынках."),
-    'money-management.html': ("I'ECO Capital is a global macro fund in formation in London: exchange-traded futures, rules decided in advance, and independent custody, valuation and audit. Now seeking seed partners.",
-                              "I'ECO Capital: глобальный макрофонд на этапе формирования в Лондоне. Биржевые фьючерсы, правила, определённые заранее, независимые хранение активов, оценка и аудит. Ищем посевных партнёров."),
+    'money-management.html': ("I'ECO Capital is a global macro fund in formation: CME micro futures and a digital assets desk, risk limits set in advance, and independent custody, valuation and audit. Now seeking seed partners.",
+                              "I'ECO Capital: глобальный макрофонд на этапе формирования. Микрофьючерсы CME и деск цифровых активов, лимиты риска, заданные заранее, независимые хранение активов, оценка и аудит. Ищем посевных партнёров."),
+    'privacy-policy.html': ("How I'ECO Holdings collects, uses and protects personal information on this website, in its forms and in the client portal.",
+                            "Как I'ECO Holdings собирает, использует и защищает персональные данные на этом сайте, в формах и в клиентском портале."),
+    'terms-and-conditions.html': ("The terms on which I'ECO Holdings makes this website, its forms and its client portal available.",
+                                  "Условия, на которых I'ECO Holdings предоставляет доступ к этому сайту, его формам и клиентскому порталу."),
     'insight.html': ("Insight from I'ECO Holdings: monthly commentary on the forces that shape the cost and availability of capital in emerging and frontier markets.",
                      "Аналитика I'ECO Holdings: ежемесячные комментарии о силах, которые определяют стоимость и доступность капитала на развивающихся и пограничных рынках."),
     'connect.html': ("Contact I'ECO Holdings in London: check whether we can help with your financing, send a message or book a call with the team.",
                      "Свяжитесь с I'ECO Holdings в Лондоне: проверьте, можем ли мы помочь с вашим финансированием, отправьте сообщение или запишитесь на звонок с командой."),
 }
 SKIP = {'en': 'Skip to content', 'ru': 'Перейти к содержанию'}
+PORTAL = {'en': ('Client login', 'Client portal'), 'ru': ('Вход для клиентов', 'Клиентский портал')}
+# visible wording without slashes; anything not listed falls back to "and" / "и"
+SLASH = {
+    'Credit union / cooperative bank': 'Credit union or cooperative bank', 'Investment bank / broker-dealer': 'Investment bank or broker-dealer',
+    'Insurance / reinsurance company': 'Insurance or reinsurance company', 'Asset manager / fund': 'Asset manager or fund',
+    'Lender / institution': 'Lender or institution', 'LENDER / INSTITUTION': 'LENDER OR INSTITUTION', 'Instrument / facility type': 'Instrument or facility type',
+    'INSTRUMENT / FACILITY TYPE': 'INSTRUMENT OR FACILITY TYPE', 'deck / presentation': 'deck or presentation', 'Target pricing / all-in rate': 'Target pricing or all-in rate',
+    'commercial bank / MFI / leasing company / other': 'commercial bank, MFI, leasing company or other', 'USD / EUR / local currency / flexible': 'USD, EUR, local currency or flexible',
+    'senior loan / subordinated debt / trade finance line / guarantee facility': 'senior loan, subordinated debt, trade finance line or guarantee facility',
+    'Кредитный союз / кооперативный банк': 'Кредитный союз или кооперативный банк', 'Инвестиционный банк / брокер-дилер': 'Инвестиционный банк или брокер-дилер',
+    'Страховая / перестраховочная компания': 'Страховая или перестраховочная компания', 'Управляющая компания / фонд': 'Управляющая компания или фонд',
+}
+
+
+def unslash(s, lang):
+    """Take the slashes out of what people read, leaving addresses, code and submitted values alone."""
+    s = re.sub(r'<option>([^<]* / [^<]*)</option>', lambda m: f'<option value="{m.group(1)}">{m.group(1)}</option>', s)
+    joiner = ' и ' if lang == 'ru' else ' and '
+    def fix(t):
+        if ' / ' not in t and not re.search(r'^\s*/ \d', t): return t
+        for a, b in SLASH.items():
+            t = t.replace(a, b)
+        t = re.sub(r'(\d\d) / (\d\d)', (r'\1 из \2' if lang == 'ru' else r'\1 of \2'), t)
+        t = re.sub(r'^(\s*)/ (\d\d)', (r'\1из \2' if lang == 'ru' else r'\1of \2'), t)
+        return t.replace(' / ', joiner)
+    parts = re.split(r'(<script[\s\S]*?</script>|<style[\s\S]*?</style>)', s)
+    for i in range(0, len(parts), 2):
+        seg = re.sub(r'>([^<>]+)<', lambda m: '>' + fix(m.group(1)) + '<', parts[i])
+        seg = re.sub(r'((?:aria-label|placeholder|title|alt|data-desc|data-detail|data-next)=")([^"]*)(")', lambda m: m.group(1) + fix(m.group(2)) + m.group(3), seg)
+        parts[i] = seg
+    return ''.join(parts)
+
+
+def links(s, rel, lang):
+    """The header says "Client portal"; the legal links go to this site's own pages."""
+    old, new = PORTAL[lang]
+    s = re.sub(r'(<header[\s\S]*?</header>)', lambda m: m.group(1).replace('>' + old + '<', '>' + new + '<'), s)
+    depth = rel.count('/') - (1 if lang == 'ru' else 0)
+    up = '../' * depth
+    for slug in ('privacy-policy', 'terms-and-conditions'):
+        s = re.sub(r'href="https://www\.iecoinfo\.com/' + slug + r'"(?: target="_blank")?(?: rel="noopener")?', f'href="{up}{slug}.html"', s)
+    return s
 
 
 def clean_url(rel):
@@ -171,15 +220,17 @@ def main():
         lang = 'ru' if rel.startswith('ru/') else 'en'
         en_rel = rel[3:] if lang == 'ru' else rel
         s = open(f, encoding='utf-8').read()
-        new = body(head(s, rel, lang, en_rel), lang)
+        new = links(unslash(body(head(s, rel, lang, en_rel), lang), lang), rel, lang)
         if new != s: open(f, 'w', encoding='utf-8').write(new)
         urls.append((rel, en_rel, datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat()))
     # the portal is private: it only needs the icon and the theme colour
     for f in glob.glob(os.path.join(ROOT, 'portal', '*.html')):
         s = open(f, encoding='utf-8').read()
-        if 'rel="icon"' not in s:
-            s = s.replace('</title>', '</title>\n<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n<meta name="theme-color" content="#001501">', 1)
-            open(f, 'w', encoding='utf-8').write(s)
+        new = s
+        if 'rel="icon"' not in new:
+            new = new.replace('</title>', '</title>\n<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n<meta name="theme-color" content="#001501">', 1)
+        new = links(unslash(new, 'en'), 'portal/x.html', 'en')
+        if new != s: open(f, 'w', encoding='utf-8').write(new)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for rel, en_rel, mod in urls:
         sm.append(f'<url><loc>{SITE + clean_url(rel)}</loc><lastmod>{mod}</lastmod>'

@@ -111,11 +111,11 @@ def plate(f):
 FLOORS = [   # index, level tag, name, tagline (right-hand label)
     (6, 'Level 6', 'The board', 'Sets the mandate and the limits'),
     (5, 'Level 5', 'Risk management', 'Checks every order before the market'),
-    (4, 'Level 4', 'The fund', 'The portfolio: listed futures only'),
+    (4, 'Level 4', 'The fund', 'Two desks: futures and digital assets'),
     (3, 'Level 3', 'Intelligence desk', 'Research: markets, policy and news'),
     (2, 'Level 2', 'VECTOR', 'The platform: data, rules and the journal'),
     (1, 'Ground', 'Partners and reporting', 'Subscriptions in, statements out'),
-    (0, 'Below ground', 'Custody vault', 'Assets held at the broker'),
+    (0, 'Below ground', 'Custody vault', 'Assets held by the custodian'),
 ]
 NODES = {   # the outside world, each level with the floor it deals with: key → (floor, name, what it does, kind)
     'platform': (5, 'Regulated platform', 'supervises the fund', 'party'),
@@ -123,22 +123,23 @@ NODES = {   # the outside world, each level with the floor it deals with: key �
     'markets': (3, 'Markets', 'prices, policy, news', 'markets'),
     'auditor': (2, 'Auditor', 'examines the accounts', 'party'),
     'partners': (1, 'Partners', 'subscribe, receive reports', 'partners'),
-    'broker': (0, 'Broker', 'holds the assets', 'party'),
+    'custodian': (0, 'Custodian', 'holds the assets', 'party'),
 }
-DIRECTORY = [
-    ('6', 'Level 6', 'The board', 'Sets the fund’s mandate and its risk limits, and approves any change to either. It reviews performance, risk and conduct every quarter. No individual can alter the rules alone.'),
-    ('5', 'Level 5', 'Risk management', 'Every order is checked against the limits before it reaches the market: position size, exit levels, correlation and the daily loss limit. Risk reports to the board, not to the trading desk.'),
-    ('4', 'Level 4', 'The fund', 'The portfolio itself: exchange-traded futures on equity indices, rates, currencies, energy and metals. A position is opened only inside the mandate, and only after the risk check.'),
-    ('3', 'Level 3', 'Intelligence desk', 'Research. Prices, policy, news and positioning are weighed here, together with what I’ECO’s advisory work sees on the ground in emerging markets. The desk forms views; it does not place trades.'),
-    ('2', 'Level 2', 'VECTOR', 'The platform we built. It carries the data, applies the rules to every order and keeps the journal: each decision, its reasoning and its outcome, reconciled daily.'),
+DIRECTORY = [   # read from the ground up
+    ('0', 'Below ground', 'Custody vault', 'Assets will be held in segregated accounts with an independent custodian. The people who trade can place orders, but cannot move cash.'),
     ('1', 'Ground', 'Partners and reporting', 'Where partners come in. Subscriptions are received here, and statements, letters and documents go out through the client portal on a fixed schedule.'),
-    ('0', 'Below ground', 'Custody vault', 'Assets will be held in segregated accounts with a tier-one broker, on centrally cleared exchanges. The people who trade can place orders, but cannot move cash.'),
-    ('out', 'Outside', 'Independent parties', 'A regulated platform will supervise the fund, an administrator will value it every month, an auditor will examine the accounts every year and the broker will hold the assets. None of them is I’ECO.'),
+    ('2', 'Level 2', 'VECTOR', 'The platform we built. It carries the data, applies the risk limits to every order and keeps the journal: each decision, its reasoning and its outcome, reconciled daily.'),
+    ('3', 'Level 3', 'Intelligence desk', 'Research. Prices, policy, news and positioning are weighed here, together with what I’ECO’s advisory work sees on the ground in emerging markets. The desk forms views; it does not place trades.'),
+    ('4', 'Level 4', 'The fund', 'The portfolio itself, run by two desks. The futures desk trades CME micro futures on equity indices, interest rates, currencies, energy and metals. The digital assets desk, now being developed, works under the same limits.'),
+    ('5', 'Level 5', 'Risk management', 'Every order is checked against the limits before it reaches the market: position size, exit levels, correlation and the daily loss limit. Risk reports to the board, not to the trading desks.'),
+    ('6', 'Level 6', 'The board', 'Sets the fund’s mandate and its risk limits, and approves any change to either. It reviews performance, risk and conduct every quarter. No individual can alter the limits alone.'),
+    ('out', 'Outside', 'Independent parties', 'A regulated platform will supervise the fund, an administrator will value it every month, an auditor will examine the accounts every year and a custodian will hold the assets. None of them is I’ECO.'),
 ]
 
 S = lambda f, x=5.0: P(x, GY, f)            # a stop on floor f's gallery
 R = lambda f: P(RX, GY, f)                  # the riser at floor f
-N = lambda f: (NODE_X + 6, base(f) + D * AY)  # where the outside world meets floor f
+NX = [NODE_X + 6]                           # x where the outside world meets a floor (moved in for the narrow drawing)
+N = lambda f: (NX[0], base(f) + D * AY)
 
 
 def route(points):
@@ -152,19 +153,20 @@ def route(points):
     return 'M' + ' L'.join(pt(p) for p in points), cum
 
 
-def mark(n, p, d, title):
+def mark(n, p, d, title, k=1.0):
     return (f'<g class="ax-m" style="--d: {d:.3f}" transform="translate({p[0]:.1f} {p[1]:.1f})"><title>{T(title)}</title>'
-            f'<circle r="12"/><text y="4.2">{n}</text></g>')
+            f'<circle r="{12 * k:.0f}"/><text y="{4.2 * k:.1f}">{n}</text></g>')
 
 
-def views():
+def views(mobile=False):
     out = {}
+    NX[0] = 304.0 if mobile else NODE_X + 6
     # capital: partners → ground → vault → the fund → back out to the partners
-    back = (NODE_X + 30, base(1) + D * AY)
+    back = ((312.0 if mobile else NODE_X + 30), base(1) + D * AY)
     pts = [N(1), R(1), S(1), R(1), R(0), S(0), R(0), R(4), S(4), R(4), R(1), back]
     d, cum = route(pts)
     stops = [(1, pts[2], cum[2], 'Capital in', 'Partners subscribe directly into the fund. Nothing passes through I’ECO’s own accounts.'),
-             (2, pts[5], cum[5], 'Custody', 'Assets will be held in segregated accounts at a tier-one broker, on centrally cleared exchanges.'),
+             (2, pts[5], cum[5], 'Custody', 'Assets will be held in segregated accounts with an independent custodian.'),
              (3, pts[8], cum[8], 'The fund', 'Capital is deployed under the fund’s rules: sized by volatility, inside limits set by the board.'),
              (4, pts[11], cum[11], 'Back to you', 'Statements, letters and redemptions flow back to partners through the ground floor, on a fixed schedule.')]
     out['capital'] = (GOLD, [d], stops, 'Capital', 'Follow one subscription through the fund.', '1;0;4', 'partners')
@@ -182,25 +184,23 @@ def views():
     for i, (key, title, text) in enumerate([('platform', 'Regulated platform', 'The fund will launch on an established, regulated platform that supervises its conduct day to day.'),
                                              ('admin', 'Administrator', 'An independent administrator will value the fund every month and issue the statements.'),
                                              ('auditor', 'Auditor', 'An independent auditor will examine the accounts and the records every year.'),
-                                             ('broker', 'Broker', 'A tier-one broker will hold the assets. The people who trade cannot move cash.')]):
+                                             ('custodian', 'Custodian', 'An independent custodian will hold the assets. The people who trade cannot move cash.')]):
         f = NODES[key][0]
         d, _ = route([N(f), R(f), S(f)])
         paths.append(d)
         stops.append((i + 2, S(f), 0.2 + i * 0.16, title, text))
-    out['oversight'] = (SILVER, paths, stops, 'Oversight', 'Who approves, and who checks.', '6;5;4;2;0', 'platform;admin;auditor;broker')
+    out['oversight'] = (SILVER, paths, stops, 'Oversight', 'Who approves, and who checks.', '6;5;4;2;0', 'platform;admin;auditor;custodian')
     return out
 
 
-def build():
-    V = views()
+def drawing(mobile=False):
+    """The building as SVG. The narrow version drops the side columns of text and names each floor beside it."""
+    V = views(mobile)
     order = ['capital', 'oversight', 'information']
-
-    # ---- the drawing
     g = []
     for f in range(NF):
         g.append(f'<g class="ax-fl" data-fl="{f}" style="--f: {f}" tabindex="0" role="button" aria-label="{A(next(n for i, _, n, _ in FLOORS if i == f))}">'
                  f'{plate(f)}{furniture(f)}{poly([P(0, 0, f), P(W, 0, f), P(W, D, f), P(0, D, f)], "ax-hit")}</g>')
-    # the roof and its lettering
     zr, th = 2.5, 1.25
     roof = [P(0, 0, 6, zr + th), P(W, 0, 6, zr + th), P(W, D, 6, zr + th), P(0, D, 6, zr + th)]
     lf = [P(0, D, 6, zr + th), P(W, D, 6, zr + th), P(W, D, 6, zr), P(0, D, 6, zr)]
@@ -208,38 +208,52 @@ def build():
     tx = P(W / 2, D, 6, zr + 0.36)
     g.append(f'<g class="ax-roof">{poly(lf, "l")}{poly(rf, "r")}{poly(roof, "t")}'
              f'<text transform="translate({tx[0]:.1f} {tx[1]:.1f}) matrix(1 {AY / AX:.4f} 0 1 0 0)">I’ECO CAPITAL</text></g>')
-    # corner columns, and the lift core at the left corner
     cols = ''.join(f'<path d="M{pt(P(cx, cy, 0))} L{pt(P(cx, cy, 6, zr))}"/>' for cx, cy in ((0, 0), (W, 0), (W, D), (0, D)))
     core = ''.join(f'<path d="M{pt(P(cx, cy, 0))} L{pt(P(cx, cy, 6, 1.7))}"/>' for cx, cy in ((0.3, 7.7), (1.1, 7.7), (1.1, 6.9)))
     corefill = poly([P(0.3, 7.7, 6, 1.7), P(1.1, 7.7, 6, 1.7), P(1.1, 7.7, 0), P(0.3, 7.7, 0)], 'ax-coref') + poly([P(1.1, 7.7, 6, 1.7), P(1.1, 6.9, 6, 1.7), P(1.1, 6.9, 0), P(1.1, 7.7, 0)], 'ax-coref')
     g.append(f'<g class="ax-cols">{cols}</g><g class="ax-core">{corefill}{core}</g>')
 
-    # ---- labels on the right: the floors
-    labs = []
+    labs, nodes = [], []
     for f, lv, name, tag in FLOORS:
         rc = P(W, 0, f)
         y = rc[1]
-        labs.append(f'<g class="ax-lab" data-fl="{f}"><path d="M{rc[0] + 6:.1f} {y:.1f}H{rc[0] + 30:.1f}"/><text class="ax-lv" x="{rc[0] + 40:.1f}" y="{y - 17:.1f}">{T(lv)}</text>'
-                    f'<text class="ax-nm" x="{rc[0] + 40:.1f}" y="{y + 5:.1f}">{T(name)}</text><text class="ax-tg" x="{rc[0] + 40:.1f}" y="{y + 25:.1f}">{T(tag)}</text></g>')
-    # ---- the outside world on the left
-    nodes = []
-    for key, (f, name, what, kind) in NODES.items():
-        y = base(f) + D * AY
-        lc = P(0, D, f)
-        nodes.append(f'<g class="ax-node ax-node--{kind}" data-node="{key}"><text class="ax-nn" x="{NODE_X - 6:.1f}" y="{y - 1:.1f}" text-anchor="end">{T(name)}</text>'
-                     f'<text class="ax-nw" x="{NODE_X - 6:.1f}" y="{y + 16:.1f}" text-anchor="end">{T(what)}</text><path d="M{NODE_X + 6:.1f} {y:.1f}H{lc[0] - 4:.1f}"/></g>')
-    nodes.append(f'<text class="ax-side" x="{NODE_X - 6:.1f}" y="{base(6) + D * AY - 1:.1f}" text-anchor="end">{T("Outside the building")}</text>')
+        if mobile:      # the name only, large, on one or two lines
+            words = T(name).split(' ')
+            if len(T(name)) > 11 and len(words) > 1:
+                cut = min(range(1, len(words)), key=lambda i: abs(len(' '.join(words[:i])) - len(' '.join(words[i:]))))
+                lines = [' '.join(words[:cut]), ' '.join(words[cut:])]
+            else:
+                lines = [T(name)]
+            y0 = y + 10 - (len(lines) - 1) * 17
+            labs.append(f'<g class="ax-lab" data-fl="{f}"><text class="ax-nm" x="{rc[0] + 14:.1f}" y="{y0:.1f}">'
+                        + ''.join(f'<tspan x="{rc[0] + 14:.1f}" dy="{0 if i == 0 else 34}">{ln}</tspan>' for i, ln in enumerate(lines)) + '</text></g>')
+        else:
+            labs.append(f'<g class="ax-lab" data-fl="{f}"><path d="M{rc[0] + 6:.1f} {y:.1f}H{rc[0] + 30:.1f}"/><text class="ax-lv" x="{rc[0] + 40:.1f}" y="{y - 17:.1f}">{T(lv)}</text>'
+                        f'<text class="ax-nm" x="{rc[0] + 40:.1f}" y="{y + 5:.1f}">{T(name)}</text><text class="ax-tg" x="{rc[0] + 40:.1f}" y="{y + 25:.1f}">{T(tag)}</text></g>')
+    if not mobile:
+        for key, (f, name, what, kind) in NODES.items():
+            y = base(f) + D * AY
+            lc = P(0, D, f)
+            nodes.append(f'<g class="ax-node ax-node--{kind}" data-node="{key}"><text class="ax-nn" x="{NODE_X - 6:.1f}" y="{y - 1:.1f}" text-anchor="end">{T(name)}</text>'
+                         f'<text class="ax-nw" x="{NODE_X - 6:.1f}" y="{y + 16:.1f}" text-anchor="end">{T(what)}</text><path d="M{NODE_X + 6:.1f} {y:.1f}H{lc[0] - 4:.1f}"/></g>')
+        nodes.append(f'<text class="ax-side" x="{NODE_X - 6:.1f}" y="{base(6) + D * AY - 1:.1f}" text-anchor="end">{T("Outside the building")}</text>')
 
-    # ---- the three lines
     layers = []
     for v in order:
         col, paths, stops, *_ = V[v]
         pp = ''.join(f'<path class="ax-path-bg" d="{d}"/><path class="ax-path" d="{d}" pathLength="1" style="--k: {i}"/>' for i, d in enumerate(paths))
-        mm = ''.join(mark(n, p, d, t) for n, p, d, t, _ in stops)
+        mm = ''.join(mark(n, p, d, t, 1.9 if mobile else 1.0) for n, p, d, t, _ in stops)
         layers.append(f'<g class="ax-view" data-axv="{v}" style="--vc: {col}">{pp}{mm}</g>')
+    vb = f'296 40 800 {VH - 44}' if mobile else f'0 0 {VW} {VH}'
+    label = A("I’ECO Capital drawn as a see-through building of seven levels, from the custody vault to the board room")
+    return (f'<svg class="ax-svg ax-svg--{"m" if mobile else "d"}" viewBox="{vb}" role="img" aria-label="{label}">'
+            f'{"".join(g)}<g class="ax-labs">{"".join(labs)}</g><g class="ax-nodes">{"".join(nodes)}</g>{"".join(layers)}</svg>')
 
-    svg = (f'<svg class="ax-svg" viewBox="0 0 {VW} {VH}" role="img" aria-label="{A("I’ECO Capital drawn as a see-through building of seven levels, from the custody vault to the board room")}">'
-           f'{"".join(g)}<g class="ax-labs">{"".join(labs)}</g><g class="ax-nodes">{"".join(nodes)}</g>{"".join(layers)}</svg>')
+
+def build():
+    V = views()
+    order = ['capital', 'oversight', 'information']
+    svg = drawing(False) + drawing(True)
 
     # ---- tabs, directory, legends
     tabs = (f'<button type="button" data-axv="building" aria-pressed="true" style="--vc: #FFFFFF"><i></i>{T("The building")}<span>{T("Seven levels, each with one job.")}</span></button>'
@@ -262,7 +276,46 @@ def build():
 <ol class="ax-dir" data-axv="building">{direc}</ol>
 {legends}
 </div>
-<figcaption class="ax-cap">{T('Structure as planned for launch. The regulated platform, administrator, auditor and broker will be independent of I’ECO.')}</figcaption>
+<figcaption class="ax-cap">{T('Structure as planned for launch. The regulated platform, administrator, auditor and custodian will be independent of I’ECO.')}</figcaption>
 </figure>
 </div>
 </section>"""
+
+
+def mini():
+    """The fund's two desks as a small stack of floors, one per market group, with the digital assets desk beside it."""
+    ax, ay, az, w, d, gap, ox, top = 11.5, 3.7, 10.0, 10.0, 8.0, 44.0, 150.0, 66.0
+    def Q(x, y, i, z=0.0, o=ox, t=top):
+        return (o + (x - y) * ax, t + i * gap + (x + y) * ay - z * az)
+    def slab(i, ww, dd, o=ox, t=top, cls=''):
+        c = [Q(0, 0, i, 0, o, t), Q(ww, 0, i, 0, o, t), Q(ww, dd, i, 0, o, t), Q(0, dd, i, 0, o, t)]
+        l, fr, r = c[3], c[2], c[1]
+        edge = f'M{pt(l)} L{pt(fr)} L{pt(r)} v5 L{fr[0]:.1f},{fr[1] + 5:.1f} L{l[0]:.1f},{l[1] + 5:.1f} Z'
+        return f'<path class="mk-e" d="{edge}"/>{poly(c, "mk-p " + cls)}', c
+    def block(x, y, i, dx, dy, dz, o=ox, t=top):
+        tp = [Q(x, y, i, dz, o, t), Q(x + dx, y, i, dz, o, t), Q(x + dx, y + dy, i, dz, o, t), Q(x, y + dy, i, dz, o, t)]
+        lf = [Q(x, y + dy, i, dz, o, t), Q(x + dx, y + dy, i, dz, o, t), Q(x + dx, y + dy, i, 0, o, t), Q(x, y + dy, i, 0, o, t)]
+        rf = [Q(x + dx, y, i, dz, o, t), Q(x + dx, y + dy, i, dz, o, t), Q(x + dx, y + dy, i, 0, o, t), Q(x + dx, y, i, 0, o, t)]
+        return f'<g class="mk-b">{poly(lf, "l")}{poly(rf, "r")}{poly(tp, "t")}</g>'
+    names = ['Equity indices', 'Interest rates', 'Currencies', 'Energy', 'Metals']
+    spots = [(2.0, 2.2), (5.6, 1.4), (3.4, 3.8), (6.4, 3.2), (1.6, 4.4)]
+    levels = ''
+    for i, n in enumerate(names):
+        sl, c = slab(i, w, d)
+        bx, by = spots[i]
+        rc = c[1]
+        levels += (f'<g class="mk-l" style="--k: {len(names) - 1 - i}">{sl}{block(bx, by, i, 2.4, 1.7, 1.5)}{block(bx + 3.0, by + 0.5, i, 1.2, 1.2, 0.9)}'
+                   f'<path class="mk-ld" d="M{rc[0] + 4:.1f} {rc[1]:.1f}H{rc[0] + 20:.1f}"/><text class="mk-n" x="{rc[0] + 27:.1f}" y="{rc[1] + 4.5:.1f}">{T(n)}</text></g>')
+    cols = ''.join(f'<path class="mk-c" d="M{pt(Q(cx, cy, 0))} L{pt(Q(cx, cy, len(names) - 1))}"/>' for cx, cy in ((0, 0), (w, 0), (w, d), (0, d)))
+    # the digital assets desk: its own smaller floor, drawn dashed because it is still being built
+    do, dt = 132.0, top + len(names) * gap + 46
+    dsl, dc = slab(0, 7.4, 5.8, do, dt, 'mk-p--d')
+    drc = dc[1]
+    digital = (f'<g class="mk-l" style="--k: 6">{dsl}{block(1.6, 1.6, 0, 2.0, 1.5, 1.2, do, dt)}{block(4.2, 2.4, 0, 1.2, 1.2, 0.8, do, dt)}'
+               f'<path class="mk-ld" d="M{drc[0] + 4:.1f} {drc[1]:.1f}H{drc[0] + 20:.1f}"/><text class="mk-n mk-n--h" x="{drc[0] + 27:.1f}" y="{drc[1] - 2:.1f}">{T("Digital assets desk")}</text>'
+               f'<text class="mk-s" x="{drc[0] + 27:.1f}" y="{drc[1] + 15:.1f}">{T("In development")}</text></g>')
+    ytop, ybot = top - 6, dt + 11.6 * ay + 8
+    return (f'<svg class="wv mk" viewBox="0 0 420 {ybot + 14:.0f}" role="img" aria-label="{A("The futures desk drawn as five floors, one for each market group, with the digital assets desk beside it")}">'
+            f'<text class="mk-h" x="58" y="24">{T("Futures desk")}</text><text class="mk-s" x="58" y="42">{T("CME micro futures")}</text>'
+            f'{cols}{levels}{digital}'
+            f'<path class="mk-br" d="M34 {ytop:.0f}H24V{ybot:.0f}H34"/><text class="mk-bt" transform="translate(15 {(ytop + ybot) / 2:.0f}) rotate(-90)" text-anchor="middle">{T("One set of risk limits")}</text></svg>')

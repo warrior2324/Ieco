@@ -1,12 +1,12 @@
 """The I'ECO Capital page (fifth edition, 12 Dec 2026).
 
 A fund in formation, set out the way a careful investor would want to read it: what is being built,
-how it is organised, why it deserves backing, the rules it runs on, what partners receive, and how to
+how it is organised, why it deserves backing, what partners receive, and how to
 take part. One centrepiece drawing (the building, an exploded axonometric), words over screenshots,
 and the honest stage stated up front.
 
 Order: hero → what we are building (with where we are) → the structure → why I'ECO Capital (five
-pillars, the strategy folded in) → the rules → reporting → client portal → seed partners → legal.
+pillars: the fund's two desks, platform, research, risk, team) → reporting → client portal → seed partners → legal.
 Green and white sections in turn.
 
 The old demo builders (vx_platform, vx_portal, vx_cutaway, vx_building, vx_sections desks/risk) are
@@ -52,17 +52,15 @@ IC = {
 # ---------------------------------------------------------------- 1 · hero
 def hero(orbit):
     return f"""<section id="top" class="hero" style="background: #001501; color: #FFFFFF; position: relative; overflow: hidden">
-<div class="hero-art" style="position: absolute; right: -160px; top: -220px">{orbit}</div>
+<div class="hero-art hero-art--cap" style="position: absolute; right: -160px; top: -220px">{orbit}</div>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 200px 32px 112px; display: flex; flex-direction: column; gap: 24px">
-<div class="vx-eb" style="color: #20CE88"><span style="background: #20CE88"></span>{T('Money management')}</div>
-<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(54px, 7vw, 92px); line-height: 1.02; font-weight: 500; letter-spacing: -0.01em">{T('I’ECO Capital')}</h1>
+<div style="font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #20CE88">{T('Money management')}</div>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 84px; line-height: 1.02; font-weight: 400; letter-spacing: -0.01em">{T('I’ECO Capital')}</h1>
 <p class="cp-kick">{T('A global macro fund, in formation.')}</p>
-<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('Built on I’ECO’s advisory work in emerging markets, I’ECO Capital will trade the world’s most liquid futures markets, with discipline as the edge and every decision on the record from day one.')}</p>
-<div class="cp-status"><i></i>{T('Seeking seed partners · London')}</div>
-<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px">
+<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('Built on I’ECO’s advisory work in emerging markets, I’ECO Capital will trade CME micro futures, with a digital assets desk in development. Discipline is the edge, and every decision is on the record from day one.')}</p>
+<div class="cp-hrow"><div class="cp-status"><i></i>{T('Seeking seed partners worldwide')}</div>
 <a class="vx-btn vx-btn--light" href="#seed-form">{T('Request the seed brief')}</a>
-<a class="vx-btn vx-btn--line" href="#structure">{T('How it is built')}</a>
-</div>
+<a class="vx-btn vx-btn--line" href="#structure">{T('How it is built')}</a></div>
 </div>
 </section>"""
 
@@ -70,36 +68,35 @@ def hero(orbit):
 # ---------------------------------------------------------------- 2 · what we are building, and where we are
 def overview():
     COLS = [
-        ('globe', 'What we do', 'We are building a global macro fund. It will trade exchange-traded futures across equity indices, interest rates, currencies, energy and metals: the deepest and most liquid markets in the world.'),
+        ('globe', 'What we do', 'We are building a global macro fund with two desks. The futures desk will trade CME micro futures on equity indices, interest rates, currencies, energy and metals. The digital assets desk, now being developed, will bring the same discipline to non-traditional markets.'),
         ('aim', 'What we aim for', 'To grow partners’ capital steadily, with risk decided in advance, and to earn institutional trust the only way it can be earned: with a record that is independently valued, audited and open to inspection.'),
-        ('layers', 'How we are set out', 'One fund, run on one platform we built ourselves, with a research desk, a risk function that answers to the board, and a board above them all. Custody, valuation and audit sit outside the firm.'),
+        ('layers', 'How we are set out', 'Two desks, run on one platform we built ourselves, with a research desk, a risk function that answers to the board, and a board above them all. Custody, valuation and audit sit outside the firm.'),
     ]
     cols = ''.join(f'<li style="--i: {i}">{ico(IC[k])}<h3>{T(t)}</h3><p>{T(d)}</p></li>' for i, (k, t, d) in enumerate(COLS))
-    FACTS = [('Strategy', 'Global macro'), ('Instruments', 'Exchange-traded futures'), ('Liquidity', 'Daily, centrally cleared'),
-             ('Platform', 'VECTOR, built in-house'), ('Base', 'London'), ('Status', 'In formation')]
+    FACTS = [('Strategy', 'Global macro'), ('Instruments', 'CME micro futures'), ('Desks', 'Futures and digital assets'),
+             ('Liquidity', 'Daily, centrally cleared'), ('Platform', 'VECTOR, built in-house'), ('Status', 'In formation')]
     facts = ''.join(f'<div><dt>{T(a)}</dt><dd>{T(b)}</dd></div>' for a, b in FACTS)
     STEPS = [
         ('done', 'chip', 'The platform', 'VECTOR is built: research, risk control and record-keeping in one environment.', 'Complete'),
-        ('next', 'coins', 'Our own capital', 'The firm’s own capital goes in first, and starts the record.', 'In preparation'),
-        ('talk', 'people', 'Seed partners', 'A small group of partners backs the fund on founding terms.', 'In conversation'),
-        ('', 'shield', 'Regulated set-up', 'The fund is established on a regulated platform; administrator, auditor and broker are appointed.', 'Planned'),
+        ('talk', 'people', 'Seed partners', 'A small group of partners backs the fund on founding terms. Their capital starts the record.', 'In conversation'),
+        ('', 'shield', 'Regulated set-up', 'The fund is established on a regulated platform; administrator, auditor and custodian are appointed.', 'Planned'),
         ('', 'flag', 'Fund launch', 'The fund opens to its first investors.', 'Planned'),
         ('', 'record', 'Audited record', 'An audited track record opens the fund to institutional capital.', 'The goal'),
     ]
     items = ''.join(
-        f'<li class="wh-s{" wh-s--" + st if st else ""}" style="--i: {i}"{f" data-here=\"{A('We are here')}\"" if st == "next" else ""}><span class="wh-ic">{ico(IC[k])}</span>'
+        f'<li class="wh-s{" wh-s--" + st if st else ""}{" wh-s--pin" if i == 1 else ""}" style="--i: {i}"{f" data-here=\"{A('We are here')}\"" if i == 1 else ""}><span class="wh-ic">{ico(IC[k])}</span>'
         f'<span class="wh-tag">{TICK if st == "done" else ""}{T(tag)}</span><b>{T(t)}</b><p>{T(d)}</p></li>'
         for i, (st, k, t, d, tag) in enumerate(STEPS))
     return f"""<section id="overview" class="vx-sec" style="background: #FFFFFF; color: #1E2B20">
 <div class="vx-in">
-<div class="vx-head vx-reveal">{eb('What we are building')}{h2('A fund, a platform and a set of rules')}
+<div class="vx-head vx-reveal">{eb('What we are building')}{h2('Two desks, one platform, one set of limits')}
 <p class="vx-p">{T('I’ECO Capital is the investment arm of I’ECO Holdings, now in formation. This page sets out plainly what we are building, how it is organised and how far along we are.')}</p></div>
 <ul class="ov-cols" data-rv>{cols}</ul>
 <dl class="ov-facts vx-reveal" aria-label="{A('At a glance')}">{facts}</dl>
 <div class="wh" id="journey">
 <div class="wh-head vx-reveal"><h3>{T('Where we are')}</h3>
-<p>{T('The platform is built. The next step is to commit our own capital, and we are opening conversations with seed partners now. Nothing on this page is an offer to invest in a running fund.')}</p></div>
-<div class="wh-track" data-rv>
+<p>{T('The platform is built, and we are now in conversation with seed partners, whose capital will start the fund’s record. Nothing on this page is an offer to invest in a running fund.')}</p></div>
+<div class="wh-track" data-rv style="--n: {len(STEPS)}">
 <div class="wh-rail"><i></i><span class="wh-pin"><em>{T('We are here')}</em></span></div>
 <ol class="wh-steps">{items}</ol>
 </div>
@@ -110,125 +107,97 @@ def overview():
 
 
 # ---------------------------------------------------------------- 4 · why I'ECO Capital: five pillars
-def v_fund():
-    cx, cy, r = 210, 172, 118
-    names = ['Equity indices', 'Rates', 'Currencies', 'Energy', 'Metals']
+def v_team():
+    """One team, five kinds of experience around it."""
+    cx, cy, r = 210, 172, 112
+    names = ['Quantitative trading', 'Economics', 'Finance', 'Traditional markets', 'Non-traditional markets']
     nodes = ''
     for i, n in enumerate(names):
         a = math.radians(-90 + i * 72)
         x, y = cx + r * math.cos(a), cy + r * math.sin(a)
-        lx, ly = cx + (r + 22) * math.cos(a), cy + (r + 22) * math.sin(a)
+        lx, ly = cx + (r + 20) * math.cos(a), cy + (r + 20) * math.sin(a)
         anc = 'middle' if abs(math.cos(a)) < 0.3 else ('start' if math.cos(a) > 0 else 'end')
+        words = T(n).split(' ')
+        lines = [T(n)] if len(words) == 1 or anc == 'middle' else [' '.join(words[:-1]), words[-1]]
+        ty = ly + (4 if anc != 'middle' else (-2 if math.sin(a) < 0 else 12)) - (len(lines) - 1) * 8
+        txt = ''.join(f'<tspan x="{lx:.1f}" dy="{0 if j == 0 else 16}">{ln}</tspan>' for j, ln in enumerate(lines))
         nodes += (f'<g class="wv-node" style="--k: {i}"><path d="M{cx} {cy}L{x:.1f} {y:.1f}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="6"/>'
-                  f'<text x="{lx:.1f}" y="{ly + (4 if anc != "middle" else (-2 if math.sin(a) < 0 else 12)):.1f}" text-anchor="{anc}">{T(n)}</text></g>')
-    return (f'<svg class="wv wv-fund" viewBox="0 0 420 344" role="img" aria-label="{A("Five market groups around one global macro book")}">'
-            f'<circle class="wv-ring" cx="{cx}" cy="{cy}" r="{r}"/><circle class="wv-ring wv-ring--in" cx="{cx}" cy="{cy}" r="74"/>{nodes}'
-            f'<circle class="wv-core" cx="{cx}" cy="{cy}" r="50"/><text class="wv-ct" x="{cx}" y="{cy - 3}" text-anchor="middle">{T("Global")}</text><text class="wv-ct" x="{cx}" y="{cy + 17}" text-anchor="middle">{T("macro")}</text></svg>')
-
-
-def v_intel():
-    src = ['Prices', 'Policy', 'News', 'Positioning', 'On the ground']
-    rows = ''
-    for i, n in enumerate(src):
-        y = 34 + i * 62
-        rows += (f'<g class="wv-src" style="--k: {i}"><rect x="6" y="{y - 17}" width="132" height="34" rx="3"/><text x="72" y="{y + 4.5}" text-anchor="middle">{T(n)}</text>'
-                 f'<path class="wv-flow" d="M138 {y}C200 {y} 200 158 262 158"/></g>')
-    return (f'<svg class="wv wv-intel" viewBox="0 0 420 316" role="img" aria-label="{A("Five sources of information meet at the desk, which forms one view and sends it to the risk check")}">{rows}'
-            f'<circle class="wv-core" cx="300" cy="158" r="40"/><text class="wv-ct" x="300" y="154" text-anchor="middle">{T("Desk")}</text><text class="wv-ct" x="300" y="173" text-anchor="middle">{T("view")}</text>'
-            f'<path class="wv-flow wv-flow--out" d="M340 158H408"/><path class="wv-arrow" d="m400 151 9 7-9 7"/><text class="wv-cap" x="376" y="214" text-anchor="middle">{T("to the risk check")}</text></svg>')
+                  f'<text x="{lx:.1f}" y="{ty:.1f}" text-anchor="{anc}">{txt}</text></g>')
+    return (f'<svg class="wv wv-fund" viewBox="-40 0 500 344" role="img" aria-label="{A("One team that combines five kinds of experience")}">'
+            f'<circle class="wv-ring" cx="{cx}" cy="{cy}" r="{r}"/><circle class="wv-ring wv-ring--in" cx="{cx}" cy="{cy}" r="72"/>{nodes}'
+            f'<circle class="wv-core" cx="{cx}" cy="{cy}" r="48"/><text class="wv-ct" x="{cx}" y="{cy - 3}" text-anchor="middle">{T("One")}</text><text class="wv-ct" x="{cx}" y="{cy + 17}" text-anchor="middle">{T("team")}</text></svg>')
 
 
 def v_risk():
-    gates = ['Size', 'Exit', 'Correlation', 'Daily limit']
-    g = ''
-    for i, n in enumerate(gates):
-        x = 80 + i * 88
-        g += (f'<g class="wv-gate" style="--k: {i}"><path d="M{x} 96V220"/><circle cx="{x}" cy="78" r="13"/><path class="wv-tick" d="m{x - 5.5} 78.500 4 4 7-8"/>'
-              f'<text x="{x}" y="246" text-anchor="middle">{T(n)}</text></g>')
-    return (f'<svg class="wv wv-risk" viewBox="0 0 420 300" role="img" aria-label="{A("Every order passes four checks before it reaches the market")}">'
-            f'<path class="wv-track" d="M22 158H398"/>{g}<circle class="wv-dot" cx="22" cy="158" r="7"/>'
-            f'<text class="wv-end" x="22" y="134" text-anchor="start">{T("Order")}</text><text class="wv-end" x="398" y="134" text-anchor="end">{T("Market")}</text>'
-            f'<text class="wv-cap" x="210" y="288" text-anchor="middle">{T("Four checks on every order, set by the board")}</text></svg>')
+    """Four limits, each drawn as what it does: sizing, exits, linked ideas, the daily stop."""
+    def panel(x, y, title, inner):
+        return f'<g transform="translate({x} {y})"><rect class="rk-p" width="212" height="182" rx="4"/><text class="rk-t" x="14" y="25">{T(title)}</text>{inner}</g>'
+    def wave(x0, amp, seed):
+        pts = [(x0 + i * 4, 68 + amp * math.sin(i * 0.9 + seed) * (1 if i % 3 else 0.55) + amp * 0.45 * math.sin(i * 2.3 + seed)) for i in range(20)]
+        return 'M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts)
+    a = (f'<path class="rk-l" d="{wave(18, 3.2, 0.4)}"/><path class="rk-l rk-l--w" d="{wave(118, 12, 1.1)}"/>'
+         f'<rect class="rk-b" x="33" y="94" width="46" height="46"/><rect class="rk-b" x="145" y="118" width="22" height="22"/>'
+         f'<text class="rk-s" x="56" y="158" text-anchor="middle">{T("Calm market")}</text><text class="rk-s" x="156" y="158" text-anchor="middle">{T("Volatile market")}</text>'
+         f'<text class="rk-k" x="106" y="174" text-anchor="middle">{T("Same risk either way")}</text>')
+    price = 'M14 122 L34 116 L50 124 L70 104 L88 110 L106 92 L124 98 L142 78 L160 84 L178 64'
+    b = (f'<path class="rk-d rk-d--g" d="M14 62H198"/><path class="rk-d" d="M14 112H198"/><path class="rk-d rk-d--a" d="M14 142H198"/>'
+         f'<text class="rk-s rk-s--g" x="198" y="56" text-anchor="end">{T("Target")}</text><text class="rk-s" x="198" y="106" text-anchor="end">{T("Entry")}</text><text class="rk-s rk-s--a" x="198" y="158" text-anchor="end">{T("Stop")}</text>'
+         f'<path class="rk-price" d="{price}" pathLength="1"/><circle class="rk-e" cx="50" cy="112" r="4.5"/>'
+         f'<text class="rk-k" x="14" y="174">{T("Both set before the order")}</text>')
+    c = (f'<circle class="rk-ring" cx="78" cy="96" r="50"/><circle class="rk-c" cx="62" cy="86" r="19"/><circle class="rk-c" cx="92" cy="84" r="19"/><circle class="rk-c" cx="78" cy="110" r="19"/>'
+         f'<circle class="rk-c rk-c--o" cx="168" cy="96" r="19"/><text class="rk-s" x="78" y="164" text-anchor="middle">{T("One limit")}</text><text class="rk-s" x="168" y="164" text-anchor="middle">{T("Its own")}</text>')
+    d = (f'<rect class="rk-m" x="14" y="72" width="184" height="14" rx="7"/><rect class="rk-f" x="14" y="72" width="129" height="14" rx="7"/>'
+         f'<path class="rk-lim" d="M143 60V98"/><text class="rk-s rk-s--a" x="143" y="52" text-anchor="middle">{T("Limit")}</text>'
+         f'<g class="rk-lock" transform="translate(97 108)"><rect x="0" y="9" width="18" height="14" rx="2"/><path d="M4 9V6a5 5 0 0 1 10 0v3"/></g>'
+         f'<text class="rk-s" x="106" y="150" text-anchor="middle">{T("Risk is cut automatically")}</text><text class="rk-k" x="106" y="168" text-anchor="middle">{T("New trades wait for the next session")}</text>')
+    return (f'<svg class="wv rk" viewBox="0 0 440 396" role="img" aria-label="{A("Four risk limits: position size set by volatility, exits set before entry, one limit for linked ideas and a daily loss limit")}">'
+            + panel(0, 0, 'Sized to volatility', a) + panel(228, 0, 'Exit before entry', b)
+            + panel(0, 198, 'Linked ideas, one limit', c) + panel(228, 198, 'Daily loss limit', d)
+            + f'<text class="wv-cap" x="220" y="392" text-anchor="middle">{T("Set by the board, enforced by the platform on every order")}</text></svg>')
 
 
 def why():
-    chips = ''.join(f'<li>{T(x)}</li>' for x in ['Equity indices', 'Rates', 'Currencies', 'Energy', 'Metals'])
+    chips = ''.join(f'<li>{T(x)}</li>' for x in ['Equity indices', 'Interest rates', 'Currencies', 'Energy', 'Metals'])
+    reads = ''.join(f'<li>{T(x)}</li>' for x in ['Overnight brief', 'Ranked news wire', 'Economic calendar', 'Market positioning'])
     P = [
-        ('The fund', 'In formation', 'A global macro fund in the most liquid markets',
-         [T('The fund will express macro views on growth, inflation, policy and flows through exchange-traded futures on the deepest markets in the world, with central clearing and daily liquidity. No private positions, no lock-ups on the portfolio, nothing that cannot be exited cleanly.'),
-          T('Alongside the core book, a small research allocation studies digital assets and event markets. It is separately capitalised, runs under the same rules, and scales only if it proves itself.')],
-         v_fund(), ''),
+        ('The fund', 'In formation', 'Two desks, one set of limits',
+         [T('The futures desk will trade CME micro futures: exchange-listed, centrally cleared contracts on equity indices, interest rates, currencies, energy and metals. Micro contracts let every position be sized precisely, so risk is set by rule and not by the size of a contract.'),
+          T('We are also building a digital assets desk. It will bring the same research, the same risk limits and the same journal to non-traditional markets, and it will be capitalised and reported separately, so each desk is judged on its own record.')],
+         vx_axo.mini(), f'<ul class="cp-chips" aria-label="{A("Markets")}">{chips}</ul>'),
         ('The platform', 'Built in-house', 'VECTOR, our own platform',
-         [T('Rather than renting a stack of third-party tools, we built our own: one environment where research, risk control and the decision record live together, protected by post-quantum encryption. It is how the rules are enforced rather than merely promised.'),
+         [T('Rather than renting a stack of third-party tools, we built our own: one environment where research, risk control and the decision record live together, protected by post-quantum encryption. It is how the limits are enforced rather than merely promised.'),
           T('VECTOR is proprietary, and what it watches and how it decides stay inside the firm. We demonstrate it to qualified partners in person, not on a website.')],
          f'<figure class="cp-glimpse wy-glimpse"><div class="cp-glimpse-f"><img src="{UP}assets/media/vector-glimpse.jpg" alt="{A("A deliberately blurred view of the VECTOR platform")}" width="1800" height="1104" loading="lazy" decoding="async"></div><figcaption>{T("VECTOR · shown to qualified partners on request.")}</figcaption></figure>',
          f'<a class="cp-peek-cta" href="connect.html?for=seed#book">{T("Book a demonstration")}</a>'),
-        ('The intelligence desk', 'In development', 'A research desk with a view from the ground',
+        ('The intelligence desk', 'Research', 'A research desk with a view from the ground',
          [T('The desk will bring prices, policy, news and positioning together with what I’ECO’s advisory business sees first-hand in emerging markets: how banks are funding themselves, where capital is moving and what regulators are doing.'),
-          T('Its job is to form views and to challenge them. It does not place trades, and no view reaches the portfolio without passing the risk rules.')],
-         v_intel(), ''),
+          T('Its job is to form views and to challenge them. It does not place trades, and no view reaches the portfolio without passing the risk limits.')],
+         f'<figure class="cp-glimpse wy-glimpse"><div class="cp-glimpse-f"><img src="{UP}assets/media/intel-glimpse.jpg" alt="{A("A deliberately blurred view of the intelligence desk inside VECTOR")}" width="1364" height="1104" loading="lazy" decoding="async"></div><figcaption>{T("The intelligence desk inside VECTOR · deliberately blurred.")}</figcaption></figure>',
+         f'<ul class="cp-chips" aria-label="{A("What the desk reads")}">{reads}</ul>'),
         ('Risk management', 'Enforced by the platform', 'Risk decided before the trade',
-         [T('Limits are set by the board and enforced by the platform on every order: position size, exit level, correlation and daily loss. Risk answers to the board, not to the trading desk.'),
-          T('Custody, valuation and audit will sit outside the firm, so the discipline never depends on trust alone.')],
-         v_risk(), f'<a class="cp-peek-cta" href="#rules">{T("Read the rules")}</a>'),
-        ('The team', 'In place', 'Built by the team behind I’ECO Holdings',
-         [T('I’ECO Holdings arranges financing for banks and financial institutions in emerging and frontier markets. That work is where the fund’s standing view of currencies, rates, commodities and policy comes from: earned client by client, not bought from a terminal.'),
-          T('The same team, the same London base and the same standard of documentation now stand behind I’ECO Capital.')],
-         f'<dl class="wy-cred"><div style="--k: 0"><dt>$258M</dt><dd>{T("arranged across I’ECO’s five latest advisory transactions")}</dd></div>'
-         f'<div style="--k: 1"><dt>{T("Emerging markets")}</dt><dd>{T("banks and financial institutions, financed deal by deal")}</dd></div>'
-         f'<div style="--k: 2"><dt>{T("London")}</dt><dd>{T("100 Bishopsgate, registered in England")}</dd></div></dl>', ''),
+         [T('Four limits apply to every order, and the platform will not send an order that breaks one. Each position is sized to the market’s volatility, its exit is fixed before it is opened, linked ideas share a single limit, and a daily loss limit cuts risk automatically.'),
+          T('The limits are set by the board, and only a recorded board decision can change one. Risk answers to the board, not to the trading desks, and custody, valuation and audit will sit outside the firm.')],
+         v_risk(), ''),
+        ('The team', 'In place', 'Quantitative, economic and market experience',
+         [T('The team brings together quantitative traders, economics and finance graduates, and specialists from both traditional and non-traditional markets. The mix is deliberate: models are challenged by people who understand the economy, and economic views are tested by people who can measure them.'),
+          T('The same team built VECTOR, and works alongside I’ECO Holdings, whose advisory business arranges financing for banks and financial institutions in emerging and frontier markets.')],
+         v_team(), ''),
     ]
     tabs = ''.join(f'<button type="button" role="tab" id="wy-t{i}" aria-controls="wy-p{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">'
                    f'<span class="wy-n">0{i + 1}</span><span class="wy-l"><b>{T(n)}</b><em>{T(st)}</em></span><i></i></button>' for i, (n, st, *_) in enumerate(P))
     panes = ''.join(
         f'<div class="wy-pane{" on" if i == 0 else ""}" role="tabpanel" id="wy-p{i}" aria-labelledby="wy-t{i}"{"" if i == 0 else " hidden"}>'
-        f'<div class="wy-text"><span class="wy-st">{T(st)}</span><h3>{T(t)}</h3>{"".join(f"<p>{x}</p>" for x in ps)}{f"<ul class=\"cp-chips\" aria-label=\"{A("Markets")}\">{chips}</ul>" if i == 0 else ""}{cta}</div>'
+        f'<div class="wy-text"><span class="wy-st">{T(st)}</span><h3>{T(t)}</h3>{"".join(f"<p>{x}</p>" for x in ps)}{cta}</div>'
         f'<div class="wy-vis">{vis}</div></div>'
         for i, (n, st, t, ps, vis, cta) in enumerate(P))
     return f"""<section id="why" class="vx-sec" style="background: #FFFFFF; color: #1E2B20">
 <div class="vx-in">
 <div class="vx-head vx-reveal">{eb('Why I’ECO Capital')}{h2('What stands behind the fund')}
-<p class="vx-p">{T('Five things, each of which can be inspected: the fund and its strategy, the platform it runs on, the research that informs it, the risk discipline that constrains it and the people responsible for it.')}</p></div>
+<p class="vx-p">{T('Five things, each of which can be inspected: the fund and its two desks, the platform it runs on, the research that informs it, the risk discipline that constrains it and the people responsible for it.')}</p></div>
 <div class="wy vx-reveal" data-wy>
 <div class="wy-tabs" role="tablist" aria-label="{A('Why I’ECO Capital')}">{tabs}</div>
 <div class="wy-panes">{panes}</div>
 </div>
-</div>
-</section>"""
-
-
-# ---------------------------------------------------------------- 5 · the rules
-def rules():
-    RULES = [
-        ('Every position is sized to its volatility', 'A calm market and a violent one never carry the same weight.',
-         'Before any order, the platform measures how far the market typically moves and sizes the position so that an ordinary day costs the same small, fixed share of capital, whatever the market.',
-         'One volatile market dominating the book.'),
-        ('The exit is set before the entry', 'We decide where we are wrong while we are still objective.',
-         'No order is accepted without a stop and a target attached. The level at which the idea has failed is written down first, and it is never moved further away afterwards.',
-         'Negotiating with a losing position.'),
-        ('Correlated ideas share one cap', 'Positions that move together count as one.',
-         'Markets that tend to rise and fall together are grouped, and the group has a single risk limit. A second trade on the same theme draws on the same allowance, not a new one.',
-         'Five trades that are secretly one trade.'),
-        ('A daily loss limit cuts risk automatically', 'A bad day ends early, by rule.',
-         'If the day’s losses reach a set threshold, the platform reduces exposure and blocks new risk until the next session. The decision belongs to the rule, not to the person having the bad day.',
-         'One bad day becoming a bad month.'),
-        ('The person who trades cannot move cash', 'Trading and custody are kept apart.',
-         'Assets will sit with the broker, values will come from the administrator and the accounts will be examined by the auditor. The trading team can place orders and nothing else.',
-         'Any reliance on trust alone.'),
-        ('Only the board can change a rule', 'Limits are not adjusted at the desk.',
-         'The mandate and every limit are approved by the board. Changing one takes a recorded board decision, made away from the market, and partners are told when it happens.',
-         'Rules bending when they become inconvenient.'),
-    ]
-    cards = ''.join(
-        f'<li class="rl" style="--i: {i}"><button type="button" class="rl-c" aria-expanded="false"><span class="rl-in">'
-        f'<span class="rl-f"><em>{T("Rule")} 0{i + 1}</em><b>{T(t)}</b><span class="rl-s">{T(sub)}</span><i class="rl-hint" aria-hidden="true">{T("How it works")}</i></span>'
-        f'<span class="rl-b"><em>{T("In practice")}</em><span class="rl-p">{T(d)}</span><span class="rl-pv"><em>{T("What it prevents")}</em>{T(pv)}</span></span></span></button></li>'
-        for i, (t, sub, d, pv) in enumerate(RULES))
-    return f"""<section id="rules" class="vx-sec" style="background: #001501; color: #FFFFFF">
-<div class="vx-in">
-<div class="vx-head vx-reveal">{eb('The rules', True)}{h2('Risk, decided in advance', True)}
-<p class="vx-p vx-p--dark">{T('Six rules, enforced by the platform on every order and owned by the board. Each exists to prevent something specific. Turn a card over to see how it works in practice.')}</p></div>
-<ul class="rl-grid rl-grid--6" data-rv>{cards}</ul>
 </div>
 </section>"""
 
@@ -240,11 +209,11 @@ def reporting():
               ('Quarterly', 'Investor letter with performance attribution, risk review and market outlook', 'q', [0, 3, 6, 9]),
               ('Annually', 'Audited financial statements for the prior year', 'a', [3])]
     grid = ''.join(f'<div class="ry-row"><div class="ry-l"><i class="ry-{c}"></i><b>{T(a)}</b><span>{T(b)}</span></div><div class="ry-cells">{"".join(f"<span class=\"{"on" if k in ks else ""}\" style=\"--k: {k}\"></span>" for k in range(12))}</div></div>' for a, b, c, ks in tracks)
-    return f"""<section id="reporting" class="vx-sec" style="background: #FFFFFF; color: #1E2B20">
+    return f"""<section id="reporting" class="vx-sec" style="background: #001501; color: #FFFFFF">
 <div class="vx-in">
-<div class="vx-head vx-reveal">{eb('Reporting')}{h2('What partners will receive, and when')}
-<p class="vx-p">{T('Partners will receive independent reporting on a fixed schedule, not a trading screen. The numbers reach you from the administrator and the auditor, not from us.')}</p></div>
-<div class="ry ry--light" data-rv><div class="ry-head"><h3>{T('A year of reporting')}</h3><p>{T('Investors don’t need a live screen to trust their capital. They need independent, regular and clear reporting, and one place to find it.')}</p></div>
+<div class="vx-head vx-reveal">{eb('Reporting', True)}{h2('What partners will receive, and when', True)}
+<p class="vx-p vx-p--dark">{T('Partners will receive independent reporting on a fixed schedule, not a trading screen. The numbers reach you from the administrator and the auditor, not from us.')}</p></div>
+<div class="ry ry--cap" data-rv><div class="ry-head"><h3>{T('A year of reporting')}</h3><p>{T('Investors don’t need a live screen to trust their capital. They need independent, regular and clear reporting, and one place to find it.')}</p></div>
 <div class="ry-scroll"><div class="ry-grid"><div class="ry-row ry-row--m"><div class="ry-l"></div><div class="ry-cells">{''.join(f'<span>{m}</span>' for m in months)}</div></div>{grid}
 </div></div>
 <p class="ry-note">{T('Statements and letters are issued after each period closes; audited accounts follow the financial year end.')}</p></div>
@@ -259,16 +228,16 @@ def portal():
          ('docs', 'Reporting and documents', 'Monthly statements, quarterly letters, audited accounts and every signed document, each exactly as issued.'),
          ('cal', 'Your timeline', 'What is due, what is coming and what needs your attention, in date order.')]
     feats = ''.join(f'<li style="--i: {i}">{ico(IC[k])}<div><b>{T(t)}</b><p>{T(d)}</p></div></li>' for i, (k, t, d) in enumerate(F))
-    return f"""<section id="portal" class="vx-sec" style="background: #001501; color: #FFFFFF">
+    return f"""<section id="portal" class="vx-sec" style="background: #FFFFFF; color: #1E2B20">
 <div class="vx-in cp-peek cp-peek--rev">
-<figure class="cp-glimpse cp-glimpse--l vx-reveal">
-<div class="cp-glimpse-f"><img src="{UP}assets/media/portal-glimpse.jpg" alt="{A('A deliberately blurred view of the client portal')}" width="1800" height="1054" loading="lazy" decoding="async"></div>
-<figcaption>{T('Client portal · illustrative view, deliberately blurred.')}</figcaption>
+<figure class="cp-glimpse cp-glimpse--l cp-glimpse--lt vx-reveal">
+<div class="cp-glimpse-f"><img src="{UP}assets/media/portal-glimpse.jpg" alt="{A('A lightly blurred view of the client portal, showing a deal, its stages and documents')}" width="1800" height="1104" loading="lazy" decoding="async"></div>
+<figcaption>{T('Client portal · illustrative view with sample data.')}</figcaption>
 </figure>
-<div class="cp-peek-t cp-peek-t--dark vx-reveal">
-{eb('Client portal', True)}{h2('One private place for every partner', True)}
+<div class="cp-peek-t vx-reveal">
+{eb('Client portal')}{h2('One private place for every partner')}
 <p>{T('Every partner will have a private, secure portal. It is not a trading screen: it does not show positions or a live valuation of your capital. Valuations arrive monthly, from the administrator. The portal is where the relationship itself is run.')}</p>
-<ul class="pf-list" data-rv>{feats}</ul>
+<ul class="pf-list pf-list--lt" data-rv>{feats}</ul>
 <p class="pf-note">{T('The portal is in development and will open to partners at launch.')}</p>
 </div>
 </div>
@@ -283,12 +252,12 @@ def seed():
         ('Documents under NDA', 'Founding terms, structure and the full brief, in writing.'),
     ]))
     parts = [
-        ('What we are building', [T('I’ECO Capital is a global macro fund in formation: exchange-traded futures at the core, with a small, separately capitalised digital research allocation alongside.'),
+        ('What we are building', [T('I’ECO Capital is a global macro fund in formation, with two desks: a futures desk trading CME micro futures, and a digital assets desk now being developed.'),
                                   T('VECTOR is the platform it runs on, built in-house: research, risk control and a complete record of every decision, in one environment.')]),
-        ('Why now', [T('Investors increasingly back managers who can show their discipline, not just describe it. Our record starts with our own capital, and every decision in it is evidenced.'),
+        ('Why now', [T('Investors increasingly back managers who can show their discipline, not just describe it. Every decision in our record is journalled, with its reasoning, and can be checked.'),
                      T('Founding terms exist only at the beginning. Seed partners join before the track record, with full sight of how it is being built.')]),
         ('What we are looking for', [T('A small group of professional investors who back the strategy from day one, bring patience and relevant networks, and value evidence over promises.'),
-                                     T('Seed capital completes the platform and launches I’ECO Capital on an established, regulated fund platform with an independent administrator and auditor.')]),
+                                     T('Seed capital completes the platform and launches I’ECO Capital on an established, regulated fund platform with an independent administrator, auditor and custodian.')]),
         ('What seed partners receive', [T('Founding terms in I’ECO Capital: preferential economics in recognition of an early commitment, set out in the offering documents.'),
                                         T('Priority access to capacity as the fund grows, and direct access to the team.'),
                                         T('The same independent, regular reporting as every investor, in the client portal.')]),
@@ -303,7 +272,7 @@ def seed():
 <div class="sp-doc vx-reveal">
 <div class="sp-top"><span class="sp-mark">I’ECO CAPITAL</span><span>{T('Seed partner brief')}</span><span class="sp-conf">{T('Confidential · professional investors only')}</span></div>
 <blockquote class="sp-q">{T('Markets reward discipline more than prediction.')}</blockquote>
-<p class="sp-lead">{T('I’ECO Capital is built to make that discipline systematic: rules decided in advance, a platform that enforces them and a record that can be checked. We start with our own capital in the most liquid markets in the world and expand step by step, only once each step is proven.')}</p>
+<p class="sp-lead">{T('I’ECO Capital is built to make that discipline systematic: rules decided in advance, a platform that enforces them and a record that can be checked. We start in the most liquid futures markets in the world and expand step by step, only once each step is proven.')}</p>
 <div class="sp-body">{sec}</div>
 <div class="sp-sign"><div><b>{T('I’ECO Holdings')}</b><span>{T('100 Bishopsgate, London')}</span></div>
 <div class="sp-cta"><a class="vx-btn--dark" href="#seed-form">{T('Register interest')}</a><a class="vx-btn--outline" href="connect.html?for=seed#book">{T('Book a call')}</a></div></div>
@@ -321,7 +290,7 @@ src = open(os.path.join(os.path.dirname(PATH) or '.', 'what-we-do.html'), encodi
 i = src.index('<svg class="orbit"')
 ORBIT = src[i:src.index('</svg>', i) + 6]
 
-body = '\n\n'.join([hero(ORBIT), overview(), vx_axo.build(), why(), rules(), reporting(), portal(), seed()])
+body = '\n\n'.join([hero(ORBIT), overview(), vx_axo.build(), why(), reporting(), portal(), seed()])
 a = s.index('<section id="top"')
 END = '<!-- /vector -->'
 b = (s.index(END) + len(END)) if END in s else s.index('</main>')

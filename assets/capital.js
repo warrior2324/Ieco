@@ -32,13 +32,9 @@
       each(labs, function (l) { l.classList.toggle('lit', lit.indexOf(l.dataset.fl) >= 0); l.classList.remove('hot'); });
       each(nodes, function (n) { n.classList.toggle('lit', nl.indexOf(n.dataset.node) >= 0); });
       each(cards, function (c) { c.classList.remove('hot'); });
-      var g = ax.querySelector('.ax-view[data-axv="' + v + '"]');
-      if (g) { g.classList.remove('run'); void g.getBoundingClientRect(); g.classList.add('run'); }
+      each(ax.querySelectorAll('.ax-view[data-axv="' + v + '"]'), function (g) { g.classList.remove('run'); void g.getBoundingClientRect(); g.classList.add('run'); });
     };
     each(tabs, function (t) { t.addEventListener('click', function () { setView(t.dataset.axv); }); });
-    /* on a narrow screen the drawing scrolls sideways: start with the building itself in view */
-    var dr = ax.querySelector('.ax-draw');
-    if (dr && dr.scrollWidth > dr.clientWidth + 4) dr.scrollLeft = (dr.scrollWidth - dr.clientWidth) * 0.46;
     /* a floor and its entry in the directory answer to each other */
     var hot = function (k, on) {
       if (ax.dataset.view !== 'building') return;
