@@ -76,11 +76,14 @@ def unslash(s, lang):
 def links(s, rel, lang):
     """The header says "Client portal"; the legal links go to this site's own pages."""
     old, new = PORTAL[lang]
-    s = re.sub(r'(<header[\s\S]*?</header>)', lambda m: m.group(1).replace('>' + old + '<', '>' + new + '<'), s)
+    s = re.sub(r'(<header[\s\S]*?</header>)', lambda m: m.group(1).replace('>' + old + '<', '>' + new + '<').replace('>Вход<', '>' + new + '<'), s)
     depth = rel.count('/') - (1 if lang == 'ru' else 0)
     up = '../' * depth
     for slug in ('privacy-policy', 'terms-and-conditions'):
         s = re.sub(r'href="https://www\.iecoinfo\.com/' + slug + r'"(?: target="_blank")?(?: rel="noopener")?', f'href="{up}{slug}.html"', s)
+    # some article footers still carried placeholder links
+    for word, slug in (('Конфиденциальность', 'privacy-policy'), ('Условия', 'terms-and-conditions'), ('Privacy', 'privacy-policy'), ('Terms', 'terms-and-conditions')):
+        s = re.sub(r'href="#top"([^>]*)>' + word + '<', lambda m: f'href="{up}{slug}.html"{m.group(1)}>{word}<', s)
     return s
 
 
