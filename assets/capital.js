@@ -2,6 +2,7 @@
    A deliberately light script: reveal on scroll, the building and its three lines, the five pillars,
    the rule cards and the register-interest form. The old demo engine (vector.js) no longer loads here. */
 (function () {
+  if (!window.__iecoT0) window.__iecoT0 = Date.now();
   'use strict';
   var RU = (document.documentElement.lang || '').toLowerCase().indexOf('ru') === 0;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -107,7 +108,7 @@
       btn.disabled = true; btn.textContent = M.sending;
       fetch('https://aaaztuoofxpjszksaqhz.supabase.co/functions/v1/submit-enquiry', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind: 'message', persona: 'seed_investor', first_name: first, last_name: lastn, company: F['org'].value.trim(), email: F['email'].value.trim(), phone: F['phone'].value.trim(),
+        body: JSON.stringify({ kind: 'message', persona: 'seed_investor', elapsed: Date.now() - (window.__iecoT0 || Date.now()), first_name: first, last_name: lastn, company: F['org'].value.trim(), email: F['email'].value.trim(), phone: F['phone'].value.trim(),
           message: 'I’ECO Capital seed partner registration.' + (F['note'].value.trim() ? '\n\n' + F['note'].value.trim() : ''), details: details, consent: true, website: F['website'].value, locale: RU ? 'ru' : 'en', source: location.pathname })
       }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ''); }); })
         .then(function () { sf.hidden = true; var d = sf.parentNode.querySelector('[data-done]'); if (d) d.hidden = false; })

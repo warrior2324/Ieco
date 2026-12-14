@@ -41,8 +41,8 @@ assert hero.count('strip-line') == 3
 # ============ 2. OUR PRINCIPLES — three interactive pillars (white) ============
 PILLARS = [
     ('Experience', 'Command of global and regional market dynamics, with skills and insight specific to the markets our clients operate in.',
-     ['Capital arranged for financial institutions in Uzbekistan and Turkey',
-      'Mining and infrastructure mandates in Canada and Côte d\'Ivoire',
+     ['Capital arranged for financial institutions across emerging and frontier markets worldwide',
+      'Mining and infrastructure mandates for clients worldwide',
       'Advisory across debt, equity, M&A and restructuring']),
     ('Integrity', 'We ask tough questions, listen well and act solely in our clients\' interest, with every mandate handled in strict confidence.',
      ['Mandates shared with lenders only under confidentiality',

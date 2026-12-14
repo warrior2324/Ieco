@@ -142,6 +142,9 @@ def head(s, rel, lang, en_rel):
 
 
 def body(s, lang):
+    # cookie-free page statistics (Vercel Web Analytics); the script only exists once it is switched on in Vercel
+    if '/_vercel/insights/script.js' not in s:
+        s = s.replace('</body>', '<script defer src="/_vercel/insights/script.js"></script>\n</body>')
     if 'class="skip-link"' not in s:
         s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + f'\n<a class="skip-link" href="#main">{SKIP[lang]}</a>', s, count=1)
     # a <main> landmark between each header and its footer (the live copy, and the template copy where there is one)

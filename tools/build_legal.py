@@ -9,7 +9,7 @@ the firm's lawyer before launch: retention periods and regulatory statements are
 import os, re, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UPDATED = {'en': '13 December 2026', 'ru': '13 декабря 2026 г.'}
+UPDATED = {'en': '14 December 2026', 'ru': '14 декабря 2026 г.'}
 CO = "I’ECO Holdings Ltd"
 
 PRIVACY = {
@@ -56,7 +56,7 @@ PRIVACY = {
         'Under UK data protection law you can ask us to: confirm what we hold about you and give you a copy; correct it; delete it; restrict or object to how we use it; and move it to another provider. Where we rely on consent, you can withdraw it at any time.',
         'To exercise any of these rights, write to service@iecoinfo.com. We will reply within one month. If you are unhappy with our response you can complain to the Information Commissioner’s Office at ico.org.uk.']),
     ('Cookies and similar storage', [
-        'The public pages of this site do not set advertising or analytics cookies. The client portal stores a sign-in token in your browser so that you stay signed in; it is removed when you sign out. Our hosting provider may set strictly necessary cookies for security.']),
+        'The public pages of this site do not set advertising or analytics cookies. We count page visits with a privacy-friendly statistics service from our hosting provider, which uses no cookies and does not identify or follow individual visitors. The client portal stores a sign-in token in your browser so that you stay signed in; it is removed when you sign out. Our hosting provider may set strictly necessary cookies for security.']),
     ('Changes to this policy', [
         'We will update this page when our practices change, and the date below will show when it was last revised. Material changes will be notified to clients and subscribers by email.']),
 ]),
@@ -103,7 +103,7 @@ PRIVACY = {
         'Согласно законодательству Великобритании о защите данных вы вправе попросить нас: подтвердить, какие данные о вас мы храним, и предоставить их копию; исправить их; удалить их; ограничить их использование или возразить против него; передать их другому поставщику. Если мы опираемся на согласие, вы можете отозвать его в любой момент.',
         'Чтобы воспользоваться этими правами, напишите на service@iecoinfo.com. Мы ответим в течение одного месяца. Если наш ответ вас не устроит, вы можете подать жалобу в Управление Комиссара по информации Великобритании (Information Commissioner’s Office) на сайте ico.org.uk.']),
     ('Файлы cookie и аналогичные технологии', [
-        'Публичные страницы сайта не устанавливают рекламные или аналитические файлы cookie. Клиентский портал сохраняет в вашем браузере токен входа, чтобы вам не приходилось входить повторно; он удаляется при выходе. Наш хостинг-провайдер может устанавливать строго необходимые файлы cookie в целях безопасности.']),
+        'Публичные страницы сайта не устанавливают рекламные или аналитические файлы cookie. Мы считаем посещения страниц с помощью сервиса статистики нашего хостинг-провайдера, который не использует файлы cookie и не идентифицирует и не отслеживает отдельных посетителей. Клиентский портал сохраняет в вашем браузере токен входа, чтобы вам не приходилось входить повторно; он удаляется при выходе. Наш хостинг-провайдер может устанавливать строго необходимые файлы cookie в целях безопасности.']),
     ('Изменения этой политики', [
         'Мы будем обновлять эту страницу при изменении нашей практики; дата ниже показывает, когда она была пересмотрена в последний раз. О существенных изменениях мы сообщим клиентам и подписчикам по email.']),
 ]),

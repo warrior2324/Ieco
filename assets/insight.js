@@ -1,5 +1,6 @@
 /* Insight: filter the library by theme, and the monthly subscription form. */
 (function () {
+  if (!window.__iecoT0) window.__iecoT0 = Date.now();
   'use strict';
   var lib = document.querySelector('.in-lib');
   if (lib) {
@@ -33,7 +34,7 @@
     btn.disabled = true;
     fetch('https://aaaztuoofxpjszksaqhz.supabase.co/functions/v1/submit-enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ kind: 'message', persona: 'subscriber', first_name: v('first_name'), last_name: v('last_name'), company: v('company'), email: v('email'),
-        message: '', consent: true, website: v('website'), locale: RU ? 'ru' : 'en', source: location.pathname }) })
+        message: '', consent: true, website: v('website'), locale: RU ? 'ru' : 'en', source: location.pathname, elapsed: Date.now() - (window.__iecoT0 || Date.now()) }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ''); }); })
       .then(function () { Array.prototype.forEach.call(f.querySelectorAll('.in-fg, .in-consent, button'), function (el) { el.hidden = true; }); ok.hidden = false; })
       .catch(function (x) { err.textContent = (x && x.message) || f.dataset.fail; err.hidden = false; btn.disabled = false; });

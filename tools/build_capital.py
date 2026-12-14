@@ -22,6 +22,7 @@ PATH = sys.argv[1]
 LANG = sys.argv[2] if len(sys.argv) > 2 else 'en'
 vx_common.set_lang(LANG)
 import vx_axo
+import vx_cap2
 from vx_sections import seed_form
 
 UP = '../' if PATH.startswith('ru/') else ''
@@ -45,6 +46,9 @@ IC = {
     'chat': '<path d="M5 7h22v14H14l-6 5v-5H5Z"/><path d="M10 12h12M10 16h8"/>',
     'first': '<path d="M16 4l3.600 7.400 8.100 1.100-5.900 5.700 1.400 8.100L16 22.500 8.800 26.300l1.400-8.100L4.300 12.500l8.100-1.100Z"/>',
     'docs': '<path d="M8 4h11l5 5v19H8Z"/><path d="M19 4v5h5M12 15h8M12 19h8M12 23h5"/>',
+    'track': '<path d="M5 16h22"/><circle cx="8" cy="16" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="24" cy="16" r="3"/><path d="m6.600 16 1 1 1.800-2"/>',
+    'clock': '<circle cx="16" cy="16" r="11"/><path d="M16 9v7l4.500 3"/>',
+    'lock': '<rect x="7" y="14" width="18" height="13" rx="2"/><path d="M11 14v-4a5 5 0 0 1 10 0v4M16 19v3"/>',
     'cal': '<rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6M10 18h3M15 18h3M20 18h2M10 22h3M15 22h3"/>',
 }
 
@@ -57,7 +61,7 @@ def hero(orbit):
 <div style="font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #20CE88">{T('Money management')}</div>
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 84px; line-height: 1.02; font-weight: 400; letter-spacing: -0.01em">{T('I’ECO Capital')}</h1>
 <p class="cp-kick">{T('A global macro fund, in formation.')}</p>
-<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('Built on I’ECO’s advisory work in emerging markets, I’ECO Capital will trade CME micro futures, with a digital assets desk in development. Discipline is the edge, and every decision is on the record from day one.')}</p>
+<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('Built on I’ECO’s advisory work in emerging markets, I’ECO Capital will trade CME micro futures across two desks: traditional markets and digital assets. Discipline is the edge, and every decision is on the record from day one.')}</p>
 <div class="cp-hrow"><div class="cp-status"><i></i>{T('Seeking seed partners worldwide')}</div>
 <a class="vx-btn vx-btn--light" href="#seed-form">{T('Request the seed brief')}</a>
 <a class="vx-btn vx-btn--line" href="#structure">{T('How it is built')}</a></div>
@@ -68,7 +72,7 @@ def hero(orbit):
 # ---------------------------------------------------------------- 2 · what we are building, and where we are
 def overview():
     COLS = [
-        ('globe', 'What we do', 'We are building a global macro fund with two desks. The futures desk will trade CME micro futures on equity indices, interest rates, currencies, energy and metals. The digital assets desk, now being developed, will bring the same discipline to non-traditional markets.'),
+        ('globe', 'What we do', 'We are building a global macro fund with two desks. The futures desk will trade CME micro futures on equity indices, interest rates, currencies, energy and metals. The digital assets desk will trade Bitcoin, Ether and Solana through CME micro futures, under the same limits.'),
         ('aim', 'What we aim for', 'To grow partners’ capital steadily, with risk decided in advance, and to earn institutional trust the only way it can be earned: with a record that is independently valued, audited and open to inspection.'),
         ('layers', 'How we are set out', 'Two desks, run on one platform we built ourselves, with a research desk, a risk function that answers to the board, and a board above them all. Custody, valuation and audit sit outside the firm.'),
     ]
@@ -161,9 +165,9 @@ def why():
     reads = ''.join(f'<li>{T(x)}</li>' for x in ['Overnight brief', 'Ranked news wire', 'Economic calendar', 'Market positioning'])
     P = [
         ('The fund', 'In formation', 'Two desks, one set of limits',
-         [T('The futures desk will trade CME micro futures: exchange-listed, centrally cleared contracts on equity indices, interest rates, currencies, energy and metals. Micro contracts let every position be sized precisely, so risk is set by rule and not by the size of a contract.'),
-          T('We are also building a digital assets desk. It will bring the same research, the same risk limits and the same journal to non-traditional markets, and it will be capitalised and reported separately, so each desk is judged on its own record.')],
-         vx_axo.mini(), f'<ul class="cp-chips" aria-label="{A("Markets")}">{chips}</ul>'),
+         [T('I’ECO Capital runs two desks, and both will trade exchange-listed, centrally cleared futures on CME Group markets. Every position has a transparent price, a daily settlement and a clearing house behind it.'),
+          T('The futures desk covers traditional markets. The digital assets desk covers Bitcoin, Ether and Solana. Each desk is capitalised and reported separately, so each is judged on its own record.')],
+         vx_cap2.buildings(), ''),
         ('The platform', 'Built in-house', 'VECTOR, our own platform',
          [T('Rather than renting a stack of third-party tools, we built our own: one environment where research, risk control and the decision record live together, protected by post-quantum encryption. It is how the limits are enforced rather than merely promised.'),
           T('VECTOR is proprietary, and what it watches and how it decides stay inside the firm. We demonstrate it to qualified partners in person, not on a website.')],
@@ -180,13 +184,14 @@ def why():
          v_risk(), ''),
         ('The team', 'In place', 'Quantitative, economic and market experience',
          [T('The team brings together quantitative traders, economics and finance graduates, and specialists from both traditional and non-traditional markets. The mix is deliberate: models are challenged by people who understand the economy, and economic views are tested by people who can measure them.'),
-          T('The same team built VECTOR, and works alongside I’ECO Holdings, whose advisory business arranges financing for banks and financial institutions in emerging and frontier markets.')],
-         v_team(), ''),
+          T('Between them, the team covers the full path of a trade: economic research, model building, execution in futures and digital asset markets, risk measurement and the engineering behind VECTOR. The core skills sit inside the firm, not with outside vendors.'),
+          T('The same team built VECTOR and works alongside I’ECO Holdings, whose advisory business has executed 172 projects and arranges financing for financial institutions in emerging and frontier markets. That gives the desks a view of capital flows that most trading teams never see.')],
+         vx_cap2.team_tree(), ''),
     ]
     tabs = ''.join(f'<button type="button" role="tab" id="wy-t{i}" aria-controls="wy-p{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">'
                    f'<span class="wy-n">0{i + 1}</span><span class="wy-l"><b>{T(n)}</b><em>{T(st)}</em></span><i></i></button>' for i, (n, st, *_) in enumerate(P))
     panes = ''.join(
-        f'<div class="wy-pane{" on" if i == 0 else ""}" role="tabpanel" id="wy-p{i}" aria-labelledby="wy-t{i}"{"" if i == 0 else " hidden"}>'
+        f'<div class="wy-pane{" wy-pane--stack" if i in (0, 4) else ""}{" on" if i == 0 else ""}" role="tabpanel" id="wy-p{i}" aria-labelledby="wy-t{i}"{"" if i == 0 else " hidden"}>'
         f'<div class="wy-text"><span class="wy-st">{T(st)}</span><h3>{T(t)}</h3>{"".join(f"<p>{x}</p>" for x in ps)}{cta}</div>'
         f'<div class="wy-vis">{vis}</div></div>'
         for i, (n, st, t, ps, vis, cta) in enumerate(P))
@@ -209,14 +214,23 @@ def reporting():
               ('Quarterly', 'Investor letter with performance attribution, risk review and market outlook', 'q', [0, 3, 6, 9]),
               ('Annually', 'Audited financial statements for the prior year', 'a', [3])]
     grid = ''.join(f'<div class="ry-row"><div class="ry-l"><i class="ry-{c}"></i><b>{T(a)}</b><span>{T(b)}</span></div><div class="ry-cells">{"".join(f"<span class=\"{"on" if k in ks else ""}\" style=\"--k: {k}\"></span>" for k in range(12))}</div></div>' for a, b, c, ks in tracks)
+    B = [('flag', 'Founding terms', 'Preferential economics in recognition of an early commitment. The terms are agreed privately with each partner and set out in the offering documents.'),
+         ('layers', 'Priority capacity', 'First call on capacity as the fund grows, before it opens to a wider group of investors.'),
+         ('people', 'Direct access to the team', 'A direct line to the people responsible for the portfolio, the platform and risk, not to a sales desk.'),
+         ('lock', 'The client portal', 'A private portal for your statements, documents, messages and timeline, open at any hour.'),
+         ('chip', 'The tools we are building', 'Early sight of what we build next, including VECTOR and the intelligence desk, demonstrated to partners in person.'),
+         ('globe', 'I’ECO transactions', 'Sight of transactions that I’ECO Holdings advises on in emerging and frontier markets, where the mandate allows.')]
+    cards = ''.join(f'<li style="--i: {i}">{ico(IC[k])}<b>{T(t)}</b><p>{T(d)}</p></li>' for i, (k, t, d) in enumerate(B))
     return f"""<section id="reporting" class="vx-sec" style="background: #001501; color: #FFFFFF">
 <div class="vx-in">
-<div class="vx-head vx-reveal">{eb('Reporting', True)}{h2('What partners will receive, and when', True)}
-<p class="vx-p vx-p--dark">{T('Partners will receive independent reporting on a fixed schedule, not a trading screen. The numbers reach you from the administrator and the auditor, not from us.')}</p></div>
-<div class="ry ry--cap" data-rv><div class="ry-head"><h3>{T('A year of reporting')}</h3><p>{T('Investors don’t need a live screen to trust their capital. They need independent, regular and clear reporting, and one place to find it.')}</p></div>
+<div class="vx-head vx-reveal">{eb('Seed partnership', True)}{h2('What seed partners receive', True)}
+<p class="vx-p vx-p--dark">{T('Seed partners are more than investors in a fund. They join at the beginning, on founding terms, with access and involvement that later investors will not have. Independent reporting is one part of it.')}</p></div>
+<ul class="sb" data-rv>{cards}</ul>
+<div class="ry ry--cap ry--slim" data-rv><div class="ry-head"><h3>{T('Independent reporting')}</h3><p>{T('On a fixed schedule, from the administrator and the auditor, not from us. Every statement and letter is also kept in your portal.')}</p></div>
 <div class="ry-scroll"><div class="ry-grid"><div class="ry-row ry-row--m"><div class="ry-l"></div><div class="ry-cells">{''.join(f'<span>{m}</span>' for m in months)}</div></div>{grid}
 </div></div>
 <p class="ry-note">{T('Statements and letters are issued after each period closes; audited accounts follow the financial year end.')}</p></div>
+<p class="sb-conf">{ico(IC['lock'])}<span>{T('Seed partnership carries further benefits beyond those listed here. They are discussed in confidence between I’ECO and each partner, and recorded in the offering documents.')}</span></p>
 </div>
 </section>"""
 
@@ -224,22 +238,22 @@ def reporting():
 # ---------------------------------------------------------------- 7 · client portal
 def portal():
     F = [('chat', 'Direct messaging', 'A named contact at I’ECO, one message away, with the whole conversation kept in one place.'),
-         ('first', 'Deals before anyone else', 'When I’ECO advises on a new transaction, portal clients see it first and can register interest in one step.'),
-         ('docs', 'Reporting and documents', 'Monthly statements, quarterly letters, audited accounts and every signed document, each exactly as issued.'),
-         ('cal', 'Your timeline', 'What is due, what is coming and what needs your attention, in date order.')]
+         ('track', 'Deal tracking', 'Every deal you have with I’ECO, stage by stage: what is done, what is happening now and what comes next.'),
+         ('docs', 'Reporting and documents', 'Statements, letters, audited accounts and every signed document, each exactly as issued and ready to download.'),
+         ('cal', 'Your timeline', 'Key dates, deadlines and anything that needs your attention, in date order.'),
+         ('clock', 'Open at any hour', 'Sign in from any device, 24 hours a day, without waiting for office hours.'),
+         ('lock', 'Private by design', 'Access is by invitation only. Each partner sees their own information and nothing else.')]
     feats = ''.join(f'<li style="--i: {i}">{ico(IC[k])}<div><b>{T(t)}</b><p>{T(d)}</p></div></li>' for i, (k, t, d) in enumerate(F))
     return f"""<section id="portal" class="vx-sec" style="background: #FFFFFF; color: #1E2B20">
-<div class="vx-in cp-peek cp-peek--rev">
-<figure class="cp-glimpse cp-glimpse--l cp-glimpse--lt vx-reveal">
-<div class="cp-glimpse-f"><img src="{UP}assets/media/portal-glimpse.jpg" alt="{A('A lightly blurred view of the client portal, showing a deal, its stages and documents')}" width="1800" height="1104" loading="lazy" decoding="async"></div>
+<div class="vx-in">
+<div class="vx-head vx-reveal">{eb('Client portal')}{h2('One private place for every partner')}
+<p class="vx-p">{T('Every partner has a private, secure portal that brings the whole relationship with I’ECO into one place: your deals and their progress, your reporting and documents, your timeline and a direct line to your contact. It is there so that you never have to ask where something stands.')}</p></div>
+<figure class="cp-glimpse cp-glimpse--lt cp-glimpse--wide vx-reveal">
+<div class="cp-glimpse-f"><img src="{UP}assets/media/portal-glimpse.jpg" alt="{A('The client portal, showing a deal, its stages, next steps and documents, with the edges softened')}" width="1800" height="1104" loading="lazy" decoding="async"></div>
 <figcaption>{T('Client portal · illustrative view with sample data.')}</figcaption>
 </figure>
-<div class="cp-peek-t vx-reveal">
-{eb('Client portal')}{h2('One private place for every partner')}
-<p>{T('Every partner will have a private, secure portal. It is not a trading screen: it does not show positions or a live valuation of your capital. Valuations arrive monthly, from the administrator. The portal is where the relationship itself is run.')}</p>
-<ul class="pf-list pf-list--lt" data-rv>{feats}</ul>
-<p class="pf-note">{T('The portal is in development and will open to partners at launch.')}</p>
-</div>
+<ul class="pf-list pf-list--lt pf-list--grid" data-rv>{feats}</ul>
+<p class="pf-note pf-note--c">{T('Access is by invitation. Each partner signs in with their own email address and a one-time code.')}</p>
 </div>
 </section>"""
 
@@ -252,7 +266,7 @@ def seed():
         ('Documents under NDA', 'Founding terms, structure and the full brief, in writing.'),
     ]))
     parts = [
-        ('What we are building', [T('I’ECO Capital is a global macro fund in formation, with two desks: a futures desk trading CME micro futures, and a digital assets desk now being developed.'),
+        ('What we are building', [T('I’ECO Capital is a global macro fund in formation, with two desks: a futures desk trading CME micro futures on traditional markets, and a digital assets desk trading Bitcoin, Ether and Solana futures listed on CME.'),
                                   T('VECTOR is the platform it runs on, built in-house: research, risk control and a complete record of every decision, in one environment.')]),
         ('Why now', [T('Investors increasingly back managers who can show their discipline, not just describe it. Every decision in our record is journalled, with its reasoning, and can be checked.'),
                      T('Founding terms exist only at the beginning. Seed partners join before the track record, with full sight of how it is being built.')]),

@@ -28,20 +28,21 @@ else:
              ('Проверено в сложных условиях', 'Мы сопровождали институты на волатильных рынках, в периоды сжатия кредита и в сложных переговорах. Мы поддерживаем темп процесса, держим вас в курсе и остаёмся рядом, пока средства не поступят.')]
     STATS = [('172', 'реализованные проекты'), ('6', 'приоритетных отраслей'), ('$258 млн', 'привлечено в пяти последних сделках')]
 s = re.sub(r'(<h1[^>]*>)[^<]*(</h1>)', lambda m: m.group(1) + TITLE + m.group(2), s, count=1)
-svg = ('<svg class="tri-svg" viewBox="0 0 440 420" aria-hidden="true">'
-       '<defs><radialGradient id="tri-c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#20CE88" stop-opacity=".45"/><stop offset="1" stop-color="#20CE88" stop-opacity="0"/></radialGradient></defs>'
-       '<circle class="tri-glow" cx="220" cy="214" r="70" fill="url(#tri-c)"/>'
-       + ''.join(f'<g class="tri-c" data-i="{i}"><circle cx="{x}" cy="{y}" r="122" pathLength="1"/><text x="{tx}" y="{ty}" text-anchor="middle">{C[i]}</text></g>'
-                 for i, (x, y, tx, ty) in enumerate([(220, 140, 220, 56), (154, 254, 110, 404), (286, 254, 330, 404)]))
-       + '<text class="tri-mark" x="220" y="222" text-anchor="middle">I’ECO</text></svg>')
-items = ''.join(f'<li><button type="button" class="tri-i" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}" aria-controls="tri-d{i}"><b>{a}</b><span class="tri-bar" aria-hidden="true"></span></button></li>' for i, (a, b) in enumerate(ITEMS))
-items += '</ul><div class="tri-panel" aria-live="polite">' + ''.join(f'<p class="tri-d{" on" if i == 0 else ""}" id="tri-d{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{b}</p>' for i, (a, b) in enumerate(ITEMS)) + '</div><ul hidden>' 
+HINT = 'Select a circle to read more' if LANG == 'en' else 'Выберите круг, чтобы узнать больше'
+svg = ('<svg class="tw-svg" viewBox="0 0 600 540" role="group" aria-label="' + H2 + '">'
+       + ''.join(f'<g class="tw-c{" on" if i == 0 else ""}" data-i="{i}" role="button" tabindex="0" aria-controls="tw-d{i}" aria-label="{ITEMS[i][0]}"><circle cx="{x}" cy="{y}" r="168" pathLength="1"/><text x="{tx}" y="{ty}" text-anchor="middle">{C[i]}</text></g>'
+                 for i, (x, y, tx, ty) in enumerate([(300, 190, 300, 96), (208, 344, 138, 418), (392, 344, 462, 418)]))
+       + '<circle class="tw-core" cx="300" cy="292" r="46"/><text class="tw-mark" x="300" y="301" text-anchor="middle">I’ECO</text></svg>')
+tabs = ''.join(f'<button type="button" class="tw-tab" role="tab" data-i="{i}" id="tw-t{i}" aria-selected="{"true" if i == 0 else "false"}" aria-controls="tw-d{i}"><span class="tw-tab-k">{C[i]}</span><b>{a}</b></button>' for i, (a, b) in enumerate(ITEMS))
+panels = ''.join(f'<p class="tw-d{" on" if i == 0 else ""}" role="tabpanel" id="tw-d{i}" aria-labelledby="tw-t{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{b}</p>' for i, (a, b) in enumerate(ITEMS))
 stats = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in STATS)
-sec = f"""<section id="why" class="tri-sec" style="background: #001501; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 56px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px"><div style="width: 72px; height: 1px; background: #20CE88"></div><div style="font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #20CE88; font-weight: 600">{EB}</div><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 56px; line-height: 1.08; font-weight: 500; color: #FFFFFF; letter-spacing: -0.01em">{H2}</h2><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #C5D1C7">{LEAD}</p></div>
-<div class="tri">{svg}<div class="tri-r"><ul class="tri-l">{items}</ul></div></div>
-<ul class="tri-stats">{stats}</ul>
+sec = f"""<section id="why" class="tw-sec" style="background: #FFFFFF; color: #001501">
+<div class="tw-in">
+<div class="tw-head"><div style="width: 72px; height: 1px; background: #0F6B45"></div><div style="font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #0F6B45; font-weight: 600">{EB}</div><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 56px; line-height: 1.08; font-weight: 500; color: #001501; letter-spacing: -0.01em">{H2}</h2><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #46544A">{LEAD}</p></div>
+<div class="tw">{svg}<p class="tw-hint">{HINT}</p>
+<div class="tw-tabs" role="tablist">{tabs}</div>
+<div class="tw-panel">{panels}</div></div>
+<ul class="tw-stats">{stats}</ul>
 </div>
 </section>"""
 a = s.index('<section id="why"'); b = s.index('</section>', a) + len('</section>')

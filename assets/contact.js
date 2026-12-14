@@ -1,6 +1,7 @@
 /* I'ECO contact sheet: send a message, or book an introductory call in a free 30-minute slot.
    Works on any page with a .cx block. Slots come from the submit-enquiry edge function (UK time). */
 (function () {
+  if (!window.__iecoT0) window.__iecoT0 = Date.now();
   'use strict';
   var ENDPOINT = 'https://aaaztuoofxpjszksaqhz.supabase.co/functions/v1/submit-enquiry';
   var TZ = 'Europe/London';
@@ -170,7 +171,7 @@
       var payload = {
         kind: mode, first_name: val('first_name'), last_name: val('last_name'), email: val('email'), company: val('company'),
         phone: val('phone'), persona: val('persona'), message: mode === 'message' ? val('message') : val('topic'), slot: mode === 'booking' ? slot : '',
-        consent: true, website: val('website'), locale: RU ? 'ru' : 'en', source: location.pathname, details: details()
+        consent: true, website: val('website'), locale: RU ? 'ru' : 'en', source: location.pathname, details: details(), elapsed: Date.now() - (window.__iecoT0 || Date.now())
       };
       btn.disabled = true; btn.textContent = T.sending; form.setAttribute('aria-busy', 'true');
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })

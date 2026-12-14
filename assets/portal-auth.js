@@ -28,7 +28,7 @@
       if (/rate limit|too many|security purposes/i.test(m)) return 'Too many requests. Please wait a minute and try again.';
       if (/expired|invalid/i.test(m) && /otp|token|code/i.test(m)) return 'That code is invalid or has expired. Request a new one.';
       if (/provider is not enabled|unsupported provider/i.test(m)) return 'Microsoft 365 sign-in is not enabled yet. Please use your email.';
-      if (/Signups not allowed/i.test(m)) return 'This email is not registered for the client portal. Contact your relationship manager.';
+      if (/Signups not allowed|saving new user|portal_access_denied|banned/i.test(m)) return 'This email is not registered for the client portal. Contact your relationship manager.';
       if (/fetch|network/i.test(m)) return 'Connection problem. Check your internet connection and try again.';
       return m || 'Something went wrong. Please try again.';
     }
