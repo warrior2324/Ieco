@@ -109,7 +109,7 @@
       fetch('https://aaaztuoofxpjszksaqhz.supabase.co/functions/v1/submit-enquiry', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kind: 'message', persona: 'seed_investor', elapsed: Date.now() - (window.__iecoT0 || Date.now()), first_name: first, last_name: lastn, company: F['org'].value.trim(), email: F['email'].value.trim(), phone: F['phone'].value.trim(),
-          message: 'I’ECO Capital seed partner registration.' + (F['note'].value.trim() ? '\n\n' + F['note'].value.trim() : ''), details: details, consent: true, website: F['website'].value, locale: RU ? 'ru' : 'en', source: location.pathname })
+          message: 'I\'ECO Capital seed partner registration.' + (F['note'].value.trim() ? '\n\n' + F['note'].value.trim() : ''), details: details, consent: true, website: F['website'].value, locale: RU ? 'ru' : 'en', source: location.pathname })
       }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ''); }); })
         .then(function () { sf.hidden = true; var d = sf.parentNode.querySelector('[data-done]'); if (d) d.hidden = false; })
         .catch(function (x) { err.textContent = (x && x.message) || M.fail; err.hidden = false; })

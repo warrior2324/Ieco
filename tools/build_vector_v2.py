@@ -77,8 +77,8 @@ about = f"""<section id="about" class="vx-sec" style="background: #FFFFFF">
 <div class="vx-in">
 <div class="ab">
 <div class="ab-txt vx-reveal">{eb('What VECTOR is')}{h2('Intelligence software for money management')}
-<p class="vx-p">VECTOR is the software I’ECO is building to manage money with discipline. It brings market intelligence, risk control and a complete record of every decision into one secure environment: first for our own fund, I’ECO Capital, and in time for investment managers and hedge funds who look after client funds.</p>
-<p class="vx-p">It grows out of our advisory work. I’ECO works with commercial banks and development finance institutions around the world, which means reading currencies, rates, commodities and policy every day. VECTOR turns that understanding into a structured, repeatable process.</p>
+<p class="vx-p">VECTOR is the software I\'ECO is building to manage money with discipline. It brings market intelligence, risk control and a complete record of every decision into one secure environment: first for our own fund, I\'ECO Capital, and in time for investment managers and hedge funds who look after client funds.</p>
+<p class="vx-p">It grows out of our advisory work. I\'ECO works with commercial banks and development finance institutions around the world, which means reading currencies, rates, commodities and policy every day. VECTOR turns that understanding into a structured, repeatable process.</p>
 <p class="vx-p">Client funds call for security that lasts. VECTOR is designed around the post-quantum encryption standards published by NIST in 2024, so strategies, positions and client data stay protected as computing power advances. It already runs on dedicated London infrastructure, with an institutional brokerage account in place.</p>
 </div>
 <figure class="ab-fig vx-reveal" style="--d: 120ms">{today}<figcaption>The Today screen, recreated with example content.</figcaption></figure>
@@ -347,7 +347,7 @@ risk = f"""<section id="risk" class="vx-sec" style="background: #001501; color: 
 # ================================================================= I'ECO Capital: the house and its routes
 cap_points = [
     ('Strategy', 'Global macro futures at the core, traded through the deepest, centrally cleared markets. A systematic, rules-based research track runs alongside the discretionary desk.'),
-    ('Track record first', 'Proprietary trading on I’ECO’s own capital comes first. It starts the track record, held at a third-party broker, before outside capital is accepted.'),
+    ('Track record first', 'Proprietary trading on I\'ECO’s own capital comes first. It starts the track record, held at a third-party broker, before outside capital is accepted.'),
     ('Regulated structure', 'The investment vehicle will be set up with an established, regulated fund platform acting as the fund’s manager, so investors benefit from an independent layer of regulatory oversight from launch.'),
     ('Independent oversight', 'An independent administrator calculates the net asset value, an independent auditor signs off the accounts, and assets are held with a tier-one, regulated broker.'),
     ('Founding terms', 'Seed partners come in on founding terms: preferential economics in recognition of an early commitment. Final terms are set out in the fund’s offering documents.'),
@@ -382,7 +382,7 @@ def house_svg(vertical=False):
     roof_t, roof_b = 26, 116
     col_t, col_b = roof_b + 26, roof_b + 166
     base_b = col_b + 36
-    out = [f'<svg class="vh-svg{" vh-svg--v" if vertical else ""}" viewBox="0 0 {W} {H}" fill="none" role="img" aria-label="I’ECO Capital drawn as a house held up by four independent parties, with routes out to each market it trades">']
+    out = [f'<svg class="vh-svg{" vh-svg--v" if vertical else ""}" viewBox="0 0 {W} {H}" fill="none" role="img" aria-label="I\'ECO Capital drawn as a house held up by four independent parties, with routes out to each market it trades">']
     routes, stations, names = [], [], []
     if vertical:
         cx3 = [78, hx, W - 78]
@@ -443,7 +443,7 @@ def house_svg(vertical=False):
     out.append(f'<path class="vh-glow" d="M{L - 16} {roof_b} L{hx} {roof_t - 14} L{R + 16} {roof_b} Z"/>')
     out.append(f'<path d="M{L - 16} {roof_b} L{hx} {roof_t - 14} L{R + 16} {roof_b} Z" fill="#001501"/>')
     out.append(f'<path d="M{L + 30} {roof_b - 8} L{hx} {roof_t + 12} L{R - 30} {roof_b - 8}" stroke="#20CE88" stroke-opacity=".35"/>')
-    out.append(f'<text class="vh-name" x="{hx}" y="{roof_b - 22}" text-anchor="middle">I’ECO Capital</text>')
+    out.append(f'<text class="vh-name" x="{hx}" y="{roof_b - 22}" text-anchor="middle">I\'ECO Capital</text>')
     out.append(f'<rect x="{L - 8}" y="{roof_b}" width="{hw + 16}" height="18" fill="#0F6B45"/><text class="vh-arch" x="{hx}" y="{roof_b + 13}" text-anchor="middle">TRADED ON VECTOR</text>')
     out.append(f'<rect x="{L + 4}" y="{roof_b + 18}" width="{hw - 8}" height="6" fill="#001501"/>')
     for i, c in enumerate(cxs):
@@ -461,8 +461,8 @@ def house_svg(vertical=False):
 
 capital = f"""<section id="capital" class="vx-sec" style="background: #FFFFFF">
 <div class="vx-in">
-<div class="vx-head vx-reveal">{eb('I’ECO Capital')}{h2('The fund that trades on VECTOR')}
-<p class="vx-p">I’ECO Capital is I’ECO’s own investment fund, managed on VECTOR. It brings together the platform’s intelligence, its risk discipline and its independent record in a single, investable strategy.</p></div>
+<div class="vx-head vx-reveal">{eb('I\'ECO Capital')}{h2('The fund that trades on VECTOR')}
+<p class="vx-p">I\'ECO Capital is I\'ECO’s own investment fund, managed on VECTOR. It brings together the platform’s intelligence, its risk discipline and its independent record in a single, investable strategy.</p></div>
 <figure class="vh vx-reveal">
 <div class="vh-frame">{house_svg(False)}{house_svg(True)}<div class="vh-tip" hidden></div></div>
 <figcaption class="vh-cap"><p>One house for every source of return. The fund stands on its investors’ capital and is held up by four independent parties: a regulated platform, an administrator for the net asset value, an auditor for the accounts and a tier-one broker for custody. Its routes reach out to each market it trades, and everything earned along them returns to the same house, where investors see it through the client portal.</p>
@@ -475,39 +475,39 @@ capital = f"""<section id="capital" class="vx-sec" style="background: #FFFFFF">
 </section>"""
 
 # ================================================================= the client portal: guided tour
-STAGES = [('Profile and documents', 'done', '12 Nov'), ('I’ECO review', 'done', '26 Nov'), ('Investor matching', 'now', 'Now'), ('Indicative terms', '', 'Jan'), ('Closing', '', '')]
+STAGES = [('Profile and documents', 'done', '12 Nov'), ('I\'ECO review', 'done', '26 Nov'), ('Investor matching', 'now', 'Now'), ('Indicative terms', '', 'Jan'), ('Closing', '', '')]
 pt_app = f"""<div class="pt-app" aria-hidden="true">
 <div class="pt-bar"><i></i><i></i><i></i><span>portal.iecoinfo.com</span></div>
 <div class="pt-in">
-<aside class="pt-side"><div class="pt-logo">I’ECO<small>Client portal</small></div>
+<aside class="pt-side"><div class="pt-logo">I\'ECO<small>Client portal</small></div>
 <span class="pt-nav on" data-v="overview">Overview</span><span class="pt-nav" data-v="deals">Deals</span><span class="pt-nav" data-v="wealth">Wealth</span><span class="pt-nav" data-v="docs">Documents</span><span class="pt-nav" data-v="msgs">Messages</span>
 <div class="pt-rm" data-v="msgs"><span>Your relationship manager</span><b>Relationship manager</b><em>One message away</em></div></aside>
 <div class="pt-main">
 <div class="pt-view on" data-v="overview">
 <div class="pt-hi"><small>Example Bank plc · Strictly confidential</small>Good afternoon. Here is where everything stands.</div>
-<div class="pt-kpis"><div><span>Mandate</span><b>Investor matching</b><em>Stage 3 of 5</em></div><div><span>Capital with I’ECO Capital</span><b>$12.48M</b><em>Valued by the administrator</em></div><div><span>Next statement</span><b>31 Dec</b><em>Monthly NAV statement</em></div></div>
+<div class="pt-kpis"><div><span>Mandate</span><b>Investor matching</b><em>Stage 3 of 5</em></div><div><span>Capital with I\'ECO Capital</span><b>$12.48M</b><em>Valued by the administrator</em></div><div><span>Next statement</span><b>31 Dec</b><em>Monthly NAV statement</em></div></div>
 <div class="pt-wait"><div class="pt-k">Waiting on you <em>2 items</em></div><div class="pt-item"><b>Confirm ownership structure</b><span>Pre-filled from the public register</span><i>Review</i></div><div class="pt-item"><b>Audited financial statements</b><span>Latest two financial years</span><i>Upload</i></div></div>
 </div>
 <div class="pt-view" data-v="deals">
 <div class="pt-hi"><small>Deals</small>How each mandate is coming along</div>
 <div class="pt-deal on"><div class="pt-dt"><b>Senior debt facility</b><span>USD 30m · 3 to 5 years</span><em class="pt-st">In progress</em></div>
 <ol class="pt-steps">{''.join(f'<li class="{c}"><span></span><b>{a}</b><em>{d}</em></li>' for a, c, d in STAGES)}</ol>
-<div class="pt-feed"><div><em>8 Dec</em>Three lenders reviewing the information memorandum</div><div><em>2 Dec</em>Profile approved by the I’ECO review team</div><div><em>26 Nov</em>Documents verified</div></div></div>
+<div class="pt-feed"><div><em>8 Dec</em>Three lenders reviewing the information memorandum</div><div><em>2 Dec</em>Profile approved by the I\'ECO review team</div><div><em>26 Nov</em>Documents verified</div></div></div>
 <div class="pt-deal"><div class="pt-dt"><b>Trade finance line</b><span>USD 10m · 1 year</span><em class="pt-st pt-st--done">Completed</em></div></div>
 </div>
 <div class="pt-view" data-v="wealth">
-<div class="pt-hi"><small>Wealth</small>Your capital with I’ECO Capital</div>
+<div class="pt-hi"><small>Wealth</small>Your capital with I\'ECO Capital</div>
 <div class="pt-wgrid"><div class="pt-card"><div class="pt-k">Net asset value <em>12 months</em></div><svg viewBox="0 0 400 130" preserveAspectRatio="none"><defs><linearGradient id="ptg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#20CE88" stop-opacity=".28"/><stop offset="1" stop-color="#20CE88" stop-opacity="0"/></linearGradient></defs><path d="M0 104 L36 98 L72 100 L108 88 L144 92 L180 78 L216 80 L252 66 L288 70 L324 54 L360 48 L400 38 L400 130 L0 130 Z" fill="url(#ptg)"/><path class="pt-line" d="M0 104 L36 98 L72 100 L108 88 L144 92 L180 78 L216 80 L252 66 L288 70 L324 54 L360 48 L400 38" stroke="#0F6B45" stroke-width="2.2" fill="none" pathLength="1"/></svg><div class="pt-wv"><b>$12.48M</b><span>Valued by the independent administrator, 30 Nov</span></div></div>
 <div class="pt-card"><div class="pt-k">Allocation</div>{''.join(f'<div class="pt-al"><span>{a}</span><i style="--w: {v * 2.4}%; background: {c}"></i><b>{v}%</b></div>' for a, v, c in [('Equity index futures', 34, '#001501'), ('Interest rates', 24, '#0F6B45'), ('Currencies', 18, '#20CE88'), ('Commodities', 14, '#9DB3A3'), ('Cash at custodian', 10, '#C9D1C9')])}<div class="pt-mm"><span>Margin in use <b>14%</b></span><span>Cash at custodian <b>$1.25M</b></span></div></div></div>
 </div>
 <div class="pt-view" data-v="docs">
 <div class="pt-hi"><small>Documents</small>Every statement, letter and agreement</div>
 <div class="pt-dgrid"><ul class="pt-docs"><li class="pt-d1"><span>Monthly NAV statement</span><em>November 2026</em><b>PDF</b></li><li><span>Quarterly investor letter</span><em>Q3 2026</em><b>PDF</b></li><li><span>Risk review</span><em>Q3 2026</em><b>PDF</b></li><li><span>Audited financial statements</span><em>Year ended 2025</em><b>PDF</b></li><li><span>Information memorandum</span><em>Senior debt facility</em><b>PDF</b></li></ul>
-<div class="pt-pdf"><div class="pt-ph"><b>I’ECO Capital</b><span>Monthly NAV statement · November 2026</span></div><div class="pt-pl"><span>Opening value</span><b>$12,301,220</b></div><div class="pt-pl"><span>Subscriptions</span><b>$0</b></div><div class="pt-pl"><span>Change in value</span><b>$178,640</b></div><div class="pt-pl pt-pl--t"><span>Closing value</span><b>$12,479,860</b></div><i></i><i></i><i class="s"></i><div class="pt-pf">Calculated by the independent administrator</div></div></div>
+<div class="pt-pdf"><div class="pt-ph"><b>I\'ECO Capital</b><span>Monthly NAV statement · November 2026</span></div><div class="pt-pl"><span>Opening value</span><b>$12,301,220</b></div><div class="pt-pl"><span>Subscriptions</span><b>$0</b></div><div class="pt-pl"><span>Change in value</span><b>$178,640</b></div><div class="pt-pl pt-pl--t"><span>Closing value</span><b>$12,479,860</b></div><i></i><i></i><i class="s"></i><div class="pt-pf">Calculated by the independent administrator</div></div></div>
 </div>
 <div class="pt-view" data-v="msgs">
 <div class="pt-hi"><small>Messages</small>Your relationship manager</div>
-<div class="pt-thread"><div class="pt-msg"><b>I’ECO</b><p>Your November NAV statement is ready in Documents. Three lenders are now reviewing the information memorandum for the senior facility; we expect first feedback next week.</p><em>Today, 14:12</em></div>
+<div class="pt-thread"><div class="pt-msg"><b>I\'ECO</b><p>Your November NAV statement is ready in Documents. Three lenders are now reviewing the information memorandum for the senior facility; we expect first feedback next week.</p><em>Today, 14:12</em></div>
 <div class="pt-msg pt-msg--me"><b>You</b><p class="pt-type" data-text="Thank you. Could we set a call for Thursday to go through the lender feedback?"></p><em>Today, 14:20</em></div></div>
 </div>
 </div>
@@ -515,17 +515,17 @@ pt_app = f"""<div class="pt-app" aria-hidden="true">
 <div class="vp-cursor"><svg viewBox="0 0 20 22"><path d="M2 2 2 18 6.4 14 9.4 20.5 12.2 19.2 9.3 12.9 15.4 12.9Z" fill="#FFFFFF" stroke="#0B1310" stroke-width="1.3" stroke-linejoin="round"/></svg><i></i></div>
 </div>"""
 PT_CH = [
-    ('Overview', 'Where everything stands today: the mandate stage, capital with I’ECO Capital, the next statement and anything waiting on the client.'),
+    ('Overview', 'Where everything stands today: the mandate stage, capital with I\'ECO Capital, the next statement and anything waiting on the client.'),
     ('Deals', 'Each mandate, stage by stage, with every step dated: what is done, what is happening now and what comes next.'),
-    ('Wealth', 'For clients invested with I’ECO Capital: net asset value over time, allocation, cash at the custodian and margin in use.'),
+    ('Wealth', 'For clients invested with I\'ECO Capital: net asset value over time, allocation, cash at the custodian and margin in use.'),
     ('Documents', 'Statements, investor letters, risk reviews, audited accounts and deal documents, opened in one secure library.'),
     ('Messages', 'A named relationship manager, one message away, with the whole conversation kept beside the work.'),
 ]
 FEAT = [
     ('Deals', 'Every mandate followed step by step, from profile and documents through review and investor matching to terms and closing, with what we need from you clearly marked.', '<path d="M3 6h12M3 12h8M3 18h5" /><circle cx="19" cy="18" r="2.4"/>'),
-    ('Wealth', 'For clients invested with I’ECO Capital: the net asset value, how the capital is allocated, cash at the custodian and margin in use, valued independently.', '<path d="M3 19 9 12l4 4 8-9"/><path d="M16 7h5v5"/>'),
+    ('Wealth', 'For clients invested with I\'ECO Capital: the net asset value, how the capital is allocated, cash at the custodian and margin in use, valued independently.', '<path d="M3 19 9 12l4 4 8-9"/><path d="M16 7h5v5"/>'),
     ('Documents', 'Every statement, investor letter, risk review, audited account and deal document, kept in one secure library.', '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'),
-    ('Your team at I’ECO', 'A named relationship manager, one message away, with the whole conversation kept beside the work.', '<path d="M4 5h16v11H8l-4 4z"/>'),
+    ('Your team at I\'ECO', 'A named relationship manager, one message away, with the whole conversation kept beside the work.', '<path d="M4 5h16v11H8l-4 4z"/>'),
 ]
 months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 cal = ''.join(f'<div class="rc-m"><span>{m}</span><i class="m"></i>{"<i class=\"q\"></i>" if (i + 1) % 3 == 0 else ""}{"<i class=\"a\"></i>" if i == 11 else ""}</div>' for i, m in enumerate(months))

@@ -26,7 +26,7 @@ VIEWS = [
       (2, 790, 229, 'Administrator', 'An independent administrator will value the fund every month and issue the statements.'),
       (3, 890, 229, 'Auditor', 'An independent auditor will examine the accounts every year.'),
       (4, 980, 229, 'Broker', 'A tier-one broker holds the assets; the people who trade cannot move cash.')],
-     'Four independent parties. None of them is I’ECO.'),
+     'Four independent parties. None of them is I\'ECO.'),
     ('information', 'Information', GREEN,
      'M1182 380H916H610V204H372H18',
      [(1, 1130, 380, 'Markets in', 'Prices, news, policy and positioning arrive from the markets we follow every day.'),
@@ -75,7 +75,7 @@ def _shell():
 <path d="M0 520H1200" stroke="{W}"/><rect x="0" y="520" width="1200" height="140" fill="url(#bl-hatch)" opacity=".5"/>
 <rect x="150" y="530" width="900" height="102" fill="#001501" stroke="{W}"/>
 <path d="M120 150 600 36 1080 150Z" fill="#001501" stroke="{W}"/><path d="M168 142 600 52 1032 142" fill="none" stroke="{F}"/>
-<text class="bl-frieze" x="600" y="128">I’ECO CAPITAL</text>
+<text class="bl-frieze" x="600" y="128">I\'ECO CAPITAL</text>
 <rect x="110" y="150" width="980" height="14" fill="#001501" stroke="{W}"/>
 <rect x="150" y="164" width="900" height="356" fill="#001501" stroke="{W}"/>
 <rect x="150" y="294" width="900" height="34" fill="url(#bl-hatch)" stroke="{W}"/>
@@ -110,9 +110,9 @@ def build():
 <p class="vx-p vx-p--dark">{T('One building, read three ways. Choose a line to follow: where the capital goes, who checks it, and how information becomes a decision. Every part of this structure is planned for launch and will be in place before outside capital is.')}</p></div>
 <figure class="bl" data-bl data-view="capital" {lit}>
 <div class="bl-tabs" role="tablist" aria-label="{A('How the fund will work')}">{tabs}</div>
-<div class="bl-draw"><svg class="bl-svg" viewBox="0 0 1200 660" role="img" aria-label="{A('I’ECO Capital drawn as a cross-section, read as three paths: capital, oversight and information')}">{_shell()}{arrows}{layers}</svg></div>
+<div class="bl-draw"><svg class="bl-svg" viewBox="0 0 1200 660" role="img" aria-label="{A('I\'ECO Capital drawn as a cross-section, read as three paths: capital, oversight and information')}">{_shell()}{arrows}{layers}</svg></div>
 <div class="bl-legends">{legends}</div>
-<figcaption class="bl-cap">{T('Structure as planned for launch. The administrator, auditor, platform and broker will be independent of I’ECO.')}</figcaption>
+<figcaption class="bl-cap">{T('Structure as planned for launch. The administrator, auditor, platform and broker will be independent of I\'ECO.')}</figcaption>
 </figure>
 </div>
 </section>"""

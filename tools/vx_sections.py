@@ -35,7 +35,7 @@ def hero(orbit_svg):
 <div style="font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #20CE88">{T('Money management')}</div>
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 84px; line-height: 1.02; font-weight: 400; letter-spacing: -0.01em">VECTOR</h1>
 <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 28px; line-height: 1.2; color: #20CE88; letter-spacing: -0.01em">{T('Intelligence. Discipline. Evidence.')}</div>
-<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('The platform behind I’ECO Capital. VECTOR turns global market intelligence into disciplined, fully evidenced investment decisions, in one quantum-resistant environment: built for our own fund first and, in time, for the investment managers and hedge funds who look after client capital.')}</p>
+<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('The platform behind I\'ECO Capital. VECTOR turns global market intelligence into disciplined, fully evidenced investment decisions, in one quantum-resistant environment: built for our own fund first and, in time, for the investment managers and hedge funds who look after client capital.')}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="vx-btn vx-btn--light" href="#seed" style="{BTN}">{T('Become a seed partner')}</a><a class="vx-btn vx-btn--line" href="#platform" style="{BTN}">{T('Watch the platform')}</a></div>
 <ul class="vx-proof">{''.join(f'<li><b>{T(a)}</b><span>{T(b)}</span></li>' for a, b in proof)}</ul>
 </div>
@@ -46,13 +46,13 @@ def intelligence(today_html):
     steps = [('Intelligence', 'Prices, news, positioning and the economic calendar arrive in one timestamped view. AI-assisted research sums up what matters as it happens, so every decision starts from the same evidence.'),
              ('Discipline', 'Before any order, VECTOR sizes the position to its volatility and checks it against per-trade, portfolio and correlated-theme limits. Judgement chooses the direction; the rules decide how much.'),
              ('Evidence', 'Every decision is logged with its reasoning and reconciled daily against the broker’s own statements, building a track record that can be verified independently.')]
-    facts = [('Built for', 'I’ECO Capital first; investment managers and hedge funds in time'), ('Security', 'Designed around the NIST post-quantum standards'), ('Infrastructure', 'Dedicated London servers and an institutional brokerage account'), ('AI', 'Researches and summarises; never sizes or places an order')]
+    facts = [('Built for', 'I\'ECO Capital first; investment managers and hedge funds in time'), ('Security', 'Designed around the NIST post-quantum standards'), ('Infrastructure', 'Dedicated London servers and an institutional brokerage account'), ('AI', 'Researches and summarises; never sizes or places an order')]
     return f"""<section id="about" class="vx-sec" style="background: #FFFFFF">
 <div class="vx-in">
 <div class="ab">
 <div class="ab-txt vx-reveal">{eb('The intelligence software')}{h2('Quantum-resistant intelligence for money management')}
-<p class="vx-p">{T('VECTOR is the software I’ECO is building to manage money with discipline. It brings market intelligence, risk control and a complete record of every decision into one secure environment: first for our own fund, I’ECO Capital, and in time for investment managers and hedge funds who look after client funds.')}</p>
-<p class="vx-p">{T('It grows out of our advisory work. I’ECO works with commercial banks and development finance institutions around the world, which means reading currencies, rates, commodities and policy every day. VECTOR turns that understanding into a structured, repeatable process.')}</p>
+<p class="vx-p">{T('VECTOR is the software I\'ECO is building to manage money with discipline. It brings market intelligence, risk control and a complete record of every decision into one secure environment: first for our own fund, I\'ECO Capital, and in time for investment managers and hedge funds who look after client funds.')}</p>
+<p class="vx-p">{T('It grows out of our advisory work. I\'ECO works with commercial banks and development finance institutions around the world, which means reading currencies, rates, commodities and policy every day. VECTOR turns that understanding into a structured, repeatable process.')}</p>
 <p class="vx-p">{T('Client funds call for security that lasts. VECTOR is designed around the post-quantum encryption standards published by NIST in 2024, so strategies, positions and client data stay protected as computing power advances.')}</p>
 </div>
 <figure class="ab-fig vx-reveal" style="--d: 120ms">{today_html}<figcaption>{T('The Today screen, recreated with example content.')}</figcaption></figure>
@@ -213,7 +213,7 @@ def seed_form():
     opt = lambda xs: ''.join(f'<option value="{A(x)}">{T(x)}</option>' for x in xs)
     types = ['Private investor', 'Family office', 'Venture capital fund', 'Hedge fund or asset manager', 'Corporate or strategic investor',
              'Pension fund, insurer or endowment', 'Angel network or syndicate', 'Other']
-    interest = ['The VECTOR platform', 'I’ECO Capital', 'Both']
+    interest = ['The VECTOR platform', 'I\'ECO Capital', 'Both']
     step = ['Receive the seed brief', 'A call with the founders', 'A platform demonstration']
     cats = ['An investment professional', 'A certified high-net-worth investor', 'A certified or self-certified sophisticated investor']
     sel = lambda i, lab, xs, req=True: (f'<div class="ef"><label for="{i}">{T(lab)}{"" if req else " <span class=\"opt\">" + T("Optional") + "</span>"}</label>'
@@ -230,7 +230,7 @@ def seed_form():
 <div class="sf-sec"><span>03</span><b>{T('Confirmation')}</b></div>
 <fieldset class="sf-cat"><legend>{T('I am')}</legend>{''.join(f'<label><input type="radio" name="investor-type" value="{A(x)}" required> <span>{T(x)}</span></label>' for x in cats)}</fieldset>
 <div class="hp" aria-hidden="true"><label for="v-website">Website</label><input id="v-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<label class="consent"><input type="checkbox" name="confirm" required> <span>{T('I confirm that the category I have selected applies to me, and I agree that I’ECO may use these details to contact me, in line with the')} <a href="https://www.iecoinfo.com/privacy-policy" target="_blank" rel="noopener">{T('Privacy Policy')}</a>.</span></label>
+<label class="consent"><input type="checkbox" name="confirm" required> <span>{T('I confirm that the category I have selected applies to me, and I agree that I\'ECO may use these details to contact me, in line with the')} <a href="https://www.iecoinfo.com/privacy-policy" target="_blank" rel="noopener">{T('Privacy Policy')}</a>.</span></label>
 <div class="form-error" role="alert" hidden></div>
 <button type="submit" class="submit">{T('Register interest')}</button>
 </form>
@@ -240,12 +240,12 @@ def seed_form():
 def seed(old_seed_section):
     """The pitch as a brief on screen, beside a short register-interest form, then the legal text."""
     form = seed_form()
-    legal = f'<p class="seed-legal">{T("This section is directed only at investment professionals and certified high-net-worth or sophisticated investors. I’ECO does not currently manage third-party capital. Nothing on this page is an offer or solicitation to invest.")}</p>'
+    legal = f'<p class="seed-legal">{T("This section is directed only at investment professionals and certified high-net-worth or sophisticated investors. I\'ECO does not currently manage third-party capital. Nothing on this page is an offer or solicitation to invest.")}</p>'
     parts = [
-        ('The product', [T('VECTOR is the platform: market intelligence, risk control and a complete record of every decision, in one quantum-resistant environment.'), T('I’ECO Capital is the fund that trades on it: global macro futures at the core, a research-led digital assets desk alongside, independently valued, audited and reported.')]),
+        ('The product', [T('VECTOR is the platform: market intelligence, risk control and a complete record of every decision, in one quantum-resistant environment.'), T('I\'ECO Capital is the fund that trades on it: global macro futures at the core, a research-led digital assets desk alongside, independently valued, audited and reported.')]),
         ('Why now', [T('Investors increasingly back managers who can show their discipline, not just describe it. VECTOR makes every decision evidenced and verifiable.'), T('Data encrypted today can be stored and decrypted later. NIST published its post-quantum standards in 2024 so that sensitive systems can move now; VECTOR is built around them from the start.')]),
-        ('What we are looking for', [T('A small group of professional investors who back the strategy from day one, bring patience and relevant networks, and value evidence over promises.'), T('Seed capital builds the VECTOR software and launches I’ECO Capital on an established, regulated fund platform with an independent administrator and auditor.')]),
-        ('What seed partners receive', [T('Founding terms in I’ECO Capital: preferential economics in recognition of an early commitment, set out in the offering documents.'), T('Priority access to capacity as the fund grows, an early look at the VECTOR software as it develops, and direct access to the team.'), T('The same independent, regular reporting as every investor, in the client portal.')]),
+        ('What we are looking for', [T('A small group of professional investors who back the strategy from day one, bring patience and relevant networks, and value evidence over promises.'), T('Seed capital builds the VECTOR software and launches I\'ECO Capital on an established, regulated fund platform with an independent administrator and auditor.')]),
+        ('What seed partners receive', [T('Founding terms in I\'ECO Capital: preferential economics in recognition of an early commitment, set out in the offering documents.'), T('Priority access to capacity as the fund grows, an early look at the VECTOR software as it develops, and direct access to the team.'), T('The same independent, regular reporting as every investor, in the client portal.')]),
     ]
     sec = ''.join(f'<div class="sp-s"><span class="sp-n">{i + 1:02d}</span><div><h4>{T(t)}</h4>{"".join(f"<p>{x}</p>" for x in xs)}</div></div>' for i, (t, xs) in enumerate(parts))
     return f"""<section id="seed" class="vx-sec vx-sec--seed">
@@ -257,7 +257,7 @@ def seed(old_seed_section):
 <blockquote class="sp-q">{T('Markets reward discipline more than prediction.')}</blockquote>
 <p class="sp-lead">{T('VECTOR is built to make that discipline systematic: one environment where research, risk and records live together, and where each new market, data source and strategy plugs in without rebuilding what already works. We start with the most liquid markets in the world and expand step by step, only once each step is proven.')}</p>
 <div class="sp-body">{sec}</div>
-<div class="sp-sign"><div><b>I’ECO Holdings</b><span>100 Bishopsgate, London</span></div><div class="sp-cta"><a class="vx-btn vx-btn--dark" href="#seed-form">{T('Register interest')}</a><a class="vx-btn vx-btn--outline" href="connect.html?for=seed#book">{T('Book a call')}</a></div></div>
+<div class="sp-sign"><div><b>I\'ECO Holdings</b><span>100 Bishopsgate, London</span></div><div class="sp-cta"><a class="vx-btn vx-btn--dark" href="#seed-form">{T('Register interest')}</a><a class="vx-btn vx-btn--outline" href="connect.html?for=seed#book">{T('Book a call')}</a></div></div>
 </div>
 <div class="sp-side" id="seed-form"><div class="sp-sh"><h3>{T('Register interest')}</h3><p>{T('For professional investors only. Every registration is read by the founding team.')}</p></div>{form}</div>
 </div>

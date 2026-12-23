@@ -129,11 +129,11 @@ DIRECTORY = [   # read from the ground up
     ('0', 'Below ground', 'Custody vault', 'Assets will be held in segregated accounts with an independent custodian. The people who trade can place orders, but cannot move cash.'),
     ('1', 'Ground', 'Partners and reporting', 'Where partners come in. Subscriptions are received here, and statements, letters and documents go out through the client portal on a fixed schedule.'),
     ('2', 'Level 2', 'VECTOR', 'The platform we built. It carries the data, applies the risk limits to every order and keeps the journal: each decision, its reasoning and its outcome, reconciled daily.'),
-    ('3', 'Level 3', 'Intelligence desk', 'Research. Prices, policy, news and positioning are weighed here, together with what I’ECO’s advisory work sees on the ground in emerging markets. The desk forms views; it does not place trades.'),
+    ('3', 'Level 3', 'Intelligence desk', 'Research. Prices, policy, news and positioning are weighed here, together with what I\'ECO’s advisory work sees on the ground in emerging markets. The desk forms views; it does not place trades.'),
     ('4', 'Level 4', 'The fund', 'The portfolio itself, run by two desks. The futures desk trades CME micro futures on equity indices, interest rates, currencies, energy and metals. The digital assets desk trades Bitcoin, Ether and Solana futures listed on CME, under the same limits.'),
     ('5', 'Level 5', 'Risk management', 'Every order is checked against the limits before it reaches the market: position size, exit levels, correlation and the daily loss limit. Risk reports to the board, not to the trading desks.'),
     ('6', 'Level 6', 'The board', 'Sets the fund’s mandate and its risk limits, and approves any change to either. It reviews performance, risk and conduct every quarter. No individual can alter the limits alone.'),
-    ('out', 'Outside', 'Independent parties', 'A regulated platform will supervise the fund, an administrator will value it every month, an auditor will examine the accounts every year and a custodian will hold the assets. None of them is I’ECO.'),
+    ('out', 'Outside', 'Independent parties', 'A regulated platform will supervise the fund, an administrator will value it every month, an auditor will examine the accounts every year and a custodian will hold the assets. None of them is I\'ECO.'),
 ]
 
 S = lambda f, x=5.0: P(x, GY, f)            # a stop on floor f's gallery
@@ -165,7 +165,7 @@ def views(mobile=False):
     back = ((312.0 if mobile else NODE_X + 30), base(1) + D * AY)
     pts = [N(1), R(1), S(1), R(1), R(0), S(0), R(0), R(4), S(4), R(4), R(1), back]
     d, cum = route(pts)
-    stops = [(1, pts[2], cum[2], 'Capital in', 'Partners subscribe directly into the fund. Nothing passes through I’ECO’s own accounts.'),
+    stops = [(1, pts[2], cum[2], 'Capital in', 'Partners subscribe directly into the fund. Nothing passes through I\'ECO’s own accounts.'),
              (2, pts[5], cum[5], 'Custody', 'Assets will be held in segregated accounts with an independent custodian.'),
              (3, pts[8], cum[8], 'The fund', 'Capital is deployed under the fund’s rules: sized by volatility, inside limits set by the board.'),
              (4, pts[11], cum[11], 'Back to you', 'Statements, letters and redemptions flow back to partners through the ground floor, on a fixed schedule.')]
@@ -207,7 +207,7 @@ def drawing(mobile=False):
     rf = [P(W, 0, 6, zr + th), P(W, D, 6, zr + th), P(W, D, 6, zr), P(W, 0, 6, zr)]
     tx = P(W / 2, D, 6, zr + 0.36)
     g.append(f'<g class="ax-roof">{poly(lf, "l")}{poly(rf, "r")}{poly(roof, "t")}'
-             f'<text transform="translate({tx[0]:.1f} {tx[1]:.1f}) matrix(1 {AY / AX:.4f} 0 1 0 0)">I’ECO CAPITAL</text></g>')
+             f'<text transform="translate({tx[0]:.1f} {tx[1]:.1f}) matrix(1 {AY / AX:.4f} 0 1 0 0)">I\'ECO CAPITAL</text></g>')
     cols = ''.join(f'<path d="M{pt(P(cx, cy, 0))} L{pt(P(cx, cy, 6, zr))}"/>' for cx, cy in ((0, 0), (W, 0), (W, D), (0, D)))
     core = ''.join(f'<path d="M{pt(P(cx, cy, 0))} L{pt(P(cx, cy, 6, 1.7))}"/>' for cx, cy in ((0.3, 7.7), (1.1, 7.7), (1.1, 6.9)))
     corefill = poly([P(0.3, 7.7, 6, 1.7), P(1.1, 7.7, 6, 1.7), P(1.1, 7.7, 0), P(0.3, 7.7, 0)], 'ax-coref') + poly([P(1.1, 7.7, 6, 1.7), P(1.1, 6.9, 6, 1.7), P(1.1, 6.9, 0), P(1.1, 7.7, 0)], 'ax-coref')
@@ -245,7 +245,7 @@ def drawing(mobile=False):
         mm = ''.join(mark(n, p, d, t, 1.9 if mobile else 1.0) for n, p, d, t, _ in stops)
         layers.append(f'<g class="ax-view" data-axv="{v}" style="--vc: {col}">{pp}{mm}</g>')
     vb = f'296 40 800 {VH - 44}' if mobile else f'0 0 {VW} {VH}'
-    label = A("I’ECO Capital drawn as a see-through building of seven levels, from the custody vault to the board room")
+    label = A("I\'ECO Capital drawn as a see-through building of seven levels, from the custody vault to the board room")
     return (f'<svg class="ax-svg ax-svg--{"m" if mobile else "d"}" viewBox="{vb}" role="img" aria-label="{label}">'
             f'{"".join(g)}<g class="ax-labs">{"".join(labs)}</g><g class="ax-nodes">{"".join(nodes)}</g>{"".join(layers)}</svg>')
 
@@ -267,16 +267,16 @@ def build():
 
     return f"""<section id="structure" class="vx-sec" style="background: #001501; color: #FFFFFF">
 <div class="vx-in">
-<div class="vx-head vx-reveal">{eb('The structure', True)}{h2('How I’ECO Capital is built', True)}
+<div class="vx-head vx-reveal">{eb('The structure', True)}{h2('How I\'ECO Capital is built', True)}
 <p class="vx-p vx-p--dark">{T('Seven levels, each with one job, and nothing hidden between them. Read the building floor by floor, or follow one of three lines through it: where the capital goes, who approves and checks, and how a market fact becomes a decision.')}</p></div>
 <figure class="ax" data-ax data-view="building" {lit}>
-<div class="ax-tabs" role="group" aria-label="{A('How I’ECO Capital is built')}">{tabs}</div>
+<div class="ax-tabs" role="group" aria-label="{A('How I\'ECO Capital is built')}">{tabs}</div>
 <div class="ax-draw">{svg}</div>
 <div class="ax-below">
 <ol class="ax-dir" data-axv="building">{direc}</ol>
 {legends}
 </div>
-<figcaption class="ax-cap">{T('Structure as planned for launch. The regulated platform, administrator, auditor and custodian will be independent of I’ECO.')}</figcaption>
+<figcaption class="ax-cap">{T('Structure as planned for launch. The regulated platform, administrator, auditor and custodian will be independent of I\'ECO.')}</figcaption>
 </figure>
 </div>
 </section>"""

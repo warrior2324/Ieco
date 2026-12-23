@@ -65,7 +65,7 @@ TEAM = [('Trading', ['Futures markets', 'Digital asset markets']),
         ('Economics', ['Macro and policy analysis', 'Emerging markets']),
         ('Finance', ['Capital structuring', 'Institutional advisory']),
         ('Technology', ['The VECTOR platform', 'Data and security'])]
-TEAM_LABEL = 'The team drawn as a tree: I’ECO Capital at the top, branching into trading, quantitative research, economics, finance and technology'
+TEAM_LABEL = 'The team drawn as a tree: I\'ECO Capital at the top, branching into trading, quantitative research, economics, finance and technology'
 
 
 def _tree_down():
@@ -87,13 +87,13 @@ def _tree_down():
         out += '</g>'
     return (f'<svg class="wv tt tt--d" viewBox="0 0 {W} 262" role="img" aria-label="{A(TEAM_LABEL)}">{out}'
             f'<rect class="tt-root" x="{rcx - 70}" y="{ry}" width="140" height="{rh}" rx="3"/>'
-            f'<text class="tt-rt" x="{rcx}" y="{ry + 32}" text-anchor="middle">I’ECO</text><text class="tt-rs" x="{rcx}" y="{ry + 50}" text-anchor="middle">Capital</text></svg>')
+            f'<text class="tt-rt" x="{rcx}" y="{ry + 32}" text-anchor="middle">I\'ECO</text><text class="tt-rs" x="{rcx}" y="{ry + 50}" text-anchor="middle">Capital</text></svg>')
 
 
 def _tree_side():
     """Phones: the same tree as a nested list, so the words stay full size."""
     items = ''.join(f'<li><b>{T(b)}</b><ul>{"".join(f"<li>{T(x)}</li>" for x in leaves)}</ul></li>' for b, leaves in TEAM)
-    return f'<div class="tt-m" role="img" aria-label="{A(TEAM_LABEL)}"><div class="tt-m-root">I’ECO <span>Capital</span></div><ul class="tt-m-l">{items}</ul></div>'
+    return f'<div class="tt-m" role="img" aria-label="{A(TEAM_LABEL)}"><div class="tt-m-root">I\'ECO <span>Capital</span></div><ul class="tt-m-l">{items}</ul></div>'
 
 
 def team_tree():

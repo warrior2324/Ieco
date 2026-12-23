@@ -51,12 +51,12 @@ def build():
 <div class="pc-deal pc-deal--done"><div><b>{T('USD 10m trade finance line')}</b><span>{T('Commercial bank, West Africa · your participation USD 2m')}</span></div><div class="pc-stg"><i style="--w: 100%"></i></div><em>{T('Completed · repaying on schedule')}</em></div>"""
     tl = [('16 Dec', 'Lender Q&A call, senior facility', 'deal'), ('18 Dec', 'Information memorandum review due', 'you'), ('31 Dec', 'Monthly NAV statement', 'fund'), ('15 Jan', 'Q4 investor letter', 'fund'), ('Mid-Jan', 'Indicative terms expected', 'deal')]
     tl_html = ''.join(f'<li class="pc-t--{c}"><em>{T(a)}</em><span>{T(b)}</span></li>' for a, b, c in tl)
-    news = [('Markets', 'US inflation cools to 2.7%; bond futures rally'), ('I’ECO insight', 'Local-currency financing gains momentum in frontier markets'), ('Your fund', 'November statement published by the administrator')]
+    news = [('Markets', 'US inflation cools to 2.7%; bond futures rally'), ('I\'ECO insight', 'Local-currency financing gains momentum in frontier markets'), ('Your fund', 'November statement published by the administrator')]
     news_html = ''.join(f'<li><em>{T(a)}</em>{T(b)}</li>' for a, b in news)
 
     overview = f"""<div class="pt-view on" data-v="overview">
 <div class="pc-hero"><div><small>{T('Thursday 10 December · Strictly confidential')}</small><h4>{T('Good afternoon, Amara.')}</h4>
-<div class="pc-val"><span>{T('Capital with I’ECO Capital')}</span><b>${VALUE:,.2f}</b><em class="up">+${mtd:,.2f} {T('this month')} (+{mtd / mo_start * 100:.2f}%)</em></div></div>
+<div class="pc-val"><span>{T('Capital with I\'ECO Capital')}</span><b>${VALUE:,.2f}</b><em class="up">+${mtd:,.2f} {T('this month')} (+{mtd / mo_start * 100:.2f}%)</em></div></div>
 <svg class="pc-spark" viewBox="0 0 260 70" preserveAspectRatio="none"><path d="{sp[3]}" fill="rgba(32,206,136,.16)"/><polyline points="{sp[2]}" fill="none" stroke="#20CE88" stroke-width="2"/></svg>
 <div class="pc-rm"><span class="pc-av">SL</span><div><b>Sophie Laurent</b><em>{T('Your relationship manager')}</em></div><span class="pc-msgb" data-go="msgs">{T('Message')}</span></div></div>
 <div class="pc-grid">
@@ -69,9 +69,9 @@ def build():
 </div></div>"""
 
     STG = [('Profile and documents', 'done', '12 Nov', ['KYC complete', 'Audited accounts received']),
-           ('I’ECO review', 'done', '26 Nov', ['Credit analysis', 'Profile approved']),
+           ('I\'ECO review', 'done', '26 Nov', ['Credit analysis', 'Profile approved']),
            ('Investor matching', 'now', 'Now', ['Memorandum shared under NDA', 'Lender Q&A on 16 Dec', 'Credit committees in January']),
-           ('Indicative terms', '', 'Mid-Jan', ['Term sheets compared', 'Negotiation led by I’ECO']),
+           ('Indicative terms', '', 'Mid-Jan', ['Term sheets compared', 'Negotiation led by I\'ECO']),
            ('Closing', '', 'Feb', ['Documentation', 'Conditions precedent', 'First drawdown'])]
     steps = ''.join(f'<li class="{c}"><span class="pd-dot"></span><b>{T(a)}</b><em>{T(d)}</em><ul>{"".join(f"<li>{T(x)}</li>" for x in sub)}</ul></li>' for a, c, d, sub in STG)
     lenders = [('Development finance institution', 'Reviewing memorandum', 72), ('Trade finance fund', 'Questions submitted', 54), ('Regional commercial bank', 'Credit committee booked', 38)]
@@ -81,7 +81,7 @@ def build():
 <div class="pd-h"><div><small>{T('Senior unsecured facility · commercial bank, West Africa')}</small><h4>{T('USD 30m senior facility')}</h4></div><div class="pd-kv"><span>{T('Your participation')}<b>USD 5,000,000</b></span><span>{T('Tenor')}<b>{T('3 to 5 years')}</b></span><span>{T('Use of proceeds')}<b>{T('SME and trade lending')}</b></span></div></div>
 <ol class="pd-steps">{steps}</ol>
 <div class="pd-grid">
-<div class="pd-card"><div class="pc-k">{T('Next steps')}</div><ul class="pd-next"><li class="you"><b>{T('You')}</b>{T('Review the information memorandum')}<em>{T('by 18 Dec')}</em></li><li><b>I’ECO</b>{T('Host the lender Q&A call')}<em>16 Dec</em></li><li><b>I’ECO</b>{T('Collect credit committee dates')}<em>{T('by 20 Dec')}</em></li></ul></div>
+<div class="pd-card"><div class="pc-k">{T('Next steps')}</div><ul class="pd-next"><li class="you"><b>{T('You')}</b>{T('Review the information memorandum')}<em>{T('by 18 Dec')}</em></li><li><b>I\'ECO</b>{T('Host the lender Q&A call')}<em>16 Dec</em></li><li><b>I\'ECO</b>{T('Collect credit committee dates')}<em>{T('by 20 Dec')}</em></li></ul></div>
 <div class="pd-card"><div class="pc-k">{T('Lender interest')}</div>{''.join(f'<div class="pd-ln"><span>{T(a)}</span><i style="--w: {p}%"></i><em>{T(b)}</em></div>' for a, b, p in lenders)}</div>
 <div class="pd-card"><div class="pc-k">{T('Coming up')}</div><ul class="pd-up"><li><em>16 Dec</em>{T('Lender Q&A call')}</li><li><em>{T('Jan')}</em>{T('Credit committees')}</li><li><em>{T('Mid-Jan')}</em>{T('Indicative term sheets')}</li><li><em>{T('Feb')}</em>{T('Signing and first drawdown')}</li></ul></div>
 </div>
@@ -95,7 +95,7 @@ def build():
                ('Non-traditional', 'Event markets', 5, '+0.18%', 'Central bank outcomes, held to resolution')]
     rows = ''.join(f'<tr><td><span class="pw-tag pw-tag--{"t" if a == "Traditional" else "n"}">{T(a)}</span></td><td><b>{T(b)}</b></td><td>{c}%</td><td><i class="pw-bar" style="--w: {c * 3}%"></i></td><td class="up">{d}</td><td>{T(e)}</td></tr>' for a, b, c, d, e in sleeves)
     wealth = f"""<div class="pt-view" data-v="wealth">
-<div class="pw-top"><span class="pw-vec" title="{A(T('Positions and values update from VECTOR, the platform I’ECO Capital trades on'))}"><i></i>{T('VECTOR integration active')}</span><div><small>{T('Capital with I’ECO Capital · valued by the independent administrator')}</small><b class="pw-val" data-val="{VALUE:.2f}">${VALUE:,.2f}</b><em class="up">+{y1:.2f}% {T('over 12 months')} · +${mtd:,.2f} {T('this month')}</em></div><div class="pw-rng"><span>1M</span><span>3M</span><span>YTD</span><span class="on">1Y</span></div></div>
+<div class="pw-top"><span class="pw-vec" title="{A(T('Positions and values update from VECTOR, the platform I\'ECO Capital trades on'))}"><i></i>{T('VECTOR integration active')}</span><div><small>{T('Capital with I\'ECO Capital · valued by the independent administrator')}</small><b class="pw-val" data-val="{VALUE:.2f}">${VALUE:,.2f}</b><em class="up">+{y1:.2f}% {T('over 12 months')} · +${mtd:,.2f} {T('this month')}</em></div><div class="pw-rng"><span>1M</span><span>3M</span><span>YTD</span><span class="on">1Y</span></div></div>
 <div class="pw-grid">
 <div class="pw-chart" data-series="{ser_json}"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="none"><g class="pw-grid-l">{grid}</g><path class="pw-area" d="{area}"/><polyline class="pw-line" points="{pts}" pathLength="1"/><line class="pw-x" x1="0" x2="0" y1="0" y2="{H}"/><circle class="pw-c" r="5"/></svg><div class="pw-tip"></div><div class="pw-axis"><span>{T('Dec')}</span><span>{T('Mar')}</span><span>{T('Jun')}</span><span>{T('Sep')}</span><span>{T('Dec')}</span></div></div>
 <div class="pw-brief"><div class="pc-k">{T('Daily brief')}</div><b class="up">+0.42% {T('today')}</b><ul><li><span>{T('Equity index futures')}</span><em class="up">+0.31%</em></li><li><span>{T('Bond futures')}</span><em class="up">+0.12%</em></li><li><span>{T('Currencies')}</span><em class="up">+0.04%</em></li><li><span>{T('Digital assets')}</span><em class="down">−0.05%</em></li></ul><p>{T('Cooler US inflation lifted equities and bonds together. The fund stayed within every limit.')}</p></div>
@@ -112,7 +112,7 @@ def build():
             ('Information memorandum', 'USD 30m senior facility', 'Deal documents', 'pdf')]
     opening, subs, gain, mfee, pfee = 12301214.73, 0.00, 216884.21, -15376.52, -20835.88
     closing = opening + subs + gain + mfee + pfee
-    statement = f"""<div class="pdoc"><div class="pdoc-h"><div><b>I’ECO Capital</b><span>{T('Capital account statement')}</span></div><div class="pdoc-r"><span>{T('Period')}</span><b>{T('1 to 30 November 2026')}</b></div></div>
+    statement = f"""<div class="pdoc"><div class="pdoc-h"><div><b>I\'ECO Capital</b><span>{T('Capital account statement')}</span></div><div class="pdoc-r"><span>{T('Period')}</span><b>{T('1 to 30 November 2026')}</b></div></div>
 <div class="pdoc-meta"><div><span>{T('Investor')}</span><b>Halden Family Office</b></div><div><span>{T('Account')}</span><b>IEC-00417</b></div><div><span>{T('Share class')}</span><b>{T('Founders, USD')}</b></div></div>
 <table><tr><td>{T('Opening capital balance')}</td><td>{opening:,.2f}</td></tr><tr><td>{T('Subscriptions')}</td><td>{subs:,.2f}</td></tr><tr><td>{T('Net trading gains')}</td><td>{gain:,.2f}</td></tr><tr><td>{T('Management fee')}</td><td>({-mfee:,.2f})</td></tr><tr><td>{T('Performance fee accrual')}</td><td>({-pfee:,.2f})</td></tr><tr class="t"><td>{T('Closing capital balance')}</td><td>{closing:,.2f}</td></tr></table>
 <div class="pdoc-u"><span>{T('Units held')} <b>{UNITS:,.3f}</b></span><span>{T('NAV per unit')} <b>{closing / UNITS:,.4f}</b></span></div>
@@ -127,19 +127,19 @@ def build():
             ('me', 'Good to hear. Could we go through the lender feedback on Thursday?', '14:20'),
             ('rm', 'Of course. I have sent an invitation for Thursday at 15:00. Your November statement is in Documents.', '14:20')]
     msgs = f"""<div class="pt-view" data-v="msgs">
-<div class="pm-wrap"><div class="pm-list"><div class="pm-li on"><span class="pc-av pc-av--s">SL</span><div><b>Sophie Laurent</b><span>{T('Relationship manager')}</span></div></div><div class="pm-li"><span class="pc-av pc-av--s pc-av--g">IC</span><div><b>{T('I’ECO Capital')}</b><span>{T('Investor relations')}</span></div></div><div class="pm-li"><span class="pc-av pc-av--s pc-av--g">DT</span><div><b>{T('Deal team')}</b><span>{T('USD 30m senior facility')}</span></div></div></div>
+<div class="pm-wrap"><div class="pm-list"><div class="pm-li on"><span class="pc-av pc-av--s">SL</span><div><b>Sophie Laurent</b><span>{T('Relationship manager')}</span></div></div><div class="pm-li"><span class="pc-av pc-av--s pc-av--g">IC</span><div><b>{T('I\'ECO Capital')}</b><span>{T('Investor relations')}</span></div></div><div class="pm-li"><span class="pc-av pc-av--s pc-av--g">DT</span><div><b>{T('Deal team')}</b><span>{T('USD 30m senior facility')}</span></div></div></div>
 <div class="pm-thread"><div class="pm-h"><span class="pc-av pc-av--s">SL</span><div><b>Sophie Laurent</b><em><i></i>{T('Online')}</em></div></div>
 <div class="pm-body">{''.join(f'<div class="pm-m pm-m--{w}" data-i="{i}"><p data-text="{A(t)}"></p><em>{tm}</em></div>' for i, (w, t, tm) in enumerate(chat))}<div class="pm-typing"><i></i><i></i><i></i></div></div>
 <div class="pm-in"><span class="pm-field"></span><span class="pm-send">{T('Send')}</span></div></div></div></div>"""
 
-    opp = f"""<div class="po-note"><span class="po-ic">!</span><div><b>{T('New opportunity')}</b><span>{T('I’ECO has advised on a USD 50m senior facility for a leading commercial bank in West Africa.')}</span></div><span class="po-view">{T('View')}</span></div>
+    opp = f"""<div class="po-note"><span class="po-ic">!</span><div><b>{T('New opportunity')}</b><span>{T('I\'ECO has advised on a USD 50m senior facility for a leading commercial bank in West Africa.')}</span></div><span class="po-view">{T('View')}</span></div>
 <div class="po-modal"><div class="po-card"><div class="po-h"><small>{T('Opportunity · strictly confidential')}</small><h4>{T('USD 50m senior facility')}</h4><span>{T('Leading commercial bank, West Africa')}</span></div>
-<p>{T('I’ECO has been mandated to arrange a senior unsecured facility for a leading commercial bank with a strong SME franchise. Proceeds will fund SME and trade lending. Participations are open to qualified lenders.')}</p>
+<p>{T('I\'ECO has been mandated to arrange a senior unsecured facility for a leading commercial bank with a strong SME franchise. Proceeds will fund SME and trade lending. Participations are open to qualified lenders.')}</p>
 <dl><div><dt>{T('Instrument')}</dt><dd>{T('Senior unsecured term loan')}</dd></div><div><dt>{T('Size')}</dt><dd>USD 50,000,000</dd></div><div><dt>{T('Tenor')}</dt><dd>{T('3 years')}</dd></div><div><dt>{T('Minimum participation')}</dt><dd>USD 5,000,000</dd></div><div><dt>{T('Rating')}</dt><dd>B (Fitch)</dd></div><div><dt>{T('Commitments by')}</dt><dd>{T('30 January')}</dd></div></dl>
 <div class="po-act"><span class="po-save">{T('Save')}</span><span class="po-int">{T('I’m interested')}</span></div></div></div>"""
 
     app = f"""<div class="pt-app" aria-hidden="true">
-<div class="pt-top"><span class="pt-brand">I’ECO<small>{T('Private client')}</small></span>
+<div class="pt-top"><span class="pt-brand">I\'ECO<small>{T('Private client')}</small></span>
 <nav class="pt-nav-h"><span class="pt-nav on" data-v="overview">{T('Overview')}</span><span class="pt-nav" data-v="deals">{T('Deals')}</span><span class="pt-nav" data-v="wealth">{T('Wealth')}</span><span class="pt-nav" data-v="docs">{T('Documents')}</span><span class="pt-nav" data-v="msgs">{T('Messages')}</span></nav>
 <span class="pt-icons"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.4"/></svg><span class="pt-bell"><svg viewBox="0 0 16 16"><path d="M8 2a4 4 0 0 1 4 4v3l1.5 2.5h-11L4 9V6a4 4 0 0 1 4-4ZM6.5 13.5a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><i>1</i></span></span>
 <span class="pt-user"><span class="pc-av pc-av--s pc-av--w">AO</span><span><b>Amara Okafor</b><em>Halden Family Office</em></span></span></div>
@@ -150,7 +150,7 @@ def build():
 </div>"""
 
     CH = [('Overview', 'Everything in one view: the value of the client’s capital, deals in progress, where the money is invested, what is coming up, news and messages.'),
-          ('New opportunity', 'When I’ECO advises on a new transaction, qualified clients are told first. One click saves it; one more registers interest and adds it to their deals.'),
+          ('New opportunity', 'When I\'ECO advises on a new transaction, qualified clients are told first. One click saves it; one more registers interest and adds it to their deals.'),
           ('Deals', 'Each deal, stage by stage: what is done, what is happening now, what comes next, who has to act and how lenders are responding.'),
           ('Wealth', 'The client’s capital as it moves: twelve months of daily values, the split between traditional and non-traditional markets, each holding and why it is held.'),
           ('Documents', 'Statements, contract notes, investor letters, risk reviews, audited accounts, tax reports, fund and deal documents. Each one opens in place.'),

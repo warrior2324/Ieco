@@ -275,7 +275,7 @@ def build():
     return f"""<section id="platform" class="vx-sec vx-sec--stage">
 <div class="vx-in">
 <div class="pf-head">{eb('The platform', True)}<h2 class="vx-h2 pf-title" style="color: #FFFFFF"><span>{T('One screen.')}</span> <span>{T('Every decision,')}</span> <span>{T('evidenced.')}</span></h2>
-<p class="vx-p vx-p--dark pf-lead">{T('VECTOR is the platform I’ECO Capital trades on. Market intelligence, risk control and a complete record of every decision live in one secure environment, for both desks. Watch the tour, or switch to Explore and select any point on the screen.')}</p></div>
+<p class="vx-p vx-p--dark pf-lead">{T('VECTOR is the platform I\'ECO Capital trades on. Market intelligence, risk control and a complete record of every decision live in one secure environment, for both desks. Watch the tour, or switch to Explore and select any point on the screen.')}</p></div>
 <div class="tour tour--vp" data-tour="vp" data-hs="{hs_json}">
 <div class="tour-bar"><div class="tour-modes" role="group" aria-label="{A('Viewing mode')}"><button type="button" data-mode="tour" aria-pressed="true">{T('Guided tour')}</button><button type="button" data-mode="explore" aria-pressed="false">{T('Explore')}<span class="tour-badge">{len(HS)}</span></button></div><button type="button" class="tour-play" aria-label="{A('Pause the tour')}"><span></span></button></div>
 <div class="tour-stage"><span class="pf-glow" aria-hidden="true"></span><div class="tour-scale">{app}</div><div class="tour-hs"></div><div class="tour-pop" role="dialog" aria-live="polite" hidden><b></b><p></p><p class="tour-why"></p><button type="button" aria-label="{A('Close')}">×</button></div></div>

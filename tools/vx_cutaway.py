@@ -43,11 +43,11 @@ def build():
     # the money path and its six stops
     path = 'M18 470H158 L264 470 V581 H560 V410 H916 V204 H372 H150 H18'
     stops = [  # n, x, y, delay share (0..1 of the pass), title, line
-        (1, 160, 470, .04, 'Capital in', 'Investors subscribe to I’ECO Capital through the front door.'),
+        (1, 160, 470, .04, 'Capital in', 'Investors subscribe to I\'ECO Capital through the front door.'),
         (2, 420, 581, .2, 'Custody', 'Held in segregated accounts at a tier-one broker and valued monthly by an independent administrator.'),
         (3, 640, 410, .42, 'VECTOR', 'Intelligence, risk control and a record of every decision, in one secure environment.'),
         (4, 916, 410, .56, 'Two desks', 'Global macro futures at the core; digital assets and event markets alongside.'),
-        (5, 740, 204, .74, 'Independent checks', 'A regulated platform, administrator, auditor and broker, none of them I’ECO.'),
+        (5, 740, 204, .74, 'Independent checks', 'A regulated platform, administrator, auditor and broker, none of them I\'ECO.'),
         (6, 372, 204, .9, 'Reporting', 'Statements, letters and audited accounts, delivered through the client portal.'),
     ]
     marks = ''.join(f'<g class="cw-m" data-n="{n}" style="--d: {d}" tabindex="0" role="button" aria-label="{A(str(n) + ". " + T(t))}"><circle cx="{x}" cy="{y}" r="13"/><text x="{x}" y="{y + 4.5}">{n}</text></g>'
@@ -55,12 +55,12 @@ def build():
     room_of = {1: 'hall', 2: 'vault', 3: 'engine', 4: 'fut dig', 5: 'check', 6: 'report'}
     legend = ''.join(f'<li data-n="{n}" data-rooms="{room_of[n]}" style="--d: {d}"><span class="cw-n">{n}</span><div><b>{T(t)}</b><p>{T(l)}</p></div></li>' for n, x, y, d, t, l in stops)
 
-    svg = f"""<svg class="cw-svg" viewBox="0 0 1200 660" role="img" aria-label="{A(T('I’ECO Capital drawn as a cross-section, with the path of investor capital through it'))}">
+    svg = f"""<svg class="cw-svg" viewBox="0 0 1200 660" role="img" aria-label="{A(T('I\'ECO Capital drawn as a cross-section, with the path of investor capital through it'))}">
 <defs><pattern id="cw-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="rgba(255,255,255,.14)" stroke-width="1"/></pattern></defs>
 <path d="M0 520H1200" stroke="{W}"/><rect x="0" y="520" width="1200" height="140" fill="url(#cw-hatch)" opacity=".5"/>
 <rect x="150" y="530" width="900" height="102" fill="#001501" stroke="{W}"/>
 <path d="M120 150 600 36 1080 150Z" fill="#001501" stroke="{W}"/><path d="M168 142 600 52 1032 142" fill="none" stroke="{F}"/>
-<text class="cw-frieze" x="600" y="128">I’ECO CAPITAL</text>
+<text class="cw-frieze" x="600" y="128">I\'ECO CAPITAL</text>
 <rect x="110" y="150" width="980" height="14" fill="#001501" stroke="{W}"/>
 <rect x="150" y="164" width="900" height="356" fill="#001501" stroke="{W}"/>
 <rect x="150" y="294" width="900" height="34" fill="url(#cw-hatch)" stroke="{W}"/>
@@ -79,8 +79,8 @@ def build():
 </svg>"""
     return f"""<section id="capital" class="vx-sec vx-sec--cw" style="background: #001501; color: #FFFFFF">
 <div class="vx-in">
-<div class="vx-head vx-reveal">{eb('I’ECO Capital', True)}{h2('The fund that trades on VECTOR', True)}
-<p class="vx-p vx-p--dark">{T('I’ECO’s own investment fund, built the way institutional investors expect: independent valuation, an independent audit, segregated custody and regular reporting. Follow the gold line to see how one investment moves through it.')}</p></div>
+<div class="vx-head vx-reveal">{eb('I\'ECO Capital', True)}{h2('The fund that trades on VECTOR', True)}
+<p class="vx-p vx-p--dark">{T('I\'ECO’s own investment fund, built the way institutional investors expect: independent valuation, an independent audit, segregated custody and regular reporting. Follow the gold line to see how one investment moves through it.')}</p></div>
 <figure class="cw" data-cw>
 <div class="cw-draw">{svg}</div>
 <ol class="cw-legend">{legend}</ol>

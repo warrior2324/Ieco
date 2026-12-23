@@ -59,9 +59,9 @@ def hero(orbit):
 <div class="hero-art hero-art--cap" style="position: absolute; right: -160px; top: -220px">{orbit}</div>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 200px 32px 112px; display: flex; flex-direction: column; gap: 24px">
 <div style="font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #20CE88">{T('Money management')}</div>
-<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 84px; line-height: 1.02; font-weight: 400; letter-spacing: -0.01em">{T('I’ECO Capital')}</h1>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 84px; line-height: 1.02; font-weight: 400; letter-spacing: -0.01em">{T('I\'ECO Capital')}</h1>
 <p class="cp-kick">{T('A global macro fund, in formation.')}</p>
-<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('Built on I’ECO’s advisory work in emerging markets, I’ECO Capital will trade CME micro futures across two desks: traditional markets and digital assets. Discipline is the edge, and every decision is on the record from day one.')}</p>
+<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.65; color: #DCE5DD">{T('Built on I\'ECO’s advisory work in emerging markets, I\'ECO Capital will trade CME micro futures across two desks: traditional markets and digital assets. Discipline is the edge, and every decision is on the record from day one.')}</p>
 <div class="cp-hrow"><div class="cp-status"><i></i>{T('Seeking seed partners worldwide')}</div>
 <a class="vx-btn vx-btn--light" href="#seed-form">{T('Request the seed brief')}</a>
 <a class="vx-btn vx-btn--line" href="#structure">{T('How it is built')}</a></div>
@@ -94,7 +94,7 @@ def overview():
     return f"""<section id="overview" class="vx-sec" style="background: #FFFFFF; color: #1E2B20">
 <div class="vx-in">
 <div class="vx-head vx-reveal">{eb('What we are building')}{h2('Two desks, one platform, one set of limits')}
-<p class="vx-p">{T('I’ECO Capital is the investment arm of I’ECO Holdings, now in formation. This page sets out plainly what we are building, how it is organised and how far along we are.')}</p></div>
+<p class="vx-p">{T('I\'ECO Capital is the investment arm of I\'ECO Holdings, now in formation. This page sets out plainly what we are building, how it is organised and how far along we are.')}</p></div>
 <ul class="ov-cols" data-rv>{cols}</ul>
 <dl class="ov-facts vx-reveal" aria-label="{A('At a glance')}">{facts}</dl>
 <div class="wh" id="journey">
@@ -165,7 +165,7 @@ def why():
     reads = ''.join(f'<li>{T(x)}</li>' for x in ['Overnight brief', 'Ranked news wire', 'Economic calendar', 'Market positioning'])
     P = [
         ('The fund', 'In formation', 'Two desks, one set of limits',
-         [T('I’ECO Capital runs two desks, and both will trade exchange-listed, centrally cleared futures on CME Group markets. Every position has a transparent price, a daily settlement and a clearing house behind it.'),
+         [T('I\'ECO Capital runs two desks, and both will trade exchange-listed, centrally cleared futures on CME Group markets. Every position has a transparent price, a daily settlement and a clearing house behind it.'),
           T('The futures desk covers traditional markets. The digital assets desk covers Bitcoin, Ether and Solana. Each desk is capitalised and reported separately, so each is judged on its own record.')],
          vx_cap2.buildings(), ''),
         ('The platform', 'Built in-house', 'VECTOR, our own platform',
@@ -174,7 +174,7 @@ def why():
          f'<figure class="cp-glimpse wy-glimpse"><div class="cp-glimpse-f"><img src="{UP}assets/media/vector-glimpse.jpg" alt="{A("A deliberately blurred view of the VECTOR platform")}" width="1800" height="1104" loading="lazy" decoding="async"></div><figcaption>{T("VECTOR · shown to qualified partners on request.")}</figcaption></figure>',
          f'<a class="cp-peek-cta" href="connect.html?for=seed#book">{T("Book a demonstration")}</a>'),
         ('The intelligence desk', 'Research', 'A research desk with a view from the ground',
-         [T('The desk will bring prices, policy, news and positioning together with what I’ECO’s advisory business sees first-hand in emerging markets: how banks are funding themselves, where capital is moving and what regulators are doing.'),
+         [T('The desk will bring prices, policy, news and positioning together with what I\'ECO’s advisory business sees first-hand in emerging markets: how banks are funding themselves, where capital is moving and what regulators are doing.'),
           T('Its job is to form views and to challenge them. It does not place trades, and no view reaches the portfolio without passing the risk limits.')],
          f'<figure class="cp-glimpse wy-glimpse"><div class="cp-glimpse-f"><img src="{UP}assets/media/intel-glimpse.jpg" alt="{A("A deliberately blurred view of the intelligence desk inside VECTOR")}" width="1364" height="1104" loading="lazy" decoding="async"></div><figcaption>{T("The intelligence desk inside VECTOR · deliberately blurred.")}</figcaption></figure>',
          f'<ul class="cp-chips" aria-label="{A("What the desk reads")}">{reads}</ul>'),
@@ -185,7 +185,7 @@ def why():
         ('The team', 'In place', 'Quantitative, economic and market experience',
          [T('The team brings together quantitative traders, economics and finance graduates, and specialists from both traditional and non-traditional markets. The mix is deliberate: models are challenged by people who understand the economy, and economic views are tested by people who can measure them.'),
           T('Between them, the team covers the full path of a trade: economic research, model building, execution in futures and digital asset markets, risk measurement and the engineering behind VECTOR. The core skills sit inside the firm, not with outside vendors.'),
-          T('The same team built VECTOR and works alongside I’ECO Holdings, whose advisory business has executed 172 projects and arranges financing for financial institutions in emerging and frontier markets. That gives the desks a view of capital flows that most trading teams never see.')],
+          T('The same team built VECTOR and works alongside I\'ECO Holdings, whose advisory business has executed 172 projects and arranges financing for financial institutions in emerging and frontier markets. That gives the desks a view of capital flows that most trading teams never see.')],
          vx_cap2.team_tree(), ''),
     ]
     tabs = ''.join(f'<button type="button" role="tab" id="wy-t{i}" aria-controls="wy-p{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">'
@@ -197,10 +197,10 @@ def why():
         for i, (n, st, t, ps, vis, cta) in enumerate(P))
     return f"""<section id="why" class="vx-sec" style="background: #FFFFFF; color: #1E2B20">
 <div class="vx-in">
-<div class="vx-head vx-reveal">{eb('Why I’ECO Capital')}{h2('What stands behind the fund')}
+<div class="vx-head vx-reveal">{eb('Why I\'ECO Capital')}{h2('What stands behind the fund')}
 <p class="vx-p">{T('Five things, each of which can be inspected: the fund and its two desks, the platform it runs on, the research that informs it, the risk discipline that constrains it and the people responsible for it.')}</p></div>
 <div class="wy vx-reveal" data-wy>
-<div class="wy-tabs" role="tablist" aria-label="{A('Why I’ECO Capital')}">{tabs}</div>
+<div class="wy-tabs" role="tablist" aria-label="{A('Why I\'ECO Capital')}">{tabs}</div>
 <div class="wy-panes">{panes}</div>
 </div>
 </div>
@@ -219,7 +219,7 @@ def reporting():
          ('people', 'Direct access to the team', 'A direct line to the people responsible for the portfolio, the platform and risk, not to a sales desk.'),
          ('lock', 'The client portal', 'A private portal for your statements, documents, messages and timeline, open at any hour.'),
          ('chip', 'The tools we are building', 'Early sight of what we build next, including VECTOR and the intelligence desk, demonstrated to partners in person.'),
-         ('globe', 'I’ECO transactions', 'Sight of transactions that I’ECO Holdings advises on in emerging and frontier markets, where the mandate allows.')]
+         ('globe', 'I\'ECO transactions', 'Sight of transactions that I\'ECO Holdings advises on in emerging and frontier markets, where the mandate allows.')]
     cards = ''.join(f'<li style="--i: {i}">{ico(IC[k])}<b>{T(t)}</b><p>{T(d)}</p></li>' for i, (k, t, d) in enumerate(B))
     return f"""<section id="reporting" class="vx-sec" style="background: #001501; color: #FFFFFF">
 <div class="vx-in">
@@ -230,15 +230,15 @@ def reporting():
 <div class="ry-scroll"><div class="ry-grid"><div class="ry-row ry-row--m"><div class="ry-l"></div><div class="ry-cells">{''.join(f'<span>{m}</span>' for m in months)}</div></div>{grid}
 </div></div>
 <p class="ry-note">{T('Statements and letters are issued after each period closes; audited accounts follow the financial year end.')}</p></div>
-<p class="sb-conf">{ico(IC['lock'])}<span>{T('Seed partnership carries further benefits beyond those listed here. They are discussed in confidence between I’ECO and each partner, and recorded in the offering documents.')}</span></p>
+<p class="sb-conf">{ico(IC['lock'])}<span>{T('Seed partnership carries further benefits beyond those listed here. They are discussed in confidence between I\'ECO and each partner, and recorded in the offering documents.')}</span></p>
 </div>
 </section>"""
 
 
 # ---------------------------------------------------------------- 7 · client portal
 def portal():
-    F = [('chat', 'Direct messaging', 'A named contact at I’ECO, one message away, with the whole conversation kept in one place.'),
-         ('track', 'Deal tracking', 'Every deal you have with I’ECO, stage by stage: what is done, what is happening now and what comes next.'),
+    F = [('chat', 'Direct messaging', 'A named contact at I\'ECO, one message away, with the whole conversation kept in one place.'),
+         ('track', 'Deal tracking', 'Every deal you have with I\'ECO, stage by stage: what is done, what is happening now and what comes next.'),
          ('docs', 'Reporting and documents', 'Statements, letters, audited accounts and every signed document, each exactly as issued and ready to download.'),
          ('cal', 'Your timeline', 'Key dates, deadlines and anything that needs your attention, in date order.'),
          ('clock', 'Open at any hour', 'Sign in from any device, 24 hours a day, without waiting for office hours.'),
@@ -247,7 +247,7 @@ def portal():
     return f"""<section id="portal" class="vx-sec" style="background: #FFFFFF; color: #1E2B20">
 <div class="vx-in">
 <div class="vx-head vx-reveal">{eb('Client portal')}{h2('One private place for every partner')}
-<p class="vx-p">{T('Every partner has a private, secure portal that brings the whole relationship with I’ECO into one place: your deals and their progress, your reporting and documents, your timeline and a direct line to your contact. It is there so that you never have to ask where something stands.')}</p></div>
+<p class="vx-p">{T('Every partner has a private, secure portal that brings the whole relationship with I\'ECO into one place: your deals and their progress, your reporting and documents, your timeline and a direct line to your contact. It is there so that you never have to ask where something stands.')}</p></div>
 <figure class="cp-glimpse cp-glimpse--lt cp-glimpse--wide vx-reveal">
 <div class="cp-glimpse-f"><img src="{UP}assets/media/portal-glimpse.jpg" alt="{A('The client portal, showing a deal, its stages, next steps and documents, with the edges softened')}" width="1800" height="1104" loading="lazy" decoding="async"></div>
 <figcaption>{T('Client portal · illustrative view with sample data.')}</figcaption>
@@ -266,34 +266,34 @@ def seed():
         ('Documents under NDA', 'Founding terms, structure and the full brief, in writing.'),
     ]))
     parts = [
-        ('What we are building', [T('I’ECO Capital is a global macro fund in formation, with two desks: a futures desk trading CME micro futures on traditional markets, and a digital assets desk trading Bitcoin, Ether and Solana futures listed on CME.'),
+        ('What we are building', [T('I\'ECO Capital is a global macro fund in formation, with two desks: a futures desk trading CME micro futures on traditional markets, and a digital assets desk trading Bitcoin, Ether and Solana futures listed on CME.'),
                                   T('VECTOR is the platform it runs on, built in-house: research, risk control and a complete record of every decision, in one environment.')]),
         ('Why now', [T('Investors increasingly back managers who can show their discipline, not just describe it. Every decision in our record is journalled, with its reasoning, and can be checked.'),
                      T('Founding terms exist only at the beginning. Seed partners join before the track record, with full sight of how it is being built.')]),
         ('What we are looking for', [T('A small group of professional investors who back the strategy from day one, bring patience and relevant networks, and value evidence over promises.'),
-                                     T('Seed capital completes the platform and launches I’ECO Capital on an established, regulated fund platform with an independent administrator, auditor and custodian.')]),
-        ('What seed partners receive', [T('Founding terms in I’ECO Capital: preferential economics in recognition of an early commitment, set out in the offering documents.'),
+                                     T('Seed capital completes the platform and launches I\'ECO Capital on an established, regulated fund platform with an independent administrator, auditor and custodian.')]),
+        ('What seed partners receive', [T('Founding terms in I\'ECO Capital: preferential economics in recognition of an early commitment, set out in the offering documents.'),
                                         T('Priority access to capacity as the fund grows, and direct access to the team.'),
                                         T('The same independent, regular reporting as every investor, in the client portal.')]),
     ]
     sec = ''.join(f'<div class="sp-s"><span class="sp-n">{i + 1:02d}</span><div><h3>{T(t)}</h3>{"".join(f"<p>{x}</p>" for x in xs)}</div></div>' for i, (t, xs) in enumerate(parts))
     return f"""<section id="seed" class="vx-sec vx-sec--seed">
 <div class="vx-in">
-<div class="vx-head vx-reveal">{eb('Seed partners')}{h2('Backing I’ECO Capital from day one')}
+<div class="vx-head vx-reveal">{eb('Seed partners')}{h2('Backing I\'ECO Capital from day one')}
 <p class="vx-p">{T('We are looking for a small number of partners who understand what is being built and want to be part of it from the start. The brief below sets out the proposal; the full version is shared under NDA.')}</p></div>
 <ol class="cp-steps cp-steps--light" data-rv>{steps}</ol>
 <div class="sp">
 <div class="sp-doc vx-reveal">
-<div class="sp-top"><span class="sp-mark">I’ECO CAPITAL</span><span>{T('Seed partner brief')}</span><span class="sp-conf">{T('Confidential · professional investors only')}</span></div>
+<div class="sp-top"><span class="sp-mark">I\'ECO CAPITAL</span><span>{T('Seed partner brief')}</span><span class="sp-conf">{T('Confidential · professional investors only')}</span></div>
 <blockquote class="sp-q">{T('Markets reward discipline more than prediction.')}</blockquote>
-<p class="sp-lead">{T('I’ECO Capital is built to make that discipline systematic: rules decided in advance, a platform that enforces them and a record that can be checked. We start in the most liquid futures markets in the world and expand step by step, only once each step is proven.')}</p>
+<p class="sp-lead">{T('I\'ECO Capital is built to make that discipline systematic: rules decided in advance, a platform that enforces them and a record that can be checked. We start in the most liquid futures markets in the world and expand step by step, only once each step is proven.')}</p>
 <div class="sp-body">{sec}</div>
-<div class="sp-sign"><div><b>{T('I’ECO Holdings')}</b><span>{T('100 Bishopsgate, London')}</span></div>
+<div class="sp-sign"><div><b>{T('I\'ECO Holdings')}</b><span>{T('100 Bishopsgate, London')}</span></div>
 <div class="sp-cta"><a class="vx-btn--dark" href="#seed-form">{T('Register interest')}</a><a class="vx-btn--outline" href="connect.html?for=seed#book">{T('Book a call')}</a></div></div>
 </div>
 <div class="sp-side" id="seed-form"><div class="sp-sh"><h3>{T('Register interest')}</h3><p>{T('For professional investors only. Every registration is read by the founding team.')}</p></div>{seed_form()}</div>
 </div>
-<p class="seed-legal">{T('This section is directed only at investment professionals and certified high-net-worth or sophisticated investors. I’ECO Capital is in formation and does not currently manage third-party capital. Nothing on this page is an offer or solicitation to invest, and any investment will be made solely on the basis of the offering documents.')}</p>
+<p class="seed-legal">{T('This section is directed only at investment professionals and certified high-net-worth or sophisticated investors. I\'ECO Capital is in formation and does not currently manage third-party capital. Nothing on this page is an offer or solicitation to invest, and any investment will be made solely on the basis of the offering documents.')}</p>
 </div>
 </section>"""
 

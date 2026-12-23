@@ -10,19 +10,19 @@ import os, re, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UPDATED = {'en': '14 December 2026', 'ru': '14 декабря 2026 г.'}
-CO = "I’ECO Holdings Ltd"
+CO = "I\'ECO Holdings Ltd"
 
 PRIVACY = {
-'en': ('Privacy Policy', 'How I’ECO Holdings collects, uses and protects personal information on this website, in its forms and in the client portal.', [
+'en': ('Privacy Policy', 'How I\'ECO Holdings collects, uses and protects personal information on this website, in its forms and in the client portal.', [
     ('Who we are', [
-        f'{CO} (“I’ECO”, “we”) is a company registered in England and Wales under number 12148367, with its registered office at 100 Bishopsgate, London EC2N 4AG, United Kingdom. I’ECO is the controller of the personal information described in this policy.',
+        f'{CO} (“I\'ECO”, “we”) is a company registered in England and Wales under number 12148367, with its registered office at 100 Bishopsgate, London EC2N 4AG, United Kingdom. I\'ECO is the controller of the personal information described in this policy.',
         'Questions about this policy, or requests to exercise your rights, can be sent to service@iecoinfo.com or by post to the address above.']),
     ('What we collect, and when', [
         'We collect only what you give us, plus the minimum technical information needed to run the site securely.',
         ['Enquiries and eligibility checks: your name, organisation, role, work email, telephone number, country, the type of institution you represent, the financing you are looking for and anything you write in your message.',
          'Call bookings: your name, email, the time you choose and the subject you want to discuss.',
          'Insight subscription: your email address, your language and the topics you ask to hear about.',
-         'I’ECO Capital seed partner registration: your name, organisation, work email, telephone number, country of residence, the type of investor you are, what you are interested in, and the investor category you confirm applies to you.',
+         'I\'ECO Capital seed partner registration: your name, organisation, work email, telephone number, country of residence, the type of investor you are, what you are interested in, and the investor category you confirm applies to you.',
          'Client portal: your sign-in email, your organisation’s profile, the documents and answers you upload, messages exchanged with our team and a record of activity on your account.',
          'Technical information: your IP address, browser type and the pages requested, kept in server logs for security and fault-finding.'],
         'We do not buy personal information, and we do not use advertising or tracking technology on this site.']),
@@ -30,7 +30,7 @@ PRIVACY = {
         ['To answer your enquiry and assess whether we can help: our legitimate interest in responding to people who contact us, and steps taken at your request before entering into a contract.',
          'To arrange and hold a call you have booked: steps taken at your request.',
          'To send you Insight by email: your consent, which you can withdraw at any time using the link in any email or by writing to us.',
-         'To register seed partner interest in I’ECO Capital and confirm that communications about the fund reach only those entitled to receive them: our legal obligations under financial promotion rules, and our legitimate interest in engaging with professional investors.',
+         'To register seed partner interest in I\'ECO Capital and confirm that communications about the fund reach only those entitled to receive them: our legal obligations under financial promotion rules, and our legitimate interest in engaging with professional investors.',
          'To take on and serve clients, including identity and anti-money-laundering checks: performance of our contract with you and our legal obligations.',
          'To keep the site and the portal secure: our legitimate interest in protecting our systems and our clients.'],
         'We do not use your information for automated decisions that have legal or similarly significant effects.']),
@@ -60,16 +60,16 @@ PRIVACY = {
     ('Changes to this policy', [
         'We will update this page when our practices change, and the date below will show when it was last revised. Material changes will be notified to clients and subscribers by email.']),
 ]),
-'ru': ('Политика конфиденциальности', 'Как I’ECO Holdings собирает, использует и защищает персональные данные на этом сайте, в формах и в клиентском портале.', [
+'ru': ('Политика конфиденциальности', 'Как I\'ECO Holdings собирает, использует и защищает персональные данные на этом сайте, в формах и в клиентском портале.', [
     ('Кто мы', [
-        f'{CO} («I’ECO», «мы») является компанией, зарегистрированной в Англии и Уэльсе под номером 12148367, с зарегистрированным офисом по адресу: 100 Bishopsgate, London EC2N 4AG, Великобритания. I’ECO является оператором (контролёром) персональных данных, описанных в этой политике.',
+        f'{CO} («I\'ECO», «мы») является компанией, зарегистрированной в Англии и Уэльсе под номером 12148367, с зарегистрированным офисом по адресу: 100 Bishopsgate, London EC2N 4AG, Великобритания. I\'ECO является оператором (контролёром) персональных данных, описанных в этой политике.',
         'Вопросы по этой политике и запросы о реализации ваших прав можно направлять на service@iecoinfo.com или почтой по указанному адресу.']),
     ('Какие данные мы собираем и когда', [
         'Мы собираем только то, что вы сами нам сообщаете, а также минимум технической информации, необходимой для безопасной работы сайта.',
         ['Обращения и проверка соответствия: ваше имя, организация, должность, рабочий email, телефон, страна, тип организации, которую вы представляете, параметры искомого финансирования и текст вашего сообщения.',
          'Запись на звонок: ваше имя, email, выбранное время и тема разговора.',
          'Подписка на аналитику: ваш email, язык и интересующие вас темы.',
-         'Регистрация посевных партнёров I’ECO Capital: ваше имя, организация, рабочий email, телефон, страна проживания, тип инвестора, предмет интереса и категория инвестора, которую вы подтверждаете.',
+         'Регистрация посевных партнёров I\'ECO Capital: ваше имя, организация, рабочий email, телефон, страна проживания, тип инвестора, предмет интереса и категория инвестора, которую вы подтверждаете.',
          'Клиентский портал: email для входа, профиль вашей организации, загруженные документы и ответы, переписка с нашей командой и журнал действий в вашей учётной записи.',
          'Техническая информация: IP-адрес, тип браузера и запрошенные страницы; хранится в журналах сервера для целей безопасности и устранения неполадок.'],
         'Мы не покупаем персональные данные и не используем на этом сайте рекламные или отслеживающие технологии.']),
@@ -77,7 +77,7 @@ PRIVACY = {
         ['Чтобы ответить на ваше обращение и оценить, можем ли мы помочь: наш законный интерес отвечать тем, кто к нам обращается, и действия по вашему запросу до заключения договора.',
          'Чтобы организовать и провести звонок, на который вы записались: действия по вашему запросу.',
          'Чтобы направлять вам аналитику по email: ваше согласие, которое можно отозвать в любой момент по ссылке в любом письме или написав нам.',
-         'Чтобы зарегистрировать интерес посевных партнёров к I’ECO Capital и убедиться, что сообщения о фонде получают только те, кто вправе их получать: наши юридические обязанности по правилам о финансовой рекламе и наш законный интерес взаимодействовать с профессиональными инвесторами.',
+         'Чтобы зарегистрировать интерес посевных партнёров к I\'ECO Capital и убедиться, что сообщения о фонде получают только те, кто вправе их получать: наши юридические обязанности по правилам о финансовой рекламе и наш законный интерес взаимодействовать с профессиональными инвесторами.',
          'Чтобы принимать и обслуживать клиентов, включая проверку личности и процедуры противодействия отмыванию денег: исполнение договора с вами и наши юридические обязанности.',
          'Чтобы обеспечивать безопасность сайта и портала: наш законный интерес защищать наши системы и наших клиентов.'],
         'Мы не используем ваши данные для автоматизированных решений, имеющих юридические или сопоставимые по значимости последствия.']),
@@ -110,15 +110,15 @@ PRIVACY = {
 }
 
 TERMS = {
-'en': ('Terms and Conditions', 'The terms on which I’ECO Holdings makes this website, its forms and its client portal available.', [
+'en': ('Terms and Conditions', 'The terms on which I\'ECO Holdings makes this website, its forms and its client portal available.', [
     ('About these terms', [
         f'This website is operated by {CO}, a company registered in England and Wales under number 12148367, with its registered office at 100 Bishopsgate, London EC2N 4AG (AMLS Registration No. XPML00000153193). By using the site you accept these terms. If you do not accept them, please do not use the site.']),
     ('Information only', [
-        'The content of this site is general information about I’ECO and its services. It is not legal, tax, investment or financial advice, and you should not rely on it in place of advice from a qualified professional. We take care to keep the site accurate and current, but we give no warranty that it is complete or free from error.']),
+        'The content of this site is general information about I\'ECO and its services. It is not legal, tax, investment or financial advice, and you should not rely on it in place of advice from a qualified professional. We take care to keep the site accurate and current, but we give no warranty that it is complete or free from error.']),
     ('No offer', [
-        'Nothing on this site is an offer, invitation or solicitation to buy or sell any security or other investment, or to enter into any transaction. Any engagement with I’ECO is governed solely by a written agreement signed by both parties.']),
-    ('I’ECO Capital', [
-        'I’ECO Capital is in formation and does not currently manage third-party capital. The I’ECO Capital pages describe a fund that is being established; its structure, service providers and timing are plans and may change.',
+        'Nothing on this site is an offer, invitation or solicitation to buy or sell any security or other investment, or to enter into any transaction. Any engagement with I\'ECO is governed solely by a written agreement signed by both parties.']),
+    ('I\'ECO Capital', [
+        'I\'ECO Capital is in formation and does not currently manage third-party capital. The I\'ECO Capital pages describe a fund that is being established; its structure, service providers and timing are plans and may change.',
         'Those pages are directed only at investment professionals and at certified high-net-worth or sophisticated investors, and only in jurisdictions where such communications are lawful. They are not directed at retail investors. Any investment will be made solely on the basis of the fund’s offering documents, and capital invested in a fund is at risk.']),
     ('Forms, bookings and subscriptions', [
         'When you use a form, book a call or subscribe to Insight, you confirm that the information you give is accurate and that you are entitled to give it. Submitting a form does not create a client relationship: that begins only when an engagement letter or subscription document is signed. How we handle your information is set out in our Privacy Policy.']),
@@ -127,26 +127,26 @@ TERMS = {
     ('Insight', [
         'Insight articles are market commentary, written as at the date shown. They are not investment research or recommendations, and views may change without notice.']),
     ('Intellectual property', [
-        'The site, its text, design, graphics and software, including the VECTOR name and platform, belong to I’ECO or its licensors. You may view and print pages for your own reference. You may not copy, republish or use the content commercially without our written permission.']),
+        'The site, its text, design, graphics and software, including the VECTOR name and platform, belong to I\'ECO or its licensors. You may view and print pages for your own reference. You may not copy, republish or use the content commercially without our written permission.']),
     ('Links and third-party services', [
         'Where the site links to, or relies on, services operated by others, we are not responsible for their content, availability or privacy practices.']),
     ('Our liability', [
-        'To the extent permitted by law, I’ECO is not liable for any loss arising from use of, or reliance on, this site, or from its being unavailable. Nothing in these terms excludes or limits liability that cannot be excluded or limited under English law, including liability for fraud or for death or personal injury caused by negligence.']),
+        'To the extent permitted by law, I\'ECO is not liable for any loss arising from use of, or reliance on, this site, or from its being unavailable. Nothing in these terms excludes or limits liability that cannot be excluded or limited under English law, including liability for fraud or for death or personal injury caused by negligence.']),
     ('Changes', [
         'We may change the site and these terms at any time. The date below shows when these terms were last revised.']),
     ('Governing law', [
         'These terms are governed by the law of England and Wales, and the courts of England and Wales have exclusive jurisdiction over any dispute arising from them or from use of the site.',
         'Questions about these terms can be sent to service@iecoinfo.com.']),
 ]),
-'ru': ('Условия использования', 'Условия, на которых I’ECO Holdings предоставляет доступ к этому сайту, его формам и клиентскому порталу.', [
+'ru': ('Условия использования', 'Условия, на которых I\'ECO Holdings предоставляет доступ к этому сайту, его формам и клиентскому порталу.', [
     ('Об этих условиях', [
         f'Этот сайт принадлежит {CO}, компании, зарегистрированной в Англии и Уэльсе под номером 12148367, с зарегистрированным офисом по адресу: 100 Bishopsgate, London EC2N 4AG (регистрационный номер AMLS XPML00000153193). Используя сайт, вы принимаете эти условия. Если вы с ними не согласны, пожалуйста, не используйте сайт.']),
     ('Только информация', [
-        'Содержание сайта представляет собой общую информацию об I’ECO и её услугах. Оно не является юридической, налоговой, инвестиционной или финансовой консультацией, и на него не следует полагаться вместо консультации квалифицированного специалиста. Мы стремимся поддерживать сайт точным и актуальным, однако не гарантируем его полноту и отсутствие ошибок.']),
+        'Содержание сайта представляет собой общую информацию об I\'ECO и её услугах. Оно не является юридической, налоговой, инвестиционной или финансовой консультацией, и на него не следует полагаться вместо консультации квалифицированного специалиста. Мы стремимся поддерживать сайт точным и актуальным, однако не гарантируем его полноту и отсутствие ошибок.']),
     ('Отсутствие оферты', [
-        'Ничто на этом сайте не является офертой, приглашением или предложением купить или продать какие-либо ценные бумаги или иные инвестиции либо заключить какую-либо сделку. Любое сотрудничество с I’ECO регулируется исключительно письменным соглашением, подписанным обеими сторонами.']),
-    ('I’ECO Capital', [
-        'I’ECO Capital находится на этапе формирования и в настоящее время не управляет капиталом третьих лиц. Страницы I’ECO Capital описывают создаваемый фонд; его структура, сервисные компании и сроки являются планами и могут измениться.',
+        'Ничто на этом сайте не является офертой, приглашением или предложением купить или продать какие-либо ценные бумаги или иные инвестиции либо заключить какую-либо сделку. Любое сотрудничество с I\'ECO регулируется исключительно письменным соглашением, подписанным обеими сторонами.']),
+    ('I\'ECO Capital', [
+        'I\'ECO Capital находится на этапе формирования и в настоящее время не управляет капиталом третьих лиц. Страницы I\'ECO Capital описывают создаваемый фонд; его структура, сервисные компании и сроки являются планами и могут измениться.',
         'Эти страницы адресованы только инвестиционным профессионалам и сертифицированным состоятельным или квалифицированным инвесторам и только в тех юрисдикциях, где такие сообщения законны. Они не адресованы розничным инвесторам. Любые инвестиции осуществляются исключительно на основании документов фонда, а вложенный в фонд капитал подвержен риску.']),
     ('Формы, запись на звонок и подписка', [
         'Используя форму, записываясь на звонок или подписываясь на аналитику, вы подтверждаете, что предоставленные сведения точны и что вы вправе их предоставлять. Отправка формы не создаёт клиентских отношений: они возникают только после подписания письма о сотрудничестве или документа о подписке. Порядок обращения с вашими данными изложен в нашей Политике конфиденциальности.']),
@@ -155,11 +155,11 @@ TERMS = {
     ('Аналитика', [
         'Аналитические статьи представляют собой рыночные комментарии, актуальные на указанную дату. Они не являются инвестиционным исследованием или рекомендацией, и изложенные взгляды могут меняться без уведомления.']),
     ('Интеллектуальная собственность', [
-        'Сайт, его тексты, дизайн, графика и программное обеспечение, включая название и платформу VECTOR, принадлежат I’ECO или её лицензиарам. Вы можете просматривать и распечатывать страницы для собственных нужд. Копирование, повторная публикация и коммерческое использование материалов без нашего письменного разрешения не допускаются.']),
+        'Сайт, его тексты, дизайн, графика и программное обеспечение, включая название и платформу VECTOR, принадлежат I\'ECO или её лицензиарам. Вы можете просматривать и распечатывать страницы для собственных нужд. Копирование, повторная публикация и коммерческое использование материалов без нашего письменного разрешения не допускаются.']),
     ('Ссылки и сторонние сервисы', [
         'Если сайт ссылается на сервисы третьих лиц или использует их, мы не отвечаем за их содержание, доступность и практику обращения с данными.']),
     ('Наша ответственность', [
-        'В пределах, допустимых законом, I’ECO не несёт ответственности за убытки, возникшие вследствие использования сайта, опоры на него или его недоступности. Ничто в этих условиях не исключает и не ограничивает ответственность, которую нельзя исключить или ограничить по английскому праву, включая ответственность за мошенничество, а также за смерть или вред здоровью, причинённые по неосторожности.']),
+        'В пределах, допустимых законом, I\'ECO не несёт ответственности за убытки, возникшие вследствие использования сайта, опоры на него или его недоступности. Ничто в этих условиях не исключает и не ограничивает ответственность, которую нельзя исключить или ограничить по английскому праву, включая ответственность за мошенничество, а также за смерть или вред здоровью, причинённые по неосторожности.']),
     ('Изменения', [
         'Мы можем изменять сайт и эти условия в любое время. Дата ниже показывает, когда условия были пересмотрены в последний раз.']),
     ('Применимое право', [

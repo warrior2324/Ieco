@@ -17,7 +17,7 @@ if LANG == 'en':
     STATS = [('172', 'executed projects'), ('6', 'sectors of focus'), ('$258M', 'arranged across our five latest transactions')]
 else:
     TITLE = 'Решения для каждого решения о капитале'
-    EB, H2 = 'Почему I’ECO', 'Независимые, со связями, с проверенным опытом'
+    EB, H2 = 'Почему I\'ECO', 'Независимые, со связями, с проверенным опытом'
     LEAD = 'Три качества, объединённые вместе. Там, где они пересекаются, клиенты получают лучший результат.'
     C = ['Связи', 'Независимость', 'Опыт']
     ITEMS_OLD = [('Стратегические связи', 'Мы поддерживаем глубокие долгосрочные отношения с поставщиками капитала, институциональными инвесторами и глобальными финансовыми сетями. Наш охват включает ключевые и развивающиеся рынки, поэтому мы быстро связываем клиентов с нужными партнёрами, будь то частный капитал, структурное финансирование или трансграничная экспертиза.'),
@@ -32,7 +32,7 @@ HINT = 'Select a circle to read more' if LANG == 'en' else 'Выберите к�
 svg = ('<svg class="tw-svg" viewBox="0 0 600 540" role="group" aria-label="' + H2 + '">'
        + ''.join(f'<g class="tw-c{" on" if i == 0 else ""}" data-i="{i}" role="button" tabindex="0" aria-controls="tw-d{i}" aria-label="{ITEMS[i][0]}"><circle cx="{x}" cy="{y}" r="168" pathLength="1"/><text x="{tx}" y="{ty}" text-anchor="middle">{C[i]}</text></g>'
                  for i, (x, y, tx, ty) in enumerate([(300, 184.7, 300, 105.9), (208, 344, 135.5, 390.9), (392, 344, 464.5, 390.9)]))
-       + '<path class="tw-core" d="M300 203.4A168 168 0 0 1 375.7 334.6A168 168 0 0 1 224.3 334.6A168 168 0 0 1 300 203.4Z"/><text class="tw-mark" x="300" y="299.9" text-anchor="middle">I’ECO</text></svg>')
+       + '<path class="tw-core" d="M300 203.4A168 168 0 0 1 375.7 334.6A168 168 0 0 1 224.3 334.6A168 168 0 0 1 300 203.4Z"/><text class="tw-mark" x="300" y="299.9" text-anchor="middle">I\'ECO</text></svg>')
 tabs = ''.join(f'<button type="button" class="tw-tab" role="tab" data-i="{i}" id="tw-t{i}" aria-selected="{"true" if i == 0 else "false"}" aria-controls="tw-d{i}"><span class="tw-tab-k">{C[i]}</span><b>{a}</b></button>' for i, (a, b) in enumerate(ITEMS))
 panels = ''.join(f'<p class="tw-d{" on" if i == 0 else ""}" role="tabpanel" id="tw-d{i}" aria-labelledby="tw-t{i}"{"" if i == 0 else " aria-hidden=\"true\""}>{b}</p>' for i, (a, b) in enumerate(ITEMS))
 stats = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in STATS)

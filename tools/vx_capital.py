@@ -29,7 +29,7 @@ def arch(x0, x1, base, top, cls='', glow=False):
 
 def exterior():
     W, H = 1200, 720
-    g = [f'<svg class="bk-ext" viewBox="0 0 {W} {H}" role="img" aria-label="{A("I’ECO Capital drawn as a classical bank")}">',
+    g = [f'<svg class="bk-ext" viewBox="0 0 {W} {H}" role="img" aria-label="{A("I\'ECO Capital drawn as a classical bank")}">',
          '<defs><linearGradient id="bk-shaft" x1="0" x2="1"><stop offset="0" stop-color="#0E3A22"/><stop offset=".5" stop-color="#16502F"/><stop offset="1" stop-color="#0C321D"/></linearGradient>'
          f'<radialGradient id="bk-door" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="{GOLD}" stop-opacity=".95"/><stop offset=".55" stop-color="#8A6B2C" stop-opacity=".55"/><stop offset="1" stop-color="#04140A"/></radialGradient>'
          '<radialGradient id="bk-sky" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="#0F4A2A" stop-opacity=".9"/><stop offset="1" stop-color="#001501" stop-opacity="0"/></radialGradient>'
@@ -51,7 +51,7 @@ def exterior():
     g.append(f'<path d="M591 284 600 301 609 284" fill="none" stroke="{GOLD}" stroke-width="2.4"/></g>')
     g.append(f'<rect x="118" y="330" width="964" height="14" fill="#0E3A22" stroke="{INK}" stroke-opacity=".6"/>')
     g.append(f'<rect x="138" y="344" width="924" height="40" fill="#0A2A17" stroke="{INK}" stroke-opacity=".5"/>')
-    g.append(f'<text class="bk-frieze" x="600" y="372" text-anchor="middle">I’ECO CAPITAL</text>')
+    g.append(f'<text class="bk-frieze" x="600" y="372" text-anchor="middle">I\'ECO CAPITAL</text>')
     for x in range(160, 1060, 60):
         if abs(x - 600) > 150:
             g.append(f'<path d="M{x} 352v24M{x + 6} 352v24" stroke="{INK}" stroke-opacity=".22"/>')
@@ -60,7 +60,7 @@ def exterior():
     g.append(f'<rect x="166" y="396" width="868" height="226" fill="#061A0E" stroke="{INK}" stroke-opacity=".25"/>')
     g.append(arch(268, 400, 622, 470))
     g.append(arch(800, 932, 622, 470))
-    g.append(f'<g class="bk-door" data-hs="door" tabindex="0" role="button" aria-label="{A("Enter I’ECO Capital")}">' + arch(522, 678, 622, 432, 'bk-door-a', glow=True))
+    g.append(f'<g class="bk-door" data-hs="door" tabindex="0" role="button" aria-label="{A("Enter I\'ECO Capital")}">' + arch(522, 678, 622, 432, 'bk-door-a', glow=True))
     g.append(f'<path d="M600 520v102" stroke="#3B2C10" stroke-opacity=".6"/><circle cx="590" cy="572" r="3" fill="#3B2C10"/><circle cx="610" cy="572" r="3" fill="#3B2C10"/></g>')
     for x0 in (268, 800):
         for k in range(1, 4):
@@ -88,9 +88,9 @@ ROOMS = [  # key, title, short, body, facts, icon (svg inner, 64 box)
      'Investor capital sits in segregated custody with a tier-one, regulated broker, on centrally cleared exchanges. It is valued every month by an independent administrator and audited every year.',
      [('Custody', 'Tier-one, regulated broker'), ('Valuation', 'Independent administrator, monthly'), ('Audit', 'Independent, annual')],
      '<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><path d="M32 12v9M32 43v9M12 32h9M43 32h9"/>'),
-    ('fund', 'I’ECO Capital', 'The fund',
-     'I’ECO’s own investment fund, managed on VECTOR. Global macro futures sit at the core, traded through the deepest, centrally cleared markets, with a systematic research track alongside the discretionary desk.',
-     [('Strategy', 'Global macro futures at the core'), ('Track record', 'Built first on I’ECO’s own capital'), ('Seed partners', 'Founding terms, set out in the offering documents')],
+    ('fund', 'I\'ECO Capital', 'The fund',
+     'I\'ECO’s own investment fund, managed on VECTOR. Global macro futures sit at the core, traded through the deepest, centrally cleared markets, with a systematic research track alongside the discretionary desk.',
+     [('Strategy', 'Global macro futures at the core'), ('Track record', 'Built first on I\'ECO’s own capital'), ('Seed partners', 'Founding terms, set out in the offering documents')],
      '<path d="M10 52h44M14 52V28M26 52V28M38 52V28M50 52V28M8 28 32 12 56 28Z"/>'),
     ('engine', 'VECTOR', 'The engine room',
      'The platform the fund trades on. Intelligence, risk control and a complete record of every decision in one environment, encrypted end to end and designed around the NIST post-quantum standards.',
@@ -107,7 +107,7 @@ ROOMS = [  # key, title, short, body, facts, icon (svg inner, 64 box)
 ]
 NICHES = [
     ('oversight', 'Independent oversight', 'The pillars',
-     'Four independent parties hold the structure up. None of them is I’ECO, and each checks a different part of the fund.',
+     'Four independent parties hold the structure up. None of them is I\'ECO, and each checks a different part of the fund.',
      [('Regulated platform', 'Acts as the fund’s manager'), ('Administrator', 'Calculates the net asset value'), ('Auditor', 'Signs off the accounts'), ('Broker', 'Holds the assets in custody')],
      ''),
     ('seed', 'Capital raised', 'The seed round',
@@ -117,13 +117,13 @@ NICHES = [
 ]
 EXT = [
     ('dome', 'Room to grow', 'Over time, a standalone fund for institutional allocators, with more markets and strategies added as each is proven.'),
-    ('ped', 'I’ECO Capital', 'The fund that trades on VECTOR: the platform’s intelligence, its risk discipline and its independent record, in one investable strategy.'),
-    ('cols', 'Independent oversight', 'A regulated platform, an administrator, an auditor and a tier-one broker. The pillars that hold the fund up are independent of I’ECO.'),
+    ('ped', 'I\'ECO Capital', 'The fund that trades on VECTOR: the platform’s intelligence, its risk discipline and its independent record, in one investable strategy.'),
+    ('cols', 'Independent oversight', 'A regulated platform, an administrator, an auditor and a tier-one broker. The pillars that hold the fund up are independent of I\'ECO.'),
     ('steps', 'Investors’ capital', 'The foundation of the house: held in segregated custody and valued independently every month.'),
     ('door', 'Enter', 'Step inside to see how the fund is put together.'),
 ]
 LINKS = [
-    ('vault', 'fund', 'Investors’ capital funds I’ECO Capital, held in segregated custody.'),
+    ('vault', 'fund', 'Investors’ capital funds I\'ECO Capital, held in segregated custody.'),
     ('fund', 'engine', 'The fund runs on VECTOR: intelligence, control and record in one place.'),
     ('engine', 'desks', 'VECTOR feeds both desks with the same evidence, under the same rules.'),
     ('desks', 'oversight', 'Every trade is reconciled, valued and audited by independent parties.'),
@@ -135,7 +135,7 @@ LINKS = [
 def interior():
     W, H = 1200, 720
     vx, vy = 600, 330
-    g = [f'<svg class="bk-int" viewBox="0 0 {W} {H}" role="img" aria-label="{A("Inside I’ECO Capital")}">',
+    g = [f'<svg class="bk-int" viewBox="0 0 {W} {H}" role="img" aria-label="{A("Inside I\'ECO Capital")}">',
          f'<defs><radialGradient id="bk-hall" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#14532F"/><stop offset=".6" stop-color="#062414"/><stop offset="1" stop-color="#010E05"/></radialGradient>'
          f'<radialGradient id="bk-room" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="{GOLD}" stop-opacity=".32"/><stop offset="1" stop-color="#04140A" stop-opacity="0"/></radialGradient>'
          f'<linearGradient id="bk-floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0B2D19"/><stop offset="1" stop-color="#020D06"/></linearGradient></defs>',
@@ -212,8 +212,8 @@ def build():
     blob = html.escape(json.dumps({'rooms': data, 'ext': ext, 'links': links, 'final': T('Capital in. Discipline applied. Evidence out.')}, ensure_ascii=False), quote=True)
     return f"""<section id="capital" class="vx-sec vx-sec--bank">
 <div class="vx-in">
-<div class="bk-head">{eb('I’ECO Capital', True)}<h2 class="vx-h2" style="color: #FFFFFF">{T('The fund that trades on VECTOR')}</h2>
-<p class="vx-p vx-p--dark">{T('I’ECO’s own investment fund, built the way institutional investors expect: independent valuation, independent audit, segregated custody and regular reporting. Step inside to see how every part fits together.')}</p></div>
+<div class="bk-head">{eb('I\'ECO Capital', True)}<h2 class="vx-h2" style="color: #FFFFFF">{T('The fund that trades on VECTOR')}</h2>
+<p class="vx-p vx-p--dark">{T('I\'ECO’s own investment fund, built the way institutional investors expect: independent valuation, independent audit, segregated custody and regular reporting. Step inside to see how every part fits together.')}</p></div>
 <div class="bk" data-bank="{blob}">
 <div class="bk-scene">
 <div class="bk-layer bk-layer--ext">{exterior()}</div>
