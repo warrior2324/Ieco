@@ -9,7 +9,7 @@ s = open(PATH, encoding='utf-8').read()   # PATH: the page before this rebuild (
 ST = 'https://aaaztuoofxpjszksaqhz.supabase.co/storage/v1/object/public/site/'
 
 SERVICES = [
-    ('debt', 'Debt advisory', 'assets/media/fa-debt.jpg', "Structuring smart debt capital for today's complex debt market.",
+    ('debt', 'Debt advisory', 'assets/media/fa-debt-flags.jpg', "Structuring smart debt capital for today's complex debt market.",
      'We advise clients on navigating the full spectrum of debt financing, from refinancing to structured credit, enabling access to optimal terms across diverse capital markets. Our role is to support businesses, private equity firms and shareholders in raising, retaining or restructuring capital efficiently.',
      'We engage early in the financing process to craft tailored solutions and manage execution with precision, across sectors, ownership types and market conditions.',
      [('Guarantee-backed financing', 'Loans supported by guarantees from banks, export-credit agencies or development institutions, lowering cost and widening the lender pool.'),
