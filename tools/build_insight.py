@@ -8,7 +8,7 @@ ROOT = 'ru/' if LANG == 'ru' else ''
 UP = '../' if LANG == 'ru' else ''
 
 THEME = {
-    'policy-rates-move-higher': 'policy', 'central-bank-response': 'policy',
+    'central-banks-close-the-year': 'policy', 'policy-rates-move-higher': 'policy', 'central-bank-response': 'policy',
     'global-credit-builds-momentum': 'credit', 'local-currency-financing-gains-momentum': 'credit', 'capital-targets-global-markets': 'credit',
     'energy-prices-reshape-markets': 'commod', 'commodity-finance-takes-shape': 'commod', 'precious-metals-pull-back-as-risk-appetite-strengthens': 'commod',
     'capital-discovers-central-asia': 'em', 'emerging-fintech-funding': 'em', 'global-markets-rally-at-start-of-year': 'markets',
