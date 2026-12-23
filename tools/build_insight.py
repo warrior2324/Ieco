@@ -18,7 +18,7 @@ L = {
                desc={'all': 'Every commentary, newest first.', 'policy': 'Rate decisions, inflation and their effect on the cost of capital.', 'credit': 'Private credit, bank funding and local currency structures.',
                      'commod': 'Price trends, trade flows and commodity finance.', 'em': 'Capital flows, reform and investment across frontier economies.', 'markets': 'How global asset prices are moving, and why.'},
                latest='Latest commentary', read='Read the commentary', mins='{n} min read', also='Also recent', lib_eb='The library', lib_h='The I’ECO view on markets',
-               lib_p='Monthly commentary on the forces that shape the cost and availability of capital. Choose a theme to narrow the list.',
+               lib_p='Monthly commentary on the forces that shape the cost and availability of capital.',
                sub_eb='Subscribe', sub_h='I’ECO Insight, every month', sub_p='Our commentary sent to you as soon as it is published. No more than one email a month, and you can ask us to stop at any time.',
                f_first='First name', f_last='Last name', f_org='Organisation', f_mail='Work email', f_btn='Subscribe', f_ok='Thank you. You will receive the next commentary as soon as it is published.',
                consent='I agree that I’ECO may use these details to send me Insight, in line with the', privacy='Privacy Policy',
@@ -97,8 +97,6 @@ cards = ''.join(f'<li class="in-card" data-theme="{THEME[a["slug"]]}"><a href="i
 library = f"""<section id="themes" class="in-lib" style="background: #F4F6F3">
 <div class="in-wrap in-wrap--col">
 <div class="in-lh"><div><div class="in-rule"></div><div class="in-eb">{L['lib_eb']}</div><h2>{L['lib_h']}</h2></div><p>{L['lib_p']}</p></div>
-<div class="in-chips" role="group" aria-label="{L['lib_eb']}">{''.join(f'<button type="button" data-theme="{k}" aria-pressed="{"true" if k == "all" else "false"}" data-desc="{html.escape(L["desc"][k], quote=True)}">{v}<span>{len(arts) if k == "all" else sum(1 for a in arts if THEME[a["slug"]] == k)}</span></button>' for k, v in chips)}</div>
-<p class="in-desc" aria-live="polite">{L['desc']['all']}</p>
 <ul class="in-grid">{cards}</ul>
 </div>
 </section>"""

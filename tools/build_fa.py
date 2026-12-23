@@ -27,7 +27,7 @@ SERVICES = [
       ('Scenario planning', 'Testing plans against market, interest-rate and currency scenarios before decisions are made.'),
       ('Board-level strategic guidance', 'Independent advice to boards and shareholders on major financial decisions.'),
       ('Transformation and change', 'Support through growth, changes of ownership, uncertainty and new opportunities.')]),
-    ('equity', 'Equity advisory', 'https://images.unsplash.com/photo-1770461846516-b7e5993a8e4f?auto=format&fit=crop&w=1600&q=80', 'Unconflicted insight on equity capital markets.',
+    ('equity', 'Equity advisory', 'assets/media/wwd-about.jpg', 'Unconflicted insight on equity capital markets.',
      "We advise companies and shareholders on equity transactions including IPOs, private placements, rights issues and hybrid financings. We operate independently of underwriting banks, allowing us to focus solely on our clients' long-term strategic and valuation goals.",
      'Our team has deep experience in large-scale transactions across major global jurisdictions, ensuring the equity element of your capital strategy is well positioned and value-accretive.',
      [('Structuring and timing of equity issuances', 'Choosing the instrument, size and market window for an IPO, placement or rights issue.'),
