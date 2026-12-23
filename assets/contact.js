@@ -11,7 +11,7 @@
   var T = RU ? {
     req: 'Обязательное поле', email: 'Введите корректный email', pick: 'Выберите вариант', consent: 'Подтвердите согласие, чтобы продолжить',
     slot: 'Выберите день и время', fix: 'Пожалуйста, заполните отмеченные поля.', sending: 'Отправка…',
-    send: 'Отправить сообщение', book: 'Забронировать звонок', fail: 'Не удалось отправить. Попробуйте ещё раз или напишите на service@iecoinfo.com.',
+    send: 'Отправить сообщение', book: 'Забронировать звонок', fail: 'Не удалось отправить. Попробуйте ещё раз или напишите на service@iecoholdings.com.',
     loading: 'Загружаем свободное время…', none: 'Свободного времени нет. Пожалуйста, отправьте сообщение.', noload: 'Не удалось загрузить расписание. Пожалуйста, отправьте сообщение.',
     uk: 'по Лондону', yours: 'по вашему времени', chosen: 'Выбрано: ',
     doneMsgT: 'Спасибо', doneMsgP: 'Ваше сообщение получено. Менеджер ответит на ',
@@ -20,7 +20,7 @@
   } : {
     req: 'Required', email: 'Enter a valid email', pick: 'Please select an option', consent: 'Please confirm to continue',
     slot: 'Choose a day and a time', fix: 'Please complete the highlighted fields.', sending: 'Sending…',
-    send: 'Send message', book: 'Book this call', fail: 'We could not send this. Please try again or email service@iecoinfo.com.',
+    send: 'Send message', book: 'Book this call', fail: 'We could not send this. Please try again or email service@iecoholdings.com.',
     loading: 'Loading available times…', none: 'No times are available at the moment. Please send us a message instead.', noload: 'We could not load the calendar. Please send us a message instead.',
     uk: 'UK time', yours: 'your time', chosen: 'Selected: ',
     doneMsgT: 'Thank you', doneMsgP: 'Your message has reached our team. A relationship manager will reply to ',

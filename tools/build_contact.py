@@ -36,7 +36,7 @@ def card(lang, sid='connect'):
 <h2 class="cx-h">{t['h']}</h2>
 <p class="cx-p">{t['p']}</p>
 <ul class="cx-details">
-<li><span>{t['k1']}</span><a href="mailto:service@iecoinfo.com">service@iecoinfo.com</a></li>
+<li><span>{t['k1']}</span><a href="mailto:service@iecoholdings.com">service@iecoholdings.com</a></li>
 <li><span>{t['k2']}</span><a href="tel:+442080508008">+44 20 8050 8008</a></li>
 <li><span>{t['k3']}</span>{t['office']}</li>
 </ul>
@@ -54,7 +54,7 @@ def card(lang, sid='connect'):
 <div class="ef"><label for="cx-topic">{t['topic']} <span class="opt">{t['opt']}</span></label><input id="cx-topic" name="topic" type="text" maxlength="300"></div>
 </div>
 <div class="hp" aria-hidden="true"><label for="cx-website">Website</label><input id="cx-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<label class="consent"><input type="checkbox" name="consent" required><span>{t['consent']} <a href="https://www.iecoinfo.com/privacy-policy" target="_blank" rel="noopener">{t['privacy']}</a>.</span></label>
+<label class="consent"><input type="checkbox" name="consent" required><span>{t['consent']} <a href="https://www.iecoholdings.com/privacy-policy" target="_blank" rel="noopener">{t['privacy']}</a>.</span></label>
 <span class="ef-err" data-err="consent"></span>
 <div class="form-error" role="alert" hidden></div>
 <button type="submit" class="submit cx-submit">{t['send']}</button>

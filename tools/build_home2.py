@@ -95,7 +95,7 @@ who = f"""<section aria-label="Who we work with" class="who" style="background: 
 </section>"""
 
 # ============ 4. SOLUTIONS — service explorer (white) ============
-SERVICES = [  # copy from the I'ECO Financial Advisory page (iecoinfo.com/financial-advisory)
+SERVICES = [  # copy from the I'ECO Financial Advisory page (iecoholdings.com/financial-advisory)
     ('debt', 'Debt advisory', 'green', "Structuring smart debt capital for today's complex debt market.",
      'We advise clients on navigating the full spectrum of debt financing, from refinancing to structured credit, enabling access to optimal terms across diverse capital markets. Our role is to support businesses, private equity firms and shareholders in raising, retaining or restructuring capital efficiently.',
      ['Guarantee-backed financing', 'Receivables-based lending and discounting', 'Equipment and commodity flow financing', 'Acquisition and growth financing', 'Refinancing and debt restructuring', 'Recapitalisations and staple financing', 'Stress financing and liquidity solutions', 'Structured credit'],
@@ -157,7 +157,7 @@ how = f"""<section id="how" class="how" style="background: #001501; color: #FFFF
 </section>"""
 
 # ============ 6. LATEST TRANSACTIONS — deal cards (white) ============
-DEALS = [  # the five transactions published on iecoinfo.com/what-we-do
+DEALS = [  # the five transactions published on iecoholdings.com/what-we-do
     ('Silk-way 2.0', 'uz', 'Uzbekistan', '$50.0M', 'Financial institution', 'Senior debt facility',
      'A senior debt facility structured and deployed for the same client as Silk-way, advancing its institutional growth strategy and regional market penetration.',
      'Follow-on mandate for a returning client'),
@@ -175,7 +175,7 @@ DEALS = [  # the five transactions published on iecoinfo.com/what-we-do
      'Strengthening institutional capacity'),
 ]
 cards = ''.join(f"""<li class="dl" tabindex="0"><span class="dl-rings" aria-hidden="true"></span><div class="dl-top"><span class="dl-geo"><img src="assets/flags/{cc}.svg" alt="" width="22" height="16" loading="lazy">{country}</span><span class="dl-sector">{sector}</span></div><div class="dl-name">{name}</div><div class="dl-amt">{amt}</div><div class="dl-inst">{inst}</div><p class="dl-desc">{desc}</p><div class="dl-role"><span>{note}</span><span>I'ECO · Transaction advisory</span></div></li>""" for name, cc, country, amt, sector, inst, desc, note in DEALS)
-SECTORS = [  # executed projects by sector, as published on iecoinfo.com/what-we-do
+SECTORS = [  # executed projects by sector, as published on iecoholdings.com/what-we-do
     ('78', 'Real estate', 'Residential, commercial and mixed-use assets'),
     ('47', 'Global commodities', 'Sourcing, logistics and strategic trading'),
     ('21', 'Infrastructure', 'Transport, energy, utilities and digital networks'),

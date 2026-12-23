@@ -12,7 +12,7 @@ if LANG == 'en':
     t = dict(
         hero_p='Tell us who you are and what you need. Your enquiry goes straight to the team that handles it.',
         eb='Contact', h='Start a conversation', p='Every enquiry is read by a member of our team and treated as strictly confidential.',
-        info=[('Email', '<a href="mailto:service@iecoinfo.com">service@iecoinfo.com</a>'), ('Telephone', '<a href="tel:+442080508008">+44 20 8050 8008</a>'),
+        info=[('Email', '<a href="mailto:service@iecoholdings.com">service@iecoholdings.com</a>'), ('Telephone', '<a href="tel:+442080508008">+44 20 8050 8008</a>'),
               ('Office', '100 Bishopsgate<br>London EC2N 4AG<br>United Kingdom'), ('Hours', 'Monday to Friday<br>09:00 to 17:00 UK time')],
         reg='I\'ECO Holdings Ltd · Registered in England No. 12148367 · AMLS Registration No. XPML00000153193',
         tabs=('Send a message', 'Book a call'), who='Who are you?', next='What happens next',
@@ -59,7 +59,7 @@ else:
     t = dict(
         hero_p='Расскажите, кто вы и что вам нужно. Ваше обращение сразу попадёт к команде, которая им занимается.',
         eb='Контакты', h='Начните разговор', p='Каждое обращение читает сотрудник нашей команды, и оно остаётся строго конфиденциальным.',
-        info=[('Email', '<a href="mailto:service@iecoinfo.com">service@iecoinfo.com</a>'), ('Телефон', '<a href="tel:+442080508008">+44 20 8050 8008</a>'),
+        info=[('Email', '<a href="mailto:service@iecoholdings.com">service@iecoholdings.com</a>'), ('Телефон', '<a href="tel:+442080508008">+44 20 8050 8008</a>'),
               ('Офис', '100 Bishopsgate<br>London EC2N 4AG<br>Великобритания'), ('Часы работы', 'С понедельника по пятницу<br>с 09:00 до 17:00 по Лондону')],
         reg='I\'ECO Holdings Ltd · Зарегистрирована в Англии, № 12148367 · Регистрационный номер AMLS XPML00000153193',
         tabs=('Отправить сообщение', 'Забронировать звонок'), who='Кто вы?', next='Что будет дальше',

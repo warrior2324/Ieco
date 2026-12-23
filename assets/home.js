@@ -7,12 +7,12 @@
     select: 'Выберите страну', fit0: 'Выберите размер активов, чтобы узнать, подходим ли мы вам.',
     strong: 'Отличное соответствие: это наш основной диапазон.', possible: 'Возможное соответствие: рассматриваем индивидуально.', review: 'Не страшно: мы уточним по открытым данным.',
     req: 'Обязательное поле', email: 'Введите корректный рабочий email', pick: 'Выберите вариант', consent: 'Подтвердите согласие, чтобы продолжить',
-    sending: 'Отправка…', submit: 'Отправить в I\'ECO', fail: 'Не удалось отправить запрос. Попробуйте ещё раз или напишите на service@iecoinfo.com.', fix: 'Пожалуйста, заполните отмеченные поля.'
+    sending: 'Отправка…', submit: 'Отправить в I\'ECO', fail: 'Не удалось отправить запрос. Попробуйте ещё раз или напишите на service@iecoholdings.com.', fix: 'Пожалуйста, заполните отмеченные поля.'
   } : {
     select: 'Select country', fit0: 'Select your asset size to see whether we are a fit.',
     strong: 'Strong fit: this is our core range.', possible: 'Possible fit: we review case by case.', review: 'No problem: we will check from public data.',
     req: 'Required', email: 'Enter a valid work email', pick: 'Please select an option', consent: 'Please confirm to continue',
-    sending: 'Sending…', submit: 'Send to I\'ECO', fail: 'We could not send your request. Please try again or email service@iecoinfo.com.', fix: 'Please complete the highlighted fields.'
+    sending: 'Sending…', submit: 'Send to I\'ECO', fail: 'We could not send your request. Please try again or email service@iecoholdings.com.', fix: 'Please complete the highlighted fields.'
   };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

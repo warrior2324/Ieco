@@ -707,7 +707,7 @@ section[style*="background: #001501"] .ph::after { border-color: rgba(32,206,136
   .duo-a, .sv-a { display: inline-block; padding: 12px 0; }
   .hw-w, .dl-sector, .dl-role, .hw-o span { font-size: 13px; }
 }
-/* ---- I'ECO mark before the wordmark (from the original iecoinfo.com logo), kept small and quiet ---- */
+/* ---- I'ECO mark before the wordmark (from the original iecoholdings.com logo), kept small and quiet ---- */
 header > div > a:first-child:is([href="index.html"], [href="#top"]) { display: inline-flex; align-items: center; gap: 12px; }
 header > div > a:first-child:is([href="index.html"], [href="#top"])::before { content: ""; flex: 0 0 30px; width: 30px; height: 30px;
   background: url("https://aaaztuoofxpjszksaqhz.supabase.co/storage/v1/object/public/site/brand/logo-600.png") center / contain no-repeat; opacity: .92; }

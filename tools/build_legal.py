@@ -16,7 +16,7 @@ PRIVACY = {
 'en': ('Privacy Policy', 'How I\'ECO Holdings collects, uses and protects personal information on this website, in its forms and in the client portal.', [
     ('Who we are', [
         f'{CO} (“I\'ECO”, “we”) is a company registered in England and Wales under number 12148367, with its registered office at 100 Bishopsgate, London EC2N 4AG, United Kingdom. I\'ECO is the controller of the personal information described in this policy.',
-        'Questions about this policy, or requests to exercise your rights, can be sent to service@iecoinfo.com or by post to the address above.']),
+        'Questions about this policy, or requests to exercise your rights, can be sent to service@iecoholdings.com or by post to the address above.']),
     ('What we collect, and when', [
         'We collect only what you give us, plus the minimum technical information needed to run the site securely.',
         ['Enquiries and eligibility checks: your name, organisation, role, work email, telephone number, country, the type of institution you represent, the financing you are looking for and anything you write in your message.',
@@ -54,7 +54,7 @@ PRIVACY = {
         'Information sent through this site is encrypted in transit. Access to our database is restricted by role, forms are processed on our servers rather than in your browser, and the client portal is available only to invited users who sign in. No system is perfectly secure, and if a breach affecting you were to occur we would tell you and the regulator as the law requires.']),
     ('Your rights', [
         'Under UK data protection law you can ask us to: confirm what we hold about you and give you a copy; correct it; delete it; restrict or object to how we use it; and move it to another provider. Where we rely on consent, you can withdraw it at any time.',
-        'To exercise any of these rights, write to service@iecoinfo.com. We will reply within one month. If you are unhappy with our response you can complain to the Information Commissioner’s Office at ico.org.uk.']),
+        'To exercise any of these rights, write to service@iecoholdings.com. We will reply within one month. If you are unhappy with our response you can complain to the Information Commissioner’s Office at ico.org.uk.']),
     ('Cookies and similar storage', [
         'The public pages of this site do not set advertising or analytics cookies. We count page visits with a privacy-friendly statistics service from our hosting provider, which uses no cookies and does not identify or follow individual visitors. The client portal stores a sign-in token in your browser so that you stay signed in; it is removed when you sign out. Our hosting provider may set strictly necessary cookies for security.']),
     ('Changes to this policy', [
@@ -63,7 +63,7 @@ PRIVACY = {
 'ru': ('Политика конфиденциальности', 'Как I\'ECO Holdings собирает, использует и защищает персональные данные на этом сайте, в формах и в клиентском портале.', [
     ('Кто мы', [
         f'{CO} («I\'ECO», «мы») является компанией, зарегистрированной в Англии и Уэльсе под номером 12148367, с зарегистрированным офисом по адресу: 100 Bishopsgate, London EC2N 4AG, Великобритания. I\'ECO является оператором (контролёром) персональных данных, описанных в этой политике.',
-        'Вопросы по этой политике и запросы о реализации ваших прав можно направлять на service@iecoinfo.com или почтой по указанному адресу.']),
+        'Вопросы по этой политике и запросы о реализации ваших прав можно направлять на service@iecoholdings.com или почтой по указанному адресу.']),
     ('Какие данные мы собираем и когда', [
         'Мы собираем только то, что вы сами нам сообщаете, а также минимум технической информации, необходимой для безопасной работы сайта.',
         ['Обращения и проверка соответствия: ваше имя, организация, должность, рабочий email, телефон, страна, тип организации, которую вы представляете, параметры искомого финансирования и текст вашего сообщения.',
@@ -101,7 +101,7 @@ PRIVACY = {
         'Данные, отправляемые через этот сайт, шифруются при передаче. Доступ к нашей базе данных ограничен по ролям, формы обрабатываются на наших серверах, а не в вашем браузере, а клиентский портал доступен только приглашённым пользователям после входа. Ни одна система не защищена абсолютно, и если произойдёт утечка, затрагивающая вас, мы сообщим вам и регулятору в порядке, установленном законом.']),
     ('Ваши права', [
         'Согласно законодательству Великобритании о защите данных вы вправе попросить нас: подтвердить, какие данные о вас мы храним, и предоставить их копию; исправить их; удалить их; ограничить их использование или возразить против него; передать их другому поставщику. Если мы опираемся на согласие, вы можете отозвать его в любой момент.',
-        'Чтобы воспользоваться этими правами, напишите на service@iecoinfo.com. Мы ответим в течение одного месяца. Если наш ответ вас не устроит, вы можете подать жалобу в Управление Комиссара по информации Великобритании (Information Commissioner’s Office) на сайте ico.org.uk.']),
+        'Чтобы воспользоваться этими правами, напишите на service@iecoholdings.com. Мы ответим в течение одного месяца. Если наш ответ вас не устроит, вы можете подать жалобу в Управление Комиссара по информации Великобритании (Information Commissioner’s Office) на сайте ico.org.uk.']),
     ('Файлы cookie и аналогичные технологии', [
         'Публичные страницы сайта не устанавливают рекламные или аналитические файлы cookie. Мы считаем посещения страниц с помощью сервиса статистики нашего хостинг-провайдера, который не использует файлы cookie и не идентифицирует и не отслеживает отдельных посетителей. Клиентский портал сохраняет в вашем браузере токен входа, чтобы вам не приходилось входить повторно; он удаляется при выходе. Наш хостинг-провайдер может устанавливать строго необходимые файлы cookie в целях безопасности.']),
     ('Изменения этой политики', [
@@ -136,7 +136,7 @@ TERMS = {
         'We may change the site and these terms at any time. The date below shows when these terms were last revised.']),
     ('Governing law', [
         'These terms are governed by the law of England and Wales, and the courts of England and Wales have exclusive jurisdiction over any dispute arising from them or from use of the site.',
-        'Questions about these terms can be sent to service@iecoinfo.com.']),
+        'Questions about these terms can be sent to service@iecoholdings.com.']),
 ]),
 'ru': ('Условия использования', 'Условия, на которых I\'ECO Holdings предоставляет доступ к этому сайту, его формам и клиентскому порталу.', [
     ('Об этих условиях', [
@@ -164,7 +164,7 @@ TERMS = {
         'Мы можем изменять сайт и эти условия в любое время. Дата ниже показывает, когда условия были пересмотрены в последний раз.']),
     ('Применимое право', [
         'Эти условия регулируются правом Англии и Уэльса, и суды Англии и Уэльса обладают исключительной юрисдикцией в отношении любых споров, возникающих из них или из использования сайта.',
-        'Вопросы по этим условиям можно направлять на service@iecoinfo.com.']),
+        'Вопросы по этим условиям можно направлять на service@iecoholdings.com.']),
 ]),
 }
 LAB = {'en': ('Legal', 'Last updated', 'On this page'), 'ru': ('Правовая информация', 'Последнее обновление', 'На этой странице')}

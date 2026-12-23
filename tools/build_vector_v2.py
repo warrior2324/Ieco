@@ -477,7 +477,7 @@ capital = f"""<section id="capital" class="vx-sec" style="background: #FFFFFF">
 # ================================================================= the client portal: guided tour
 STAGES = [('Profile and documents', 'done', '12 Nov'), ('I\'ECO review', 'done', '26 Nov'), ('Investor matching', 'now', 'Now'), ('Indicative terms', '', 'Jan'), ('Closing', '', '')]
 pt_app = f"""<div class="pt-app" aria-hidden="true">
-<div class="pt-bar"><i></i><i></i><i></i><span>portal.iecoinfo.com</span></div>
+<div class="pt-bar"><i></i><i></i><i></i><span>portal.iecoholdings.com</span></div>
 <div class="pt-in">
 <aside class="pt-side"><div class="pt-logo">I\'ECO<small>Client portal</small></div>
 <span class="pt-nav on" data-v="overview">Overview</span><span class="pt-nav" data-v="deals">Deals</span><span class="pt-nav" data-v="wealth">Wealth</span><span class="pt-nav" data-v="docs">Documents</span><span class="pt-nav" data-v="msgs">Messages</span>

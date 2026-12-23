@@ -17,7 +17,7 @@ SITE is the address the site will live at. Change it here if the production doma
 then run the script again."""
 import os, re, html, glob, json, datetime
 
-SITE = 'https://www.iecoinfo.com'
+SITE = 'https://www.iecoholdings.com'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A, Z = '<!-- meta -->', '<!-- /meta -->'
 
@@ -131,7 +131,7 @@ def head(s, rel, lang, en_rel):
         f'<meta property="og:locale" content="{"en_GB" if lang == "en" else "ru_RU"}">', '<meta name="twitter:card" content="summary_large_image">'])
     if en_rel == 'index.html':
         org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': "I'ECO Holdings", 'url': SITE + '/', 'logo': SITE + '/assets/apple-touch-icon.png',
-               'email': 'service@iecoinfo.com', 'telephone': '+44 20 8050 8008',
+               'email': 'service@iecoholdings.com', 'telephone': '+44 20 8050 8008',
                'address': {'@type': 'PostalAddress', 'streetAddress': '100 Bishopsgate', 'addressLocality': 'London', 'postalCode': 'EC2N 4AG', 'addressCountry': 'GB'}}
         block += '\n<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>'
     block += '\n' + Z

@@ -230,7 +230,7 @@ def seed_form():
 <div class="sf-sec"><span>03</span><b>{T('Confirmation')}</b></div>
 <fieldset class="sf-cat"><legend>{T('I am')}</legend>{''.join(f'<label><input type="radio" name="investor-type" value="{A(x)}" required> <span>{T(x)}</span></label>' for x in cats)}</fieldset>
 <div class="hp" aria-hidden="true"><label for="v-website">Website</label><input id="v-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<label class="consent"><input type="checkbox" name="confirm" required> <span>{T('I confirm that the category I have selected applies to me, and I agree that I\'ECO may use these details to contact me, in line with the')} <a href="https://www.iecoinfo.com/privacy-policy" target="_blank" rel="noopener">{T('Privacy Policy')}</a>.</span></label>
+<label class="consent"><input type="checkbox" name="confirm" required> <span>{T('I confirm that the category I have selected applies to me, and I agree that I\'ECO may use these details to contact me, in line with the')} <a href="https://www.iecoholdings.com/privacy-policy" target="_blank" rel="noopener">{T('Privacy Policy')}</a>.</span></label>
 <div class="form-error" role="alert" hidden></div>
 <button type="submit" class="submit">{T('Register interest')}</button>
 </form>

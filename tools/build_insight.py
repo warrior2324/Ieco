@@ -22,7 +22,7 @@ L = {
                sub_eb='Subscribe', sub_h='I\'ECO Insight, every month', sub_p='Our commentary sent to you as soon as it is published. No more than one email a month, and you can ask us to stop at any time.',
                f_first='First name', f_last='Last name', f_org='Organisation', f_mail='Work email', f_btn='Subscribe', f_ok='Thank you. You will receive the next commentary as soon as it is published.',
                consent='I agree that I\'ECO may use these details to send me Insight, in line with the', privacy='Privacy Policy',
-               err='Please complete every field and confirm your consent.', fail='We could not subscribe you. Please email service@iecoinfo.com.',
+               err='Please complete every field and confirm your consent.', fail='We could not subscribe you. Please email service@iecoholdings.com.',
                prev='Previous', next='Next', allins='All insight', related='Related reading', months=None),
     'ru': dict(all='Все', themes={'policy': 'Денежно-кредитная политика', 'credit': 'Кредит и финансирование', 'commod': 'Сырьё и энергетика', 'em': 'Развивающиеся рынки', 'markets': 'Мировые рынки'},
                desc={'all': 'Все обзоры, от новых к старым.', 'policy': 'Решения по ставкам, инфляция и их влияние на стоимость капитала.', 'credit': 'Частный кредит, банковское фондирование и структуры в местной валюте.',
@@ -32,7 +32,7 @@ L = {
                sub_eb='Подписка', sub_h='I\'ECO Insight каждый месяц', sub_p='Наши обзоры приходят к вам сразу после публикации. Не чаще одного письма в месяц, и вы можете попросить нас прекратить рассылку в любой момент.',
                f_first='Имя', f_last='Фамилия', f_org='Организация', f_mail='Рабочий email', f_btn='Подписаться', f_ok='Спасибо. Следующий обзор придёт вам сразу после публикации.',
                consent='Я согласен(-на), что I\'ECO может использовать эти данные для рассылки Insight в соответствии с', privacy='Политикой конфиденциальности',
-               err='Пожалуйста, заполните все поля и подтвердите согласие.', fail='Не удалось оформить подписку. Пожалуйста, напишите на service@iecoinfo.com.',
+               err='Пожалуйста, заполните все поля и подтвердите согласие.', fail='Не удалось оформить подписку. Пожалуйста, напишите на service@iecoholdings.com.',
                prev='Предыдущий', next='Следующий', allins='Все обзоры', related='Читайте также', months=None),
 }[LANG]
 
@@ -107,7 +107,7 @@ sub = f"""<section id="archive" class="in-sub" style="background: #001501; color
 <div class="in-fg"><label><span>{L['f_first']}</span><input name="first_name" autocomplete="given-name" required></label><label><span>{L['f_last']}</span><input name="last_name" autocomplete="family-name" required></label>
 <label><span>{L['f_org']}</span><input name="company" autocomplete="organization" required></label><label><span>{L['f_mail']}</span><input name="email" type="email" autocomplete="email" required></label></div>
 <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-<label class="in-consent"><input type="checkbox" name="consent"><span>{L['consent']} <a href="https://www.iecoinfo.com/privacy-policy" target="_blank" rel="noopener">{L['privacy']}</a>.</span></label>
+<label class="in-consent"><input type="checkbox" name="consent"><span>{L['consent']} <a href="https://www.iecoholdings.com/privacy-policy" target="_blank" rel="noopener">{L['privacy']}</a>.</span></label>
 <p class="in-err" role="alert" hidden></p><button type="submit">{L['f_btn']}</button><p class="in-ok" role="status" hidden>{L['f_ok']}</p>
 </form>
 </div>

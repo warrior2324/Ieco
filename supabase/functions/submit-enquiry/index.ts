@@ -87,7 +87,7 @@ function ics(iso: string, name: string, email: string, uid: string): string {
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
 }
 
-const ALLOWED_ORIGIN = /^(https:\/\/ieco-delta(-[a-z0-9-]+)?\.vercel\.app|https:\/\/(www\.)?iecoinfo\.com|http:\/\/localhost(:\d+)?|http:\/\/127\.0\.0\.1(:\d+)?)$/;
+const ALLOWED_ORIGIN = /^(https:\/\/ieco-delta(-[a-z0-9-]+)?\.vercel\.app|https:\/\/(www\.)?iecoinfo\.com|https:\/\/(www\.)?iecoholdings\.com|http:\/\/localhost(:\d+)?|http:\/\/127\.0\.0\.1(:\d+)?)$/;
 const NOTIFY_TO = Deno.env.get("NOTIFY_TO") ?? "service@iecoinfo.com";
 const SMTP_USER = Deno.env.get("SMTP_USER") ?? "alex@iecoinfo.com";
 const SMTP_PASS = Deno.env.get("SMTP_PASS") ?? "";

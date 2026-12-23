@@ -166,7 +166,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="rm" id="rm">
       <div class="k">Your relationship manager</div>
       <div class="n">I'ECO client service</div>
-      <div class="e">service@iecoinfo.com</div>
+      <div class="e">service@iecoholdings.com</div>
       <div class="e">+44 20 8050 8008</div>
     </div>
     <button class="signout" id="signout">Sign out</button>
@@ -289,7 +289,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     return '<div class="stack" aria-hidden="true">' + stack + '</div><div class="legend">' + legend + '</div>';
   }
   function emptyOrg() {
-    return '<div class="card"><h2>Your portal is being prepared</h2><p class="muted" style="margin:0;line-height:1.7">You are signed in securely. Your I\'ECO relationship manager is setting up your account; once linked, your mandates, deals and portfolio will appear here. For assistance, contact <a href="mailto:service@iecoinfo.com">service@iecoinfo.com</a> or +44 20 8050 8008.</p></div>';
+    return '<div class="card"><h2>Your portal is being prepared</h2><p class="muted" style="margin:0;line-height:1.7">You are signed in securely. Your I\'ECO relationship manager is setting up your account; once linked, your mandates, deals and portfolio will appear here. For assistance, contact <a href="mailto:service@iecoholdings.com">service@iecoholdings.com</a> or +44 20 8050 8008.</p></div>';
   }
 
   // ── views ────────────────────────────────────────────────────
@@ -317,7 +317,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     html += '</section>';
     var rmd = d.relationship_manager;
     html += '<section class="card rm-inline"><h3>Your relationship manager</h3><div><div style="font-weight:500;font-size:17px">' + esc(rmd ? ([rmd.first_name, rmd.last_name].filter(Boolean).join(' ') || 'I\'ECO') : 'I\'ECO client service') + '</div>' +
-      '<div class="small muted" style="margin-top:4px;line-height:1.7"><a href="mailto:' + esc(rmd && rmd.email ? rmd.email : 'service@iecoinfo.com') + '">' + esc(rmd && rmd.email ? rmd.email : 'service@iecoinfo.com') + '</a><br><a href="tel:' + esc((rmd && rmd.phone ? rmd.phone : '+442080508008').replace(/\s/g, '')) + '">' + esc(rmd && rmd.phone ? rmd.phone : '+44 20 8050 8008') + '</a></div></div></section>';
+      '<div class="small muted" style="margin-top:4px;line-height:1.7"><a href="mailto:' + esc(rmd && rmd.email ? rmd.email : 'service@iecoholdings.com') + '">' + esc(rmd && rmd.email ? rmd.email : 'service@iecoholdings.com') + '</a><br><a href="tel:' + esc((rmd && rmd.phone ? rmd.phone : '+442080508008').replace(/\s/g, '')) + '">' + esc(rmd && rmd.phone ? rmd.phone : '+44 20 8050 8008') + '</a></div></div></section>';
     html += '<section class="grid two"><div class="card"><h3>Recent activity</h3>' + activity(d) + '</div>' +
       '<div class="card"><h3>Recent documents</h3>' + docsList((d.documents || []).slice(0, 4)) + '</div></section>';
     return html + foot();

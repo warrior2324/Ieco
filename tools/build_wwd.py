@@ -1,5 +1,5 @@
 """What we do (4 Dec 2026): FI slider, short mandate timeline, sectors showcase; transactions removed.
-Copy comes from I'ECO's own published pages (iecoinfo.com/what-we-do, /financial-advisory) and the
+Copy comes from I'ECO's own published pages (iecoholdings.com/what-we-do, /financial-advisory) and the
 eligibility form's instrument list. Usage: python3 tools/build_wwd.py what-we-do.html"""
 import re, sys
 PATH = sys.argv[1]

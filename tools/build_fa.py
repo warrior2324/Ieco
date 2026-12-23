@@ -1,6 +1,6 @@
 """Financial advisory (4 Dec 2026, rev 2): white introduction, the five services one after another, why I'ECO.
 Removes the 'Our services' bar, the client-login box and the 'How we work' timeline.
-Copy follows I'ECO's published Financial Advisory page (iecoinfo.com/financial-advisory); the one-line
+Copy follows I'ECO's published Financial Advisory page (iecoholdings.com/financial-advisory); the one-line
 explanations of each 'What we cover' item are plain-English definitions of those services.
 Usage: python3 tools/build_fa.py <original financial-advisory.html> financial-advisory.html"""
 import re, sys

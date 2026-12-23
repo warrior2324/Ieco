@@ -13,7 +13,7 @@ S = {
     'p': 'Choose whichever suits you. Every enquiry is read by a member of our team and treated as strictly confidential.' if EN else 'Выберите удобный способ. Каждое обращение читает сотрудник нашей команды, и оно остаётся строго конфиденциальным.',
     'o1': ('Send a message', 'Write to us, and the right person replies.') if EN else ('Написать сообщение', 'Напишите нам, и вам ответит нужный специалист.'),
     'o2': ('Book a call', 'Thirty minutes with a senior adviser, at a time you choose.') if EN else ('Назначить звонок', 'Тридцать минут со старшим консультантом в удобное для вас время.'),
-    'o3': ('Email us', 'service@iecoinfo.com') if EN else ('Написать на почту', 'service@iecoinfo.com'),
+    'o3': ('Email us', 'service@iecoholdings.com') if EN else ('Написать на почту', 'service@iecoholdings.com'),
     'more': 'Add details' if EN else 'Добавить детали', 'opt': 'Optional' if EN else 'Необязательно',
     'faq_eb': 'Questions' if EN else 'Вопросы', 'faq_h': 'Investor questions, answered' if EN else 'Ответы на вопросы инвесторов',
     'faq_p': 'The questions we are asked most often. If yours is not here, send us a message.' if EN else 'Вопросы, которые нам задают чаще всего. Если вашего здесь нет, напишите нам.',
@@ -53,7 +53,7 @@ def patch_form(sec, first):
     sec = sec.replace(info, '').replace(reg, '')
     opts = (f'<div class="cn-opts"><button type="button" class="cn-opt" data-open="message" aria-expanded="false"><b>{S["o1"][0]}</b><span>{S["o1"][1]}</span>{ARW}</button>'
             f'<button type="button" class="cn-opt" data-open="booking" aria-expanded="false"><b>{S["o2"][0]}</b><span>{S["o2"][1]}</span>{ARW}</button>'
-            f'<a class="cn-opt" href="mailto:service@iecoinfo.com"><b>{S["o3"][0]}</b><span>{S["o3"][1]}</span>{ARW}</a></div>')
+            f'<a class="cn-opt" href="mailto:service@iecoholdings.com"><b>{S["o3"][0]}</b><span>{S["o3"][1]}</span>{ARW}</a></div>')
     assert '<div class="cx-card">' in sec
     sec = sec.replace('<div class="cx-card">', opts + '<div class="cx-card cn-card" hidden>', 1)
     first_fs = sec.index('<fieldset class="ca-d"')

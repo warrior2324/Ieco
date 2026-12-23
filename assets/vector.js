@@ -640,8 +640,8 @@
   /* ---- seed partners: register interest ---- */
   var sf = document.querySelector('form[data-seed]');
   if (sf) {
-    var M = RU ? { cat: 'Пожалуйста, выберите подходящую вам категорию.', req: 'Пожалуйста, заполните отмеченные поля.', mail: 'Пожалуйста, укажите корректный адрес электронной почты.', conf: 'Пожалуйста, подтвердите категорию, чтобы продолжить.', sending: 'Отправка…', send: 'Оставить заявку', fail: 'Не удалось отправить. Пожалуйста, напишите на service@iecoinfo.com.' }
-      : { cat: 'Please choose the category that applies to you.', req: 'Please complete the highlighted fields.', mail: 'Please enter a valid email.', conf: 'Please confirm your category to continue.', sending: 'Sending…', send: 'Register interest', fail: 'We could not send this. Please email service@iecoinfo.com.' };
+    var M = RU ? { cat: 'Пожалуйста, выберите подходящую вам категорию.', req: 'Пожалуйста, заполните отмеченные поля.', mail: 'Пожалуйста, укажите корректный адрес электронной почты.', conf: 'Пожалуйста, подтвердите категорию, чтобы продолжить.', sending: 'Отправка…', send: 'Оставить заявку', fail: 'Не удалось отправить. Пожалуйста, напишите на service@iecoholdings.com.' }
+      : { cat: 'Please choose the category that applies to you.', req: 'Please complete the highlighted fields.', mail: 'Please enter a valid email.', conf: 'Please confirm your category to continue.', sending: 'Sending…', send: 'Register interest', fail: 'We could not send this. Please email service@iecoholdings.com.' };
     var err = sf.querySelector('.form-error'), btn = sf.querySelector('.submit');
     var label = function (el) { var l = sf.querySelector('label[for="' + el.id + '"]'); return l ? l.childNodes[0].textContent.trim() : el.name; };
     var shown = function (el) { return el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value.trim(); };
