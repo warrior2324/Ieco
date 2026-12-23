@@ -123,9 +123,6 @@ def head(s, rel, lang, en_rel):
     e = lambda x: html.escape(x, quote=True)
     block = '\n'.join([A,
         f'<link rel="canonical" href="{canon}">',
-        f'<link rel="alternate" hreflang="en" href="{SITE + clean_url(en_rel)}">',
-        f'<link rel="alternate" hreflang="ru" href="{SITE + clean_url("ru/" + en_rel)}">',
-        f'<link rel="alternate" hreflang="x-default" href="{SITE + clean_url(en_rel)}">',
         '<link rel="icon" href="/favicon.ico" sizes="48x48">', '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">', '<meta name="theme-color" content="#001501">',
         f'<meta property="og:type" content="{"article" if is_article else "website"}">', '<meta property="og:site_name" content="I\'ECO Holdings">',
@@ -212,7 +209,6 @@ body{{margin:0;background:#001501;color:#FFFFFF;font-family:'IBM Plex Sans',syst
 <small>Error 404</small>
 <h1>This page could not be found</h1>
 <p>The address may have changed, or the page may have been moved. The links below will take you back to the main parts of the site.</p>
-<p lang="ru">Страница не найдена. Возможно, адрес изменился. <a href="/ru/" style="color:#20CE88">Перейти на русскую версию</a>.</p>
 <nav aria-label="Main"><a href="/">Home</a><a href="/what-we-do">What we do</a><a href="/money-management">I'ECO Capital</a><a href="/insight">Insight</a><a href="/connect">Connect</a></nav>
 </main>
 </body>
@@ -237,10 +233,9 @@ def main():
             new = new.replace('</title>', '</title>\n<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n<meta name="theme-color" content="#001501">', 1)
         new = links(unslash(new, 'en'), 'portal/x.html', 'en')
         if new != s: open(f, 'w', encoding='utf-8').write(new)
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for rel, en_rel, mod in urls:
-        sm.append(f'<url><loc>{SITE + clean_url(rel)}</loc><lastmod>{mod}</lastmod>'
-                  f'<xhtml:link rel="alternate" hreflang="en" href="{SITE + clean_url(en_rel)}"/><xhtml:link rel="alternate" hreflang="ru" href="{SITE + clean_url("ru/" + en_rel)}"/></url>')
+        sm.append(f'<url><loc>{SITE + clean_url(rel)}</loc><lastmod>{mod}</lastmod></url>')
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nDisallow: /portal/\n\nSitemap: {SITE}/sitemap.xml\n')
