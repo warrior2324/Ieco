@@ -121,7 +121,7 @@ SECTORS = [
 POS = {'mining': 'center 72%', 'infrastructure': 'center 55%', 'realestate': 'center 50%', 'commodities': 'center 50%', 'energy': 'center 60%'}
 # 12 Dec 2026: original photographs, except real estate (Unsplash) and energy (the Insight energy photograph)
 SECTOR_SRC = {k: ST + f'sectors/{k}.jpg' for k in POS}
-SECTOR_SRC['realestate'] = 'https://images.unsplash.com/photo-1791188212443-46c4cc02debd?auto=format&fit=crop&w=1600&q=80'
+SECTOR_SRC['realestate'] = 'assets/media/sector-real-estate.jpg'
 SECTOR_SRC['energy'] = 'assets/news/news-19.jpg'
 rows = ''
 for i, (k, n, c, tag, text, chips, deal) in enumerate(SECTORS):
