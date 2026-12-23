@@ -43,7 +43,7 @@ n = len(deals)
 slides = ''
 for i, d in enumerate(deals):
     slides += (f'<article class="tp-s{" is-on" if i == 0 else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} {L["of"]} {n}: {d["name"]}"{"" if i == 0 else " aria-hidden=\"true\""}>'
-               f'<div class="tp-id"><span class="tp-rings" aria-hidden="true"></span><div class="tp-flag"><img src="{d["flag"]}" alt="" width="88" height="64"></div>'
+               f'<div class="tp-id"><div class="tp-flag"><img src="{d["flag"]}" alt="" width="88" height="64"></div>'
                f'<div class="tp-geo">{d["geo"]}</div><div class="tp-sector">{d["sector"]}</div><div class="tp-amt">{d["amt"]}</div><div class="tp-inst">{d["inst"]}</div></div>'
                f'<div class="tp-body"><div class="tp-k">{L["prof"]} <span>{i + 1:02d} / {n:02d}</span></div><h3 class="tp-name">{d["name"]}</h3><p class="tp-desc">{d["desc"]}</p>'
                f'<dl class="tp-facts"><div><dt>{L["inst"]}</dt><dd>{d["inst"]}</dd></div><div><dt>{L["why"]}</dt><dd>{d["why"]}</dd></div><div><dt>{L["role"]}</dt><dd>{d["by"]}</dd></div></dl></div></article>')

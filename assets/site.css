@@ -1091,10 +1091,10 @@ header > div > a:first-child:is([href="index.html"], [href="#top"])::before { co
 .tp-s.is-on { opacity: 1; visibility: visible; transform: none; }
 .tp-s.is-out { opacity: 0; transform: translateX(var(--to, -40px)); }
 .tp-id { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 44px 44px 40px; background: #001501; color: #FFFFFF; }
-.tp-rings { position: absolute; right: -170px; top: -170px; width: 420px; height: 420px; border-radius: 50%; pointer-events: none;
-  background: repeating-radial-gradient(circle, transparent 0 34px, rgba(32,206,136,.16) 34px 35px); }
 .tp-flag { position: absolute; top: 44px; left: 44px; }
-.tp-flag img { display: block; width: 88px; height: 64px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 18px 36px -16px rgba(0,0,0,.7); }
+.tp-flag img { display: block; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 18px 36px -16px rgba(0,0,0,.7); }
+/* flags whose emblem sits at the hoist keep it inside the circle */
+.tp-flag img[src$="uz.svg"], .tp-flag img[src$="ae.svg"] { object-position: left center; }
 .tp-geo { position: relative; font-size: 16px; color: #DCE5DD; }
 .tp-sector { position: relative; align-self: flex-start; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #20CE88; border: 1px solid rgba(32,206,136,.45); padding: 5px 10px; }
 .tp-amt { position: relative; margin-top: 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 92px; line-height: .95; letter-spacing: -0.02em; }
@@ -1127,7 +1127,7 @@ header > div > a:first-child:is([href="index.html"], [href="#top"])::before { co
   .tp-s { grid-template-columns: 1fr; min-height: 0; }
   .tp-id { padding: 120px 24px 28px; }
   .tp-flag { top: 28px; left: 24px; }
-  .tp-flag img { width: 72px; height: 52px; }
+  .tp-flag img { width: 72px; height: 72px; }
   .tp-amt { font-size: 64px; }
   .tp-body { padding: 28px 24px; }
   .tp-name { font-size: 36px; }
