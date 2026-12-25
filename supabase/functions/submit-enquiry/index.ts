@@ -143,7 +143,7 @@ ${o.note ? `<p style="margin:22px 0 0;font:13px/1.65 ${FONT};color:#6B786E">${o.
 </td></tr>
 <tr><td style="background:#001501;padding:22px 36px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
 <td style="font:13px/1.6 ${FONT};color:#C5D1C7"><a href="mailto:service@iecoinfo.com" style="color:#FFFFFF;text-decoration:none">service@iecoinfo.com</a><br><a href="tel:+442080508008" style="color:#C5D1C7;text-decoration:none">+44 20 8050 8008</a></td>
-<td align="right" style="font:13px/1.6 ${FONT};color:#C5D1C7"><a href="https://www.iecoinfo.com" style="color:#20CE88;text-decoration:none">iecoinfo.com</a></td></tr></table></td></tr>
+<td align="right" style="font:13px/1.6 ${FONT};color:#C5D1C7"><a href="https://www.iecoholdings.com" style="color:#20CE88;text-decoration:none">iecoholdings.com</a></td></tr></table></td></tr>
 <tr><td style="padding:18px 8px 0;font:11.5px/1.6 ${FONT};color:#6B786E;text-align:center">${legal}<br>${conf}</td></tr>
 </table></td></tr></table></body></html>`;
 }
